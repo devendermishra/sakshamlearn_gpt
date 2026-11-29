@@ -2,7 +2,37 @@
 
 Saksham is an offline learning app for an Android tablet in landscape. Choose Class 1 or Class 2 in the learner menu. Mathematics covers forward and backward counting, before/after/between, ascending and descending order, addition and subtraction, equal groups, tables 1–10, and division by repeated subtraction. Use the language button in Mathematics to switch between Hindi and English. Both languages share the same progress, reviews, and handwriting. Open Solve in writing in either Mathematics class to work out problems in calibrated 11 mm squares and compare the handwritten work with a solution. Hindi includes reading, listening and conversation, and writing. Class 1 includes the full workbook barakhadi and separate ऋ-matra practice. Listening and dictation include scripts for an adult to read aloud. Each topic has immediate recall and follow-up reviews. Submitted writing samples are dated in the parent area. Open Manage activities after entering the parent PIN to create subjects, draft or copy activities, preview them, and publish them on the device. The source PDFs remain in `books` and `practice_books`. See `src/content.rs` for subject, topic, exercise, and refresher definitions.
 
+## Answer choices and controls
+
+Multiple-choice questions show four distinct choices in lessons, recall, daily
+plans, worksheets, and picture practice. Genuine Yes/No and True/False questions
+retain two answers. Correct selections turn green with a ✓; wrong selections turn
+red with a ✕ and can be retried. Feedback and saved selections survive returning
+to an unfinished exercise. Existing answer indices and progress remain compatible,
+including older worksheets with more than four source choices.
+
+Pen, eraser, undo, and rewrite/clear use icon-only buttons with tooltips and
+accessible names. Correct/wrong feedback and Next retain text with a bordered
+button style. Other exercise controls have vector icons beside their labels.
+Icons work offline and retain the original keyboard behavior.
+New parent-authored questions default to four choices; **Answer format** also
+offers Yes/No and True/False.
+
+After a desktop build, run `node tests/choice-controls-ui.cjs` to check the choice
+counts, red/green feedback, saved selections, tablet-width layouts, and icons.
+Screenshots are saved under `target/choice-controls-review`.
+
 ## English practice
+
+Single capital and small-letter tracing repeats the chosen letter across the
+entire available row, followed by a full-width blank row. This also applies to
+**Trace the alphabet** lessons and daily alphabet exercises. Letter height stays
+calibrated; saved handwriting from the older three-cell rows is aligned when
+reopened in the new layout.
+
+Where a tracing sheet includes a separate sample, it stays beside the writing rows. The unused,
+non-writable ruled cell beneath the sample is removed; existing handwriting in
+the remaining cells keeps its position.
 
 Open **English** and select **Class 1** or **Class 2**. The reading cards use original practice passages and questions based on the units in the two *Mridang* textbooks in `books/English`. Class 1 covers letter sounds, rhymes, familiar words and short sentences. Class 2 adds longer passages, event order, reasons and short written answers. In **Listen and talk**, an adult reads the listening script and takes turns with the learner. Each activity has immediate recall and follow-up reviews. A short break is offered after two exercises when more exercises remain.
 
@@ -58,9 +88,37 @@ On the tablet, open **बड़ों के लिए**, set a parent PIN, and 
 
 Trace models use round dots along a single centre path to keep Hindi loops clear, with blue arrows suggesting a tracing direction. Arrows describe local path direction, rather than a prescribed handwriting stroke sequence. The original filled glyph remains the coverage target for feedback. Run `node --test tests/trace.cjs tests/trace-guide.cjs` for path and feedback checks, and `node tests/trace-guide-ui.cjs` for headless Edge rendering checks and a preview in `target/trace-review/dotted-hindi.png`.
 
-Hindi tracing uses the bundled Kalam handwriting font (Indian Type Foundry, SIL OFL; see `assets/Kalam-OFL.txt`) so small handwritten loops do not depend on the tablet's system font. Practice text containing ब uses the bundled, unmodified Noto Sans Devanagari Regular font for its standard upright form (SIL OFL; see `assets/NotoSansDevanagari-OFL.txt`). The whole model uses the same font so matras and conjuncts shape together. Source: https://github.com/notofonts/noto-fonts/tree/main/hinted/ttf/NotoSansDevanagari. Paths are extracted at three times the canvas resolution, then scaled to the calibrated paper. Tiny loops use smaller, closer dots. `node tests/hindi-loop-ui.cjs` reviews 49 Hindi forms and checks loops in 13 base forms and 84 forms with matras; `node tests/trace-guide-ui.cjs` also checks the integrated renderer for झ, द, दा, दि, and related letters.
+Hindi tracing uses the bundled Kalam handwriting font (Indian Type Foundry, SIL OFL; see `assets/Kalam-OFL.txt`) so small handwritten loops do not depend on the tablet's system font. Practice text containing ब, upper matras े/ै/ो/ौ, anusvara, or visarga uses the bundled, unmodified Noto Sans Devanagari Regular font for upright forms and connected matras (SIL OFL; see `assets/NotoSansDevanagari-OFL.txt`). The whole model uses the same font so matras and conjuncts shape together. Source: https://github.com/notofonts/noto-fonts/tree/main/hinted/ttf/NotoSansDevanagari. Paths are extracted at three times the canvas resolution, then scaled to the calibrated paper. Tiny loops use smaller, closer dots. `node tests/hindi-loop-ui.cjs` reviews 49 Hindi forms and checks loops in 13 base forms and 84 forms with matras; `node tests/trace-guide-ui.cjs` also checks the integrated renderer for झ, द, दा, दि, and related letters.
 
 ## Rough sheets and worksheets
+
+**Tracing Practice** in either class also offers **Single Hindi letter**, **Single
+barahkhadi**, **Capital letters A–Z**, and **Small letters a–z**. Choose one letter
+directly. For barahkhadi, choose a consonant and practise its twelve forms one at
+a time with the form picker or Previous/Next. Each model has a tracing row and a
+blank writing row; work is saved separately for each class, letter, and form.
+
+Math problems in lessons, recall, worksheets, daily plans, and adaptive practice
+include a collapsed **Rough work / रफ़ काम** grid. Expand it to work beside the
+problem using calibrated 11 mm squares. Pen, eraser, undo, and clear act on rough
+work separately from the answer. Work is saved per exercise and shared between
+daily plans that contain the same task; writing here does not submit an answer.
+
+Daily Hindi and English writing rows use the available pane width while retaining
+calibrated guide heights and the physical alignment of existing handwriting.
+Grey bands outside the letter guides are visual reminders; pen strokes remain
+allowed there for matras, ascenders, descenders, and corrections. Wider saved work
+can scroll when opened in a narrower pane.
+
+English tracing uses explicit school forms for lowercase l and capital M. Actual
+letter dots are solid round marks, separately from the dotted tracing route.
+Hindi models with ब, upper matras े/ै/ो/ौ, anusvara, or visarga use Noto Sans
+Devanagari for the entire model to retain matra joins; other models retain Kalam.
+
+After `cargo build --locked`, run `node tests/handwriting-validation.cjs` for the
+alphabet/matra review, new practice and rough-work persistence checks, and the
+existing daily-plan, guide-spacing, eraser, lock, and handwriting lifecycle checks.
+The alphabet review is saved to `target/handwriting-review/alphabet-and-matras.png`.
 
 Open Hindi, Mathematics, or English and choose **Rough Sheet** for pen writing or **Worksheets** for guided practice in the selected class. Rough sheets use the calibrated Hindi rules, English four-line guides, or Mathematics grid. **Tracing Practice** offers common words and short sentences in Hindi and English, and numbers, addition facts, and times tables in Mathematics. Each subject has one rough sheet for both classes. The app saves completed strokes, answers, and the current worksheet step on the device. **Take a break** returns to the same worksheet task when the learner chooses **Continue**.
 
@@ -165,3 +223,7 @@ Checks begin after one day. Independent review success doubles the interval to a
 Older saves gain empty evidence fields. Completion and stars are preserved and never converted into correct answers. Completed topics receive baseline recall checks using legacy due dates where available, otherwise due now; the planner spreads those checks across its budget. New daily-recall rounds store competency provenance; already saved rounds without provenance can finish without guessed evidence. The 60-day plan keeps its existing work files and a submission journal, committing canonical evidence before acknowledging separate task completion. Replays use the same durable submission IDs. Failed canonical saves leave the activity available for retry; existing save-error handling covers separate work-file failures.
 
 Run `cargo test --locked`, `cargo build --locked`, and `node tests/adaptive-learning-ui.cjs`. Adaptive tests cover migration, identity across translations, conservative mastery, ongoing schedules, duplicate replay, failed saves, budgeted backlog simulations, deterministic planning, and session persistence. Android acceptance still requires stylus/palm rejection, focus locking, airplane-mode restart, layout, and storage-failure checks on a tablet. Encrypted backup and richer tracing validation remain future work.
+
+Multiplication tables use one fact at a time with an always-visible three-column number pad, Backspace, and separate Check/Next buttons. Wrong answers remain editable; facts advance only after an explicit Next. This also replaces comma-separated entry when checking written tables. The exercise draft retains the current fact, partial answers, checked facts, errors and written-check mode across breaks/restarts. Final completion respects the exercise lock. Run `node tests/handwriting-validation.cjs table-keypad-ui.cjs table-ui.cjs` for desktop coverage.
+
+Single-letter English tracing and independent writing rows keep the letter's permitted bands white and shade the unused bands grey: middle for short letters, upper and middle for tall letters/capitals, middle and lower for descenders, and all three where dots/tails need them (j and Q). The rules stay visible, strokes remain unrestricted, and the shading is excluded from tracing masks and saved ink. Run `node tests/handwriting-validation.cjs english-alphabet-row-ui.cjs english-spacing-ui.cjs` to check all 52 letters at two widths, both lesson/practice routes, calibrated lines and saved handwriting.

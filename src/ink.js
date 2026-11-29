@@ -1,10 +1,25 @@
-const {id, model, initial, readonly, square, plain, englishPaper, digitWidth = 0, equationWidth = 0, lineTrace = false, fullSheet = false, blankColumns = 1, noteColumns = 0, lines, allowMouse, english, sentenceWidth, tableTrace = null} = config;
+const {id, model, initial, readonly, square, plain, englishPaper, digitWidth = 0, equationWidth = 0, lineTrace = false, fullSheet = false, availableWidth = false, alphabetRow = false, blankColumns = 1, noteColumns = 0, lines, allowMouse, english, sentenceWidth, tableTrace = null} = config;
 const container = document.getElementById(id);
 if (!container) return;
+// Placement is paper decoration, separate from the model mask and saved ink.
+// Unused bands are grey; the white writing band follows the selected letter.
+if (englishPaper && /^[A-Za-z]$/.test(model)) {
+    const upper = /^[A-Zbdfhijklt]$/.test(model);
+    // Q also needs room below the baseline for its tail.
+    const lower = /^[Qgjpqy]$/.test(model);
+    container.dataset.letterPlacement = upper ? (lower ? 'full' : 'tall') : (lower ? 'descending' : 'middle');
+    container.style.setProperty('--letter-upper-fill', upper ? '#fff' : '#e9eceb');
+    container.style.setProperty('--letter-middle-fill', '#fff');
+    container.style.setProperty('--letter-lower-fill', lower ? '#fff' : '#e9eceb');
+} else {
+    delete container.dataset.letterPlacement;
+    for (const band of ['upper', 'middle', 'lower']) container.style.removeProperty(`--letter-${band}-fill`);
+}
+
 if (model && !square && !plain) {
     try {
         await document.fonts.load(englishPaper ? '144px "Patrick Hand"'
-            : model.includes('ब') ? '91px "Noto Sans Devanagari"' : '91px "Kalam"', model);
+            : /[बेैोौंः]/u.test(model) ? '91px "Noto Sans Devanagari"' : '91px "Kalam"', model);
     } catch (error) {
         console.warn("Could not load the handwriting font", error);
     }
@@ -22,7 +37,7 @@ const englishFont = '144px "Patrick Hand", Arial, sans-serif';
 // text fonts can fill those knots completely before centre-line extraction.
 // Use a standard upright ब and let one font shape its whole practice text,
 // including matras and conjuncts. Keep Kalam for the other handwriting models.
-const hindiFont = model.includes("ब")
+const hindiFont = /[बेैोौंः]/u.test(model)
     ? '"Noto Sans Devanagari", Mangal, sans-serif'
     : '"Kalam", "Noto Sans Devanagari", Mangal, sans-serif';
 const text = (hindi, translation) => english ? translation : hindi;
@@ -45,6 +60,12 @@ const count = tableTrace ? columns * 10 : fullSheet ? 1 : noteColumns + columns 
 const modelCell = model && !symbolWidth && !lineTrace && !sentence.length;
 const grid = container.querySelector(".ink-grid");
 const notes = container.querySelector(".regroup-grid");
+const example = modelCell && !square && !plain ? container.querySelector('.ink-example') : null;
+const widthSurface = example ? grid.parentElement : grid;
+if (example) {
+    container.classList.add('ink-with-example');
+    grid.style.setProperty('--columns', columns - 1);
+}
 // Persist legacy paper coordinates so existing drafts and dated samples retain
 // their alignment, without rewriting every storage format that embeds Ink.
 const paperRows = englishPaper ? (fullSheet ? lines : sentence.length || 1) : 1;
@@ -68,8 +89,23 @@ function mapInk(value, reverse = false) {
         reverse ? paperY(y, newPitch, oldPitch, newExtent, oldExtent)
             : paperY(y, oldPitch, newPitch, oldExtent, newExtent)])));
 }
-const ink = mapInk(Array.from({length: count}, (_, i) => initial[i] ?? []));
-const savedInk = () => mapInk(ink, true);
+// Persist x in the original calibrated cell coordinates. Wider rows can store
+// x > 1; reopening at another width preserves millimetres rather than stretching ink.
+let storedExtent = alphabetRow ? 0 : 1;
+for (const cell of initial) for (const stroke of cell) for (const point of stroke) storedExtent = Math.max(storedExtent, point[0] || 0);
+const resizeWidth = !fullSheet && !square && !plain && (availableWidth || storedExtent > 1);
+const baseCell = resizeWidth ? (sentence.length ? sentenceWidth : columns * parseFloat(getComputedStyle(container).getPropertyValue('--cell'))) : 1;
+let widthRatio = resizeWidth ? Math.max(storedExtent, availableWidth ? widthSurface.getBoundingClientRect().width / baseCell : 1) : 1;
+if (!Number.isFinite(widthRatio) || widthRatio <= 0) widthRatio = 1;
+if (resizeWidth && baseCell * storedExtent > widthSurface.getBoundingClientRect().width) {
+    container.classList.add('ink-available-width');
+    widthSurface.style.minWidth = baseCell * storedExtent + 'px';
+}
+function mapWidth(value, reverse = false) {
+    return value.map(cell => cell.map(stroke => stroke.map(([x,y]) => [reverse ? x * widthRatio : x / widthRatio, y])));
+}
+const ink = mapWidth(mapInk(Array.from({length: count}, (_, i) => initial[i] ?? [])));
+const savedInk = () => mapInk(mapWidth(ink, true), true);
 const cells = [];
 const message = container.querySelector("[role=status]");
 let active = null;
@@ -176,6 +212,8 @@ function paper(index) {
         canvas.width = Math.max(1, Math.min(1800, Math.round(width * 2)));
         canvas.height = Math.max(1, Math.min(1800, Math.round(height * 2)));
     }
+    canvas.dataset.baseWidth = canvas.width;
+    if (resizeWidth) canvas.width = Math.max(1, Math.round(canvas.width * widthRatio));
     canvas.dataset.cell = index;
     if (index < noteColumns) {
         const label = noteColumns === 1
@@ -189,7 +227,8 @@ function paper(index) {
         canvas.setAttribute("aria-label", index === 0 && modelCell
             ? text("नमूना", "Example")
             : text("लिखने की जगह", "Writing space"));
-        grid.append(canvas);
+        if (example && index === 0) example.append(canvas);
+        else if (!(example && index === columns)) grid.append(canvas);
     }
     return canvas;
 }
@@ -208,13 +247,16 @@ function glyph(ctx, text, kind, width = ctx.canvas.width) {
         return;
     }
     if (englishPaper) {
-        drawEnglishModel(ctx, text);
+        if (alphabetRow) drawAlphabetRow(ctx, text, width);
+        else drawEnglishModel(ctx, text);
+        if (/[ij.]/.test(text)) roundModelDots(ctx);
         ctx.restore();
         return;
     }
     useHindiFont(ctx);
     ctx.textAlign = sentence.length ? "left" : "center";
     ctx.fillText(text, sentence.length ? glyphPadding / 2 : width / 2, 143, width - glyphPadding);
+    if (/[ंः]/u.test(text)) roundModelDots(ctx);
     ctx.restore();
 }
 
@@ -251,8 +293,25 @@ function drawHandwrittenFour(ctx, text) {
     }
 }
 
-function drawEnglishModel(ctx, text) {
-    const width = ctx.canvas.width;
+function drawAlphabetRow(ctx, text, width) {
+    // Three repetitions per old 40 mm cell retain the original model centres
+    // at 20, 60 and 100 mm, while filling the entire available writing row.
+    const pitch = rowHeight * (40 / 3) / 16;
+    const tile = document.createElement('canvas');
+    tile.width = pitch; tile.height = rowHeight;
+    const modelContext = tile.getContext('2d');
+    modelContext.fillStyle = ctx.fillStyle;
+    drawEnglishModel(modelContext, text, pitch);
+    if (/[ij]/.test(text)) roundModelDots(modelContext);
+    const pixels = modelContext.getImageData(0,0,tile.width,tile.height).data;
+    let right = 0;
+    for (let y=0;y<tile.height;y++) for(let x=0;x<tile.width;x++)
+        if (pixels[(y*tile.width+x)*4+3]>100) right=Math.max(right,x);
+    for(let left=0;left+right<width-4;left+=pitch) ctx.drawImage(tile,left,0);
+    tile.width=tile.height=1;
+}
+
+function drawEnglishModel(ctx, text, width = Math.ceil(ctx.canvas.width / Math.max(1, ctx.getTransform().a))) {
     const height = rowHeight;
     const source = document.createElement("canvas");
     source.width = width;
@@ -265,7 +324,37 @@ function drawEnglishModel(ctx, text) {
     const baseline = 145;
     const cap = Math.round(modelContext.measureText("H").actualBoundingBoxAscent);
     const xHeight = Math.round(modelContext.measureText("x").actualBoundingBoxAscent);
-    modelContext.fillText(text, sentence.length ? glyphPadding / 2 : width / 2, baseline, width - glyphPadding);
+    // Explicit school forms also apply inside words, with the font's spacing.
+    const advances = Array.from(text, ch => modelContext.measureText(ch).width);
+    const total = advances.reduce((sum, value) => sum + value, 0);
+    modelContext.save();
+    modelContext.translate(sentence.length ? glyphPadding / 2 : width / 2, 0);
+    const fit = Math.min(1, (width - glyphPadding) / Math.max(1, total));
+    modelContext.scale(fit, 1);
+    let left = sentence.length ? 0 : -total / 2;
+    modelContext.textAlign = 'left';
+    for (const [i, ch] of Array.from(text).entries()) {
+        const advance = advances[i];
+        if (ch === 'M' || ch === 'l') {
+            const top = baseline - cap, bottom = baseline;
+            modelContext.beginPath();
+            if (ch === 'l') {
+                modelContext.moveTo(left + advance / 2, top);
+                modelContext.lineTo(left + advance / 2, bottom);
+            } else {
+                const x = left + advance * .14, right = left + advance * .86;
+                modelContext.moveTo(x, bottom); modelContext.lineTo(x, top);
+                modelContext.lineTo(left + advance / 2, top + cap * .58);
+                modelContext.lineTo(right, top); modelContext.lineTo(right, bottom);
+            }
+            modelContext.strokeStyle = modelContext.fillStyle;
+            modelContext.lineWidth = 9; modelContext.lineCap = modelContext.lineJoin = 'round';
+            modelContext.stroke();
+        } else modelContext.fillText(ch, left, baseline);
+        left += advance;
+    }
+    modelContext.restore();
+    if (/[ij.]/.test(text)) roundModelDots(modelContext);
 
     // Align the cap line, x-height and baseline with the printed workbook guides.
     const input = [0, baseline - cap, baseline - xHeight, baseline, height];
@@ -343,8 +432,10 @@ function guide(canvas, index) {
         // Preserve subpixel counters in handwritten Hindi, including when matras
         // select alternate glyphs. Reduce coordinates only after extracting paths.
         const resolution = !square && !englishPaper ? 3 : 1;
-        const paths = traceGuide(template(canvas, index, resolution), canvas.width * resolution, canvas.height * resolution);
-        guides.set(character, paths.map(path => path.map(([x,y]) => [x/resolution,y/resolution])));
+        const paths = traceGuide(template(canvas, index, resolution), canvas.width * resolution, canvas.height * resolution, true);
+        const scaled = paths.map(path => path.map(([x,y]) => [x/resolution,y/resolution]));
+        scaled.marks = (paths.marks || []).map(([x,y,r]) => [x/resolution,y/resolution,r/resolution]);
+        guides.set(character, scaled);
         // Feedback uses the 1x mask. Never retain the much larger extraction mask.
         if (resolution > 1) references.delete(character + '/' + resolution);
     }
@@ -543,6 +634,33 @@ if (!readonly) {
 }
 
 
+// Resize backing stores together with the displayed rows. Learner strokes retain
+// their calibrated width; guides and model masks are regenerated at the new size.
+let widthObserver, widthRemoval;
+if (resizeWidth && typeof ResizeObserver !== 'undefined') {
+    widthObserver = new ResizeObserver(() => {
+        if (!container.isConnected) return;
+        const ratio = widthSurface.getBoundingClientRect().width / baseCell;
+        if (!Number.isFinite(ratio) || ratio <= 0 || Math.abs(ratio - widthRatio) < .001) return;
+        finishActive();
+        const previous = widthRatio;
+        widthRatio = ratio;
+        for (const cell of ink) for (const stroke of cell) for (const p of stroke) p[0] *= previous / ratio;
+        for (const entry of history) for (const removed of entry.removed || [])
+            for (const p of removed.stroke) p[0] *= previous / ratio;
+        guides.clear(); references.clear();
+        cells.forEach((canvas,index) => {
+            canvas.width = Math.max(1, Math.round(Number(canvas.dataset.baseWidth) * ratio));
+            draw(index);
+        });
+    });
+    widthObserver.observe(widthSurface);
+    widthRemoval = new MutationObserver(() => {
+        if (!container.isConnected) { widthObserver.disconnect(); widthRemoval.disconnect(); }
+    });
+    widthRemoval.observe(document.body, {childList:true,subtree:true});
+}
+
 if (lifetime) {
     // Dioxus keeps the message channel open while this promise is pending.
     // Observe removal instead of polling the DOM on every open writing pad.
@@ -552,6 +670,7 @@ if (lifetime) {
     observer.observe(document.body, {childList: true, subtree: true});
     if (!container.isConnected) finish();
     await lifetime;
+    widthObserver?.disconnect(); widthRemoval?.disconnect();
     observer.disconnect();
     listeners.abort();
     cancelAnimationFrame(frame);

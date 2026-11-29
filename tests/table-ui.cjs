@@ -50,7 +50,8 @@ async function run(profile, check) {
   await button(page,'Multiplication tables 1 to 10').click();
   await button(page,'3 times table').click();
   await page.getByRole('heading',{name:'The complete 3 times table: ×1 to ×10',exact:true}).waitFor();
-  assert.equal(await page.locator('.table-practice form').count(),10);
+  await page.locator('.table-answer-entry form').waitFor();
+  assert.equal(await page.locator('.table-answer-entry form').count(),1);
   await page.locator('.table-concept summary').click();
   assert.equal(await page.locator('.table-concept figure').count(),11);
   assert.equal(await page.locator('.table-concept figure .table-dot').count(),165);
@@ -65,13 +66,13 @@ async function run(profile, check) {
   assert.ok(pattern.x>meaning.x && Math.abs(pattern.y-meaning.y)<2,'Concept uses two columns');
   await page.screenshot({path:path.join(output,'table-concept-full.png'),fullPage:true});
   await page.locator('.table-concept summary').click();
-  assert.equal(await page.locator('.table-sheet .table-practice').count(),1);
-  assert.equal(await button(page,'Next').count(),0);
+  assert.equal(await page.locator('.table-sheet .table-answer-entry').count(),1);
+  assert.equal(await button(page,'Next').isDisabled(),true);
   for(let groups=1;groups<=10;groups++) {
-   const row=page.locator('.table-practice form').nth(groups-1);
+   const row=page.locator('.table-answer-entry form');
    await row.getByRole('textbox').fill(String(3*groups));
    await row.getByRole('button',{name:'Check',exact:true}).click();
-   if(groups<10) assert.equal(await button(page,'Next').count(),0);
+   if(groups<10) { await button(page,'Next').click(); await page.getByLabel(`3 × ${groups+1} =`,{exact:true}).waitFor(); }
   }
   await button(page,'Next').waitFor();
   await page.screenshot({path:path.join(output,'table-practice.png'),fullPage:true});
@@ -98,9 +99,11 @@ async function run(profile, check) {
   await page.mouse.move(box.x+box.width*.6,box.y+box.height*.7,{steps:5});
   await page.mouse.up();
   await button(page,'Enter answer').click();
-  const answers=page.getByLabel('Enter the numbers you wrote, in order.',{exact:true});
-  await answers.fill('10, 20, 30, 40, 50, 60, 70, 80, 90, 100');
-  await button(page,'Check').click();
+  for(let groups=1;groups<=10;groups++) {
+   await page.getByLabel(`10 × ${groups} =`,{exact:true}).fill(String(10*groups));
+   await button(page,'Check').click();
+   await button(page,'Next').click();
+  }
   await page.getByRole('heading',{name:'Worked solution',exact:true}).waitFor();
   assert.equal((await page.locator('.passage').innerText()).split('\n').length,10);
   await button(page,'Next').click();

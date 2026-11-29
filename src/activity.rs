@@ -20,6 +20,8 @@ pub struct ActivityDraft {
     pub answer_mode: bool,
     pub starter: Option<String>,
     pub write_mode: bool,
+    pub table_entry: TableEntry,
+    pub table_checking_writing: bool,
 }
 
 #[derive(Clone, Copy)]
@@ -77,7 +79,19 @@ fn SolveActivity(
     on_ink: EventHandler<Ink>,
     on_input: EventHandler<Input>,
 ) -> Element {
-    let mut checked = use_signal(|| None::<Ink>);
+    let memory = try_use_context::<ActivityMemory>();
+    let resume = table_size.is_some() && memory.is_some_and(|m| m.0.peek().table_checking_writing);
+    let mut checked = use_signal(|| resume.then(|| initial.clone()));
+    use_effect(move || {
+        let checking = checked().is_some();
+        if table_size.is_some() {
+            if let Some(mut memory) = memory {
+                if memory.0.peek().table_checking_writing != checking {
+                    memory.0.write().table_checking_writing = checking;
+                }
+            }
+        }
+    });
     let mut correct = use_signal(|| None::<bool>);
     let mut tried = use_signal(|| false);
     let equation = if notebook { helper } else { None };
@@ -123,9 +137,19 @@ fn SolveActivity(
                     }), {language.text("आगे", "Next")} }
                 }
             } else {
-                NumberCheck { label: answer_label, expected: answer, language,
-                    on_correct: move |_| correct.set(Some(true)), on_wrong: move |_| { note_error(); tried.set(true); } }
-                button { class: "quiet", onclick: move |_| { checked.set(None); tried.set(false); },
+                if let Some(size) = table_size {
+                    TableAnswers { size, language, written: true,
+                        on_done: move |_| correct.set(Some(true)) }
+                } else {
+                    NumberCheck { label: answer_label, expected: answer, language,
+                        on_correct: move |_| correct.set(Some(true)), on_wrong: move |_| { note_error(); tried.set(true); } }
+                }
+                button { class: "quiet", onclick: move |_| {
+                    checked.set(None); tried.set(false);
+                    if table_size.is_some() {
+                        if let Some(mut memory) = memory { memory.0.write().table_entry = TableEntry::default(); }
+                    }
+                },
                     {language.text("लिखा हुआ बदलो", "Edit writing")} }
                 if tried() {
                     button { class: "quiet", onclick: move |_| { note_solution(); correct.set(Some(false)); },
@@ -171,6 +195,7 @@ fn Choice(
     let mut wrong = use_signal(|| saved.selected.is_some_and(|index| index != question.answer));
     let mut correct = use_signal(|| saved.selected == Some(question.answer));
     let mut selected = use_signal(|| saved.selected);
+    let choices = use_signal(|| crate::choices::four(&question,saved.selected));
     use_effect(move || {
         let (shown, missed, selected) = (show(), missed(), selected());
         if let Some(mut memory) = memory {
@@ -190,14 +215,19 @@ fn Choice(
             button { class: "quiet", onclick: move |_| { note_hint(); missed.set(true); show.set(true); }, {language.text("संकेत चाहिए", "I need a hint")} }
         } else {
         div { class: "cards answers",
-            for (index, option) in q.options.iter().enumerate() {
-                button { key: "{index}", disabled: correct(), onclick: move |_| {
+            for (index, option) in choices() {
+                button { key: "{index}", disabled: correct(), aria_pressed: selected()==Some(index),
+                    class: if selected()==Some(index) { if index==q.answer { "answer-choice answer-correct" } else { "answer-choice answer-wrong" } } else { "answer-choice" },
+                    onclick: move |_| {
                     if !correct() {
                         selected.set(Some(index));
                         if index == q.answer { correct.set(true); }
                         else { note_error(); missed.set(true); wrong.set(true); }
                     }
-                }, "{option}" }
+                },
+                    if selected()==Some(index) { span { class: "choice-mark", aria_hidden: "true", if index==q.answer { "✓" } else { "✕" } } }
+                    "{option}"
+                }
             }
         }
         if correct() {
@@ -410,6 +440,149 @@ pub(crate) fn TableConcept(size: u8, language: Language) -> Element {
     }
 }
 
+// Stored inside the existing exercise draft, independently of ink and rough work.
+#[derive(Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
+#[serde(default)]
+pub struct TableEntry {
+    size: u8,
+    index: usize,
+    answers: [String; 10],
+    correct: [bool; 10],
+    wrong: bool,
+    missed: bool,
+}
+
+impl TableEntry {
+    fn restored(mut self, size: u8) -> Self {
+        if self.size != size { return Self { size, ..Self::default() }; }
+        // Reject stale checked answers and never skip unfinished facts.
+        for index in 0..10 {
+            self.correct[index] &= crate::math_help::parse_numbers(&self.answers[index])
+                == Some(vec![size * (index as u8 + 1)]);
+        }
+        self.index = self.index.min(9);
+        if let Some(first) = self.correct.iter().position(|done| !done) {
+            self.index = self.index.min(first);
+        }
+        self
+    }
+}
+
+#[cfg(test)]
+mod table_entry_tests {
+    use super::*;
+
+    #[test]
+    fn older_drafts_default_to_an_unanswered_table() {
+        let old: ActivityDraft = serde_json::from_str("{}").unwrap();
+        let restored = old.table_entry.restored(10);
+        assert_eq!(restored.index, 0);
+        assert!(restored.correct.iter().all(|done| !done));
+        assert!(!old.table_checking_writing);
+    }
+
+    #[test]
+    fn restore_retains_partial_work_and_errors_but_rejects_stale_confirmations() {
+        let mut entry = TableEntry { size: 10, index: 1, missed: true, ..Default::default() };
+        entry.answers[0] = "१०".into(); entry.correct[0] = true;
+        entry.answers[1] = "2".into();
+        let round_trip: TableEntry = serde_json::from_str(&serde_json::to_string(&entry).unwrap()).unwrap();
+        assert!(round_trip.clone().restored(10) == entry);
+        entry.correct[1] = true; entry.index = usize::MAX;
+        let repaired = entry.clone().restored(10);
+        assert_eq!(repaired.index, 1); assert!(!repaired.correct[1]);
+        assert!(repaired.missed);
+        let other_table = entry.restored(3);
+        assert_eq!(other_table.index, 0);
+        assert!(other_table.answers.iter().all(String::is_empty));
+    }
+}
+
+#[component]
+fn TableAnswers(size: u8, language: Language, #[props(default)] written: bool,
+    on_done: EventHandler<bool>) -> Element {
+    let memory = try_use_context::<ActivityMemory>();
+    let saved = memory.map(|m| m.0.peek().table_entry.clone()).unwrap_or_default();
+    let mut entry = use_signal(|| saved.restored(size));
+    use_effect(move || {
+        let value = entry();
+        if let Some(mut memory) = memory {
+            if memory.0.peek().table_entry != value { memory.0.write().table_entry = value; }
+        }
+    });
+    let state = entry();
+    let index = state.index;
+    let confirmed = state.correct[index];
+    let answer = state.answers[index].clone();
+    let equation = format!("{size} × {} =", index + 1);
+    let progress = match language {
+        Language::Hindi => format!("पहाड़ा: {} / 10", index + 1),
+        Language::English => format!("Fact {} of 10", index + 1),
+    };
+    let mut edit = move |value: String| {
+        let value: String = value.chars().filter(|ch| ch.is_ascii_digit() || ('०'..='९').contains(ch)).take(3).collect();
+        let mut next = entry.write();
+        if !next.correct[index] { next.answers[index] = value; next.wrong = false; }
+    };
+    rsx! {
+        section { class: "table-answer-entry", aria_label: language.text("पहाड़े का जवाब", "Times table answer"),
+            p { class: "table-fact-progress", "{progress}" }
+            p { if written { {language.text("इस पंक्ति में लिखा जवाब दर्ज करो।", "Enter the answer you wrote in this row.")} }
+                else { {language.text("जवाब दबाओ, फिर जाँचो।", "Tap your answer, then check.")} } }
+            form { onsubmit: move |event| {
+                event.prevent_default();
+                if confirmed || entry.peek().answers[index].is_empty() { return; }
+                let valid = crate::math_help::parse_numbers(&entry.peek().answers[index]) == Some(vec![size * (index as u8 + 1)]);
+                let mut next = entry.write();
+                next.correct[index] = valid;
+                next.wrong = !valid;
+                if !valid { next.missed = true; note_error(); }
+            },
+                label { class: "table-fact-equation", "{equation}"
+                    input { aria_label: equation, r#type: "text", inputmode: "none", autocomplete: "off", maxlength: 3,
+                        value: "{answer}", disabled: confirmed,
+                        oninput: move |event| edit(event.value()) }
+                }
+                div { class: "keypad table-number-pad", role: "group", aria_label: language.text("अंकों का कीपैड", "Numeric keypad"),
+                    for digit in ["1", "2", "3", "4", "5", "6", "7", "8", "9"] {
+                        button { r#type: "button", disabled: confirmed, onclick: move |_| {
+                            let value = format!("{}{digit}", entry.peek().answers[index]); edit(value);
+                        }, "{digit}" }
+                    }
+                    span { aria_hidden: "true" }
+                    button { r#type: "button", disabled: confirmed, onclick: move |_| {
+                        let value = format!("{}0", entry.peek().answers[index]); edit(value);
+                    }, "0" }
+                    button { r#type: "button", disabled: confirmed,
+                        aria_label: language.text("एक अंक मिटाओ", "Backspace"), title: language.text("एक अंक मिटाओ", "Backspace"),
+                        onclick: move |_| { let mut value = entry.peek().answers[index].clone(); value.pop(); edit(value); }, "⌫" }
+                }
+                div { class: "table-fact-feedback", aria_live: "polite",
+                    if confirmed { AnswerFeedback { correct: true, text: language.text("सही!", "Correct!") } }
+                    else if state.wrong { AnswerFeedback { correct: false, text: language.text("फिर कोशिश करो।", "Try again.") } }
+                }
+                div { class: "table-fact-actions",
+                    button { class: "primary", r#type: "submit", disabled: confirmed || answer.is_empty(),
+                        {language.text("जाँचो", "Check")} }
+                    if index < 9 {
+                    button { class: "primary", r#type: "button", disabled: !confirmed,
+                        onclick: move |_| {
+                            if !entry.peek().correct[index] { return; }
+                            if index < 9 { let mut next = entry.write(); next.index += 1; next.wrong = false; }
+                        },
+                        {language.text("आगे", "Next")} }
+                    } else {
+                        button { class: "primary", r#type: "button", disabled: !confirmed || crate::exercise_lock::locked(),
+                            onclick: crate::exercise_lock::guard(move |_| {
+                                if entry.peek().correct.iter().all(|done| *done) { on_done.call(entry.peek().missed); }
+                            }), {language.text("आगे", "Next")} }
+                    }
+                }
+            }
+        }
+    }
+}
+
 #[component]
 fn TableActivity(
     size: u8,
@@ -419,8 +592,6 @@ fn TableActivity(
     language: Language,
     on_input: EventHandler<Input>,
 ) -> Element {
-    let mut completed = use_signal(|| [false; 10]);
-    let mut missed = use_signal(|| false);
     let prompt = match language {
         Language::Hindi => format!("{size} का पूरा पहाड़ा: ×1 से ×10"),
         Language::English => format!("The complete {size} times table: ×1 to ×10"),
@@ -436,18 +607,8 @@ fn TableActivity(
                 on_ink: move |ink| on_input.call(Input::Draft(ink)), on_input }
         } else {
             h2 { "{prompt}" }
-            p { {language.text("सभी दस जवाब भरो और जाँचो।", "Fill in and check all ten answers.")} }
-            div { class: "table-practice",
-                for groups in 1u8..=10 {
-                    NumberCheck { key: "{groups}", label: format!("{size} × {groups} ="),
-                        expected: vec![size * groups], language,
-                        on_correct: move |_| completed.write()[usize::from(groups - 1)] = true,
-                        on_wrong: move |_| { note_error(); missed.set(true); } }
-                }
-            }
-            if completed().iter().all(|done| *done) {
-                CorrectAnswer { language, on_advance: move |_| on_input.call(Input::Answer(missed())) }
-            }
+            TableAnswers { size, language,
+                on_done: move |missed| on_input.call(Input::Answer(missed)) }
         }
         }
     }
@@ -457,6 +618,7 @@ fn TableActivity(
 pub fn Activity(
     kind: Kind,
     #[props(default)] picture: Option<String>,
+    #[props(default)] rough_key: Option<String>,
     initial: Ink,
     scale: PaperScale,
     #[props(default)] recall: bool,
@@ -605,24 +767,29 @@ pub fn Activity(
             }
         }
         crate::exercise_lock::LockControl { language }
-        {content} } }
+        {content}
+        if let Some(exercise_key) = rough_key {
+            crate::rough_sheet::ExerciseRoughWork { exercise_key, language, scale }
+        }
+        } }
 }
 
 
 #[component]
 pub fn RememberedActivity(
     data: Signal<crate::state::State>, commit: Callback<crate::state::State>, memory_key: String,
-    kind: Kind, #[props(default)] picture: Option<String>, initial: Ink, scale: PaperScale,
+    kind: Kind, #[props(default)] picture: Option<String>, #[props(default)] math: bool, initial: Ink, scale: PaperScale,
     #[props(default)] recall: bool, #[props(default)] helper_draft: HelperDraft,
     #[props(default)] language: Language, #[props(default)] ruled_paper: Paper,
     #[props(default)] handwriting: bool, #[props(default)] revision_source: Option<(Ink,usize)>,
     on_input: EventHandler<Input>,
 ) -> Element {
+    let rough_key = math.then(|| memory_key.clone());
     let memory = use_signal(||data.peek().activity_drafts.get(&memory_key).cloned().unwrap_or_default());
     use_context_provider(||ActivityMemory(memory));
     use_effect(move || {
         let draft=memory(); let mut next=data.peek().clone();
         if next.activity_drafts.get(&memory_key)!=Some(&draft) { next.activity_drafts.insert(memory_key.clone(),draft); commit.call(next); }
     });
-    rsx! { Activity { kind,picture,initial,scale,recall,helper_draft,language,ruled_paper,handwriting,revision_source,on_input } }
+    rsx! { Activity { kind,picture,rough_key,initial,scale,recall,helper_draft,language,ruled_paper,handwriting,revision_source,on_input } }
 }

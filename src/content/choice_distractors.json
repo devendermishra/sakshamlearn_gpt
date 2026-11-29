@@ -1,0 +1,7339 @@
+[
+  {
+    "prompt": "परिवार के किसी सदस्य का नाम चुनो।",
+    "options": [
+      "कमरा",
+      "माँ"
+    ],
+    "extras": [
+      "किताब",
+      "गेंद"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: स्कूल के बाद मैं ___ जाता हूँ।",
+    "options": [
+      "घर",
+      "पापा"
+    ],
+    "extras": [
+      "कलम",
+      "पानी"
+    ]
+  },
+  {
+    "prompt": "प से शुरू होने वाला शब्द कौन-सा है?",
+    "options": [
+      "माँ",
+      "पापा"
+    ],
+    "extras": [
+      "किताब",
+      "गेंद"
+    ]
+  },
+  {
+    "prompt": "घर के अंदर क्या होता है?",
+    "options": [
+      "कमरा",
+      "सड़क"
+    ],
+    "extras": [
+      "बादल",
+      "नदी"
+    ]
+  },
+  {
+    "prompt": "कमरे में कौन बैठे हैं?",
+    "options": [
+      "माँ और पापा",
+      "मेरे दोस्त"
+    ],
+    "extras": [
+      "मेरे शिक्षक",
+      "मेरे पड़ोसी"
+    ]
+  },
+  {
+    "prompt": "किससे लिखते हैं?",
+    "options": [
+      "कलम",
+      "बस्ता"
+    ],
+    "extras": [
+      "चम्मच",
+      "गेंद"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मैं ___ पढ़ती हूँ।",
+    "options": [
+      "कलम",
+      "किताब"
+    ],
+    "extras": [
+      "गेंद",
+      "जूता"
+    ]
+  },
+  {
+    "prompt": "स्कूल ले जाने के लिए किताबें किसमें रखोगे?",
+    "options": [
+      "बस्ते में",
+      "पानी में"
+    ],
+    "extras": [
+      "पेड़ पर",
+      "सड़क पर"
+    ]
+  },
+  {
+    "prompt": "बच्चे पढ़ने कहाँ जाते हैं?",
+    "options": [
+      "बस्ता",
+      "स्कूल"
+    ],
+    "extras": [
+      "रसोई",
+      "जंगल"
+    ]
+  },
+  {
+    "prompt": "किताब कहाँ रखी?",
+    "options": [
+      "मेज़ पर",
+      "बस्ते में"
+    ],
+    "extras": [
+      "खिड़की पर",
+      "कुर्सी के नीचे"
+    ]
+  },
+  {
+    "prompt": "प्यास लगे तो क्या पियोगे?",
+    "options": [
+      "रोटी",
+      "पानी"
+    ],
+    "extras": [
+      "किताब",
+      "कलम"
+    ]
+  },
+  {
+    "prompt": "कौन-सा शब्द खाने की चीज़ है?",
+    "options": [
+      "रोटी",
+      "दूध"
+    ],
+    "extras": [
+      "बस्ता",
+      "मेज़"
+    ]
+  },
+  {
+    "prompt": "कौन-से शब्द में ‘े’ की मात्रा है?",
+    "options": [
+      "सेब",
+      "रोटी"
+    ],
+    "extras": [
+      "किताब",
+      "गुलाब"
+    ]
+  },
+  {
+    "prompt": "कौन-सा फल खाया?",
+    "options": [
+      "सेब",
+      "रोटी"
+    ],
+    "extras": [
+      "कलम",
+      "बस्ता"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मुझे पानी ___ है।",
+    "options": [
+      "पीना",
+      "खेलना"
+    ],
+    "extras": [
+      "सोना",
+      "दौड़ना"
+    ]
+  },
+  {
+    "prompt": "गेंद से क्या करना पसंद है?",
+    "options": [
+      "खाना",
+      "खेलना"
+    ],
+    "extras": [
+      "पीना",
+      "सोना"
+    ]
+  },
+  {
+    "prompt": "मुझे कहानी ___ पसंद है।",
+    "options": [
+      "पढ़ना",
+      "पीना"
+    ],
+    "extras": [
+      "खाना",
+      "सोना"
+    ]
+  },
+  {
+    "prompt": "कौन-सा काम रोटी से जुड़ा है?",
+    "options": [
+      "खेलना",
+      "खाना"
+    ],
+    "extras": [
+      "दौड़ना",
+      "सोना"
+    ]
+  },
+  {
+    "prompt": "किताब से जुड़ा काम कौन-सा है?",
+    "options": [
+      "पीना",
+      "पढ़ना"
+    ],
+    "extras": [
+      "खाना",
+      "सोना"
+    ]
+  },
+  {
+    "prompt": "कौन-सा शब्द रंग बताता है?",
+    "options": [
+      "बड़ा",
+      "नीला"
+    ],
+    "extras": [
+      "छोटा",
+      "गोल"
+    ]
+  },
+  {
+    "prompt": "‘बड़ा’ का उलटा कौन-सा शब्द है?",
+    "options": [
+      "छोटा",
+      "लाल"
+    ],
+    "extras": [
+      "नीला",
+      "गोल"
+    ]
+  },
+  {
+    "prompt": "टमाटर पककर किस रंग का होता है?",
+    "options": [
+      "नीला",
+      "लाल"
+    ],
+    "extras": [
+      "हरा",
+      "पीला"
+    ]
+  },
+  {
+    "prompt": "चूहे की तुलना में हाथी कैसा है?",
+    "options": [
+      "बड़ा",
+      "छोटा"
+    ],
+    "extras": [
+      "पतला",
+      "बहुत छोटा"
+    ]
+  },
+  {
+    "prompt": "डिब्बे का रंग क्या है?",
+    "options": [
+      "लाल",
+      "नीला"
+    ],
+    "extras": [
+      "हरा",
+      "पीला"
+    ]
+  },
+  {
+    "prompt": "किसी से मिलते समय क्या कह सकते हो?",
+    "options": [
+      "धन्यवाद",
+      "नमस्ते"
+    ],
+    "extras": [
+      "विदा",
+      "शुभ रात्रि"
+    ]
+  },
+  {
+    "prompt": "दोस्त ने मदद की। उससे क्या कहोगे?",
+    "options": [
+      "धन्यवाद",
+      "कृपया"
+    ],
+    "extras": [
+      "विदा",
+      "शुभ रात्रि"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: गलती हो गई, मुझे ___ करना।",
+    "options": [
+      "नमस्ते",
+      "माफ़"
+    ],
+    "extras": [
+      "कृपया",
+      "धन्यवाद"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: ___ मुझे एक कलम दीजिए।",
+    "options": [
+      "कृपया",
+      "धन्यवाद"
+    ],
+    "extras": [
+      "विदा",
+      "माफ़"
+    ]
+  },
+  {
+    "prompt": "कुछ माँगते समय क्या कहोगे?",
+    "options": [
+      "कृपया",
+      "नमस्ते"
+    ],
+    "extras": [
+      "विदा",
+      "शुभ रात्रि"
+    ]
+  },
+  {
+    "prompt": "‘मेरी कलम ___ है?’ जवाब है ‘मेज़ पर।’",
+    "options": [
+      "कहाँ",
+      "कौन"
+    ],
+    "extras": [
+      "कब",
+      "क्या"
+    ]
+  },
+  {
+    "prompt": "किसी व्यक्ति के बारे में पूछने वाला शब्द चुनो।",
+    "options": [
+      "क्या",
+      "कौन"
+    ],
+    "extras": [
+      "कहाँ",
+      "कब"
+    ]
+  },
+  {
+    "prompt": "‘डिब्बे में ___ है?’ जवाब है ‘एक गेंद।’",
+    "options": [
+      "क्या",
+      "कब"
+    ],
+    "extras": [
+      "कहाँ",
+      "कौन"
+    ]
+  },
+  {
+    "prompt": "समय पूछने वाला शब्द चुनो।",
+    "options": [
+      "कहाँ",
+      "कब"
+    ],
+    "extras": [
+      "क्या",
+      "कौन"
+    ]
+  },
+  {
+    "prompt": "जूते कहाँ हैं?",
+    "options": [
+      "दरवाज़े के पास",
+      "मेज़ के नीचे"
+    ],
+    "extras": [
+      "अलमारी में",
+      "छत पर"
+    ]
+  },
+  {
+    "prompt": "‘नज़दीक’ के लिए कौन-सा शब्द इस्तेमाल करते हैं?",
+    "options": [
+      "पास",
+      "पीछे"
+    ],
+    "extras": [
+      "दूर",
+      "ऊपर"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मेरा घर दो दुकानों के ___ है।",
+    "options": [
+      "नीचे",
+      "बीच"
+    ],
+    "extras": [
+      "ऊपर",
+      "अंदर"
+    ]
+  },
+  {
+    "prompt": "मैं कतार में रीना के बाद खड़ी हूँ। मैं रीना के ___ हूँ।",
+    "options": [
+      "पीछे",
+      "पास"
+    ],
+    "extras": [
+      "आगे",
+      "नीचे"
+    ]
+  },
+  {
+    "prompt": "गेंद कहाँ है?",
+    "options": [
+      "दो थैलों के बीच",
+      "दरवाज़े के पीछे"
+    ],
+    "extras": [
+      "मेज़ के ऊपर",
+      "कुर्सी के नीचे"
+    ]
+  },
+  {
+    "prompt": "कौन-सा शब्द शुरू का काम बताता है?",
+    "options": [
+      "पहले",
+      "बाद"
+    ],
+    "extras": [
+      "कल",
+      "पीछे"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: खाने के ___ मैं हाथ धोता हूँ, फिर खाना शुरू करता हूँ।",
+    "options": [
+      "पहले",
+      "बाद"
+    ],
+    "extras": [
+      "नीचे",
+      "बीच"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: खाना खाया, उसके ___ खेला।",
+    "options": [
+      "पहले",
+      "बाद"
+    ],
+    "extras": [
+      "नीचे",
+      "बीच"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मैंने किताब ___ कलम ली।",
+    "options": [
+      "लेकिन",
+      "और"
+    ],
+    "extras": [
+      "क्योंकि",
+      "फिर"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मैं रुकी ___ रास्ता गीला था।",
+    "options": [
+      "क्योंकि",
+      "और"
+    ],
+    "extras": [
+      "लेकिन",
+      "फिर"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मैं खेलना चाहती थी, ___ देर हो गई।",
+    "options": [
+      "और",
+      "लेकिन"
+    ],
+    "extras": [
+      "क्योंकि",
+      "नीचे"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: पहले हाथ धोए, ___ खाना खाया।",
+    "options": [
+      "फिर",
+      "लेकिन"
+    ],
+    "extras": [
+      "क्योंकि",
+      "नीचे"
+    ]
+  },
+  {
+    "prompt": "कौन-सा शब्द रुकने का कारण बताता है?",
+    "options": [
+      "क्योंकि",
+      "फिर"
+    ],
+    "extras": [
+      "और",
+      "लेकिन"
+    ]
+  },
+  {
+    "prompt": "माला किसके पास है?",
+    "options": [
+      "रवि",
+      "मीना"
+    ],
+    "extras": [
+      "रानी",
+      "अमन"
+    ]
+  },
+  {
+    "prompt": "मीना क्या पढ़ रही है? एक शब्द लिखो।",
+    "options": [
+      "किताब",
+      "माला"
+    ],
+    "extras": [
+      "कलम",
+      "गेंद"
+    ]
+  },
+  {
+    "prompt": "लाल गेंद कहाँ थी?",
+    "options": [
+      "थैले में",
+      "मेज़ पर"
+    ],
+    "extras": [
+      "खिड़की पर",
+      "बिस्तर पर"
+    ]
+  },
+  {
+    "prompt": "चिड़िया कैसे उड़ती है?",
+    "options": [
+      "पंख हिलाकर",
+      "दौड़कर"
+    ],
+    "extras": [
+      "तैरकर",
+      "रेंगकर"
+    ]
+  },
+  {
+    "prompt": "थैले में रखी जाने वाली चीज़ चुनो।",
+    "options": [
+      "पेड़",
+      "किताब"
+    ],
+    "extras": [
+      "पहाड़",
+      "नदी"
+    ]
+  },
+  {
+    "prompt": "थैले में क्या था?",
+    "options": [
+      "गेंद",
+      "किताब"
+    ],
+    "extras": [
+      "चम्मच",
+      "जूते"
+    ]
+  },
+  {
+    "prompt": "चिड़िया क्या खाती है?",
+    "options": [
+      "फल",
+      "दाना"
+    ],
+    "extras": [
+      "मिट्टी",
+      "पत्थर"
+    ]
+  },
+  {
+    "prompt": "नीमा किसके साथ मैदान की ओर चली?",
+    "options": [
+      "माँ",
+      "दादी"
+    ],
+    "extras": [
+      "पिता",
+      "भाई"
+    ]
+  },
+  {
+    "prompt": "दादी ने नीमा से क्या कहा?",
+    "options": [
+      "पास बैठो",
+      "किताब पढ़ो"
+    ],
+    "extras": [
+      "सो जाओ",
+      "खाना बनाओ"
+    ]
+  },
+  {
+    "prompt": "मैदान जाने से पहले नीमा क्या लाई?",
+    "options": [
+      "गेंद",
+      "चप्पलें"
+    ],
+    "extras": [
+      "किताब",
+      "डिब्बा"
+    ]
+  },
+  {
+    "prompt": "नीमा पहले कहाँ से लौटी?",
+    "options": [
+      "स्कूल से",
+      "मैदान से"
+    ],
+    "extras": [
+      "बाज़ार से",
+      "बगीचे से"
+    ]
+  },
+  {
+    "prompt": "घर पर कौन थीं?",
+    "options": [
+      "दादी",
+      "माँ"
+    ],
+    "extras": [
+      "बहन",
+      "शिक्षिका"
+    ]
+  },
+  {
+    "prompt": "दादी ने नीमा से क्या कहा?",
+    "options": [
+      "खेलने जाओ",
+      "पास बैठो"
+    ],
+    "extras": [
+      "सो जाओ",
+      "खाना बनाओ"
+    ]
+  },
+  {
+    "prompt": "पहले क्या हुआ?",
+    "options": [
+      "नीमा चप्पलें ले आई",
+      "दोनों मैदान की ओर चलीं"
+    ],
+    "extras": [
+      "नीमा सो गई",
+      "दादी ने खाना बनाया"
+    ]
+  },
+  {
+    "prompt": "घर पर कौन थीं? एक शब्द लिखो।",
+    "options": [
+      "माँ",
+      "दादी"
+    ],
+    "extras": [
+      "बहन",
+      "शिक्षिका"
+    ]
+  },
+  {
+    "prompt": "बच् + चा से कौन-सा शब्द बनता है?",
+    "options": [
+      "बच्चा",
+      "बिल्ली"
+    ],
+    "extras": [
+      "बगीचा",
+      "किताब"
+    ]
+  },
+  {
+    "prompt": "बच्चे ने किसके लिए पानी रखा?",
+    "options": [
+      "अपने लिए",
+      "बिल्ली के लिए"
+    ],
+    "extras": [
+      "चिड़िया के लिए",
+      "पौधे के लिए"
+    ]
+  },
+  {
+    "prompt": "कविता में टप-टप क्या पड़ीं?",
+    "options": [
+      "बूँदें",
+      "पत्तियाँ"
+    ],
+    "extras": [
+      "फूल",
+      "पत्थर"
+    ]
+  },
+  {
+    "prompt": "किस शब्द में ल् + ल आता है?",
+    "options": [
+      "बच्चा",
+      "बिल्ली"
+    ],
+    "extras": [
+      "कमरा",
+      "किताब"
+    ]
+  },
+  {
+    "prompt": "बच्चे ने पानी क्यों रखा?",
+    "options": [
+      "बिल्ली के लिए",
+      "बस्ता धोने के लिए"
+    ],
+    "extras": [
+      "खिलौना धोने के लिए",
+      "पौधे के लिए"
+    ]
+  },
+  {
+    "prompt": "टप-टप किसकी आवाज़ है?",
+    "options": [
+      "हवा की",
+      "बूँदों की"
+    ],
+    "extras": [
+      "पत्तों की",
+      "घंटी की"
+    ]
+  },
+  {
+    "prompt": "नाव निकालने के लिए बहन ने क्या लिया?",
+    "options": [
+      "डंडी",
+      "पत्थर"
+    ],
+    "extras": [
+      "रस्सी",
+      "चम्मच"
+    ]
+  },
+  {
+    "prompt": "नाव फँसी तो किसने मदद की?",
+    "options": [
+      "आरव की बहन ने",
+      "किसी ने नहीं"
+    ],
+    "extras": [
+      "आरव के मित्र ने",
+      "आरव के पिता ने"
+    ]
+  },
+  {
+    "prompt": "कविता में उजला दीप किसने जलाया?",
+    "options": [
+      "चाँद ने",
+      "बादल ने"
+    ],
+    "extras": [
+      "सूरज ने",
+      "हवा ने"
+    ]
+  },
+  {
+    "prompt": "नाव को किनारे किसने किया?",
+    "options": [
+      "आरव की बहन ने",
+      "आरव ने"
+    ],
+    "extras": [
+      "आरव के मित्र ने",
+      "आरव के पिता ने"
+    ]
+  },
+  {
+    "prompt": "कविता में तारा कब आया?",
+    "options": [
+      "सुबह",
+      "रात में"
+    ],
+    "extras": [
+      "दोपहर",
+      "शाम से पहले"
+    ]
+  },
+  {
+    "prompt": "सही वर्तनी चुनो।",
+    "options": [
+      "बिली",
+      "बिल्ली"
+    ],
+    "extras": [
+      "बील्ली",
+      "बिलि"
+    ]
+  },
+  {
+    "prompt": "कहानी में बीज बोने के बाद क्या किया?",
+    "options": [
+      "पानी दिया",
+      "बीज खरीदा"
+    ],
+    "extras": [
+      "फूल तोड़ा",
+      "फल खाया"
+    ]
+  },
+  {
+    "prompt": "पौधे की देखभाल का निर्देश चुनो।",
+    "options": [
+      "पौधे को पानी दो।",
+      "पत्तियाँ तोड़ो।"
+    ],
+    "extras": [
+      "जड़ उखाड़ो।",
+      "पौधा कुचलो।"
+    ]
+  },
+  {
+    "prompt": "सही वर्तनी चुनो।",
+    "options": [
+      "कीताब",
+      "किताब"
+    ],
+    "extras": [
+      "कितब",
+      "कतीब"
+    ]
+  },
+  {
+    "prompt": "किस शब्द में ी की मात्रा है?",
+    "options": [
+      "नीमा",
+      "नाम"
+    ],
+    "extras": [
+      "घर",
+      "कमल"
+    ]
+  },
+  {
+    "prompt": "सही शब्द कौन-सा है?",
+    "options": [
+      "माला",
+      "मला"
+    ],
+    "extras": [
+      "मालाा",
+      "मालआ"
+    ]
+  },
+  {
+    "prompt": "सही वाक्य चुनो।",
+    "options": [
+      "मीना किताब पढ़ती है।",
+      "किताब मीना पढ़ती।"
+    ],
+    "extras": [
+      "मीना किताब पढ़ते है।",
+      "मीना किताब पढ़ना हैं।"
+    ]
+  },
+  {
+    "prompt": "What can I see?",
+    "options": [
+      "A fan",
+      "A cap"
+    ],
+    "extras": [
+      "A ball",
+      "A book"
+    ]
+  },
+  {
+    "prompt": "Read ‘I take a nap.’ Which word ends in -ap?",
+    "options": [
+      "Take",
+      "Nap"
+    ],
+    "extras": [
+      "I",
+      "A"
+    ]
+  },
+  {
+    "prompt": "What do I put on?",
+    "options": [
+      "A pan",
+      "A cap"
+    ],
+    "extras": [
+      "A bag",
+      "A sock"
+    ]
+  },
+  {
+    "prompt": "Which sentence has a space between every word?",
+    "options": [
+      "I see a pen.",
+      "Isee apen."
+    ],
+    "extras": [
+      "Iseeapen.",
+      "I seea pen."
+    ]
+  },
+  {
+    "prompt": "Which two letters spell is?",
+    "options": [
+      "s, i",
+      "i, s"
+    ],
+    "extras": [
+      "i, a",
+      "s, a"
+    ]
+  },
+  {
+    "prompt": "What is on the mat?",
+    "options": [
+      "My cap",
+      "My bag"
+    ],
+    "extras": [
+      "My cup",
+      "My pen"
+    ]
+  },
+  {
+    "prompt": "Which sound changes when cap becomes cup?",
+    "options": [
+      "The last sound",
+      "The middle sound"
+    ],
+    "extras": [
+      "The first sound",
+      "All the sounds"
+    ]
+  },
+  {
+    "prompt": "Read ‘The cat is on the mat.’ What is on the mat?",
+    "options": [
+      "A cat",
+      "A cap"
+    ],
+    "extras": [
+      "A dog",
+      "A bag"
+    ]
+  },
+  {
+    "prompt": "Where is the cap?",
+    "options": [
+      "On the mat",
+      "In a bag"
+    ],
+    "extras": [
+      "Under a chair",
+      "On a shelf"
+    ]
+  },
+  {
+    "prompt": "What do I tap?",
+    "options": [
+      "My head",
+      "My feet"
+    ],
+    "extras": [
+      "My knees",
+      "My hands"
+    ]
+  },
+  {
+    "prompt": "Which body part helps you see?",
+    "options": [
+      "Eyes",
+      "Ears"
+    ],
+    "extras": [
+      "Nose",
+      "Skin"
+    ]
+  },
+  {
+    "prompt": "What do I clap?",
+    "options": [
+      "My hands",
+      "My feet"
+    ],
+    "extras": [
+      "My knees",
+      "My head"
+    ]
+  },
+  {
+    "prompt": "When does Asha meet her friend?",
+    "options": [
+      "Before class",
+      "At bedtime"
+    ],
+    "extras": [
+      "After dinner",
+      "At midnight"
+    ]
+  },
+  {
+    "prompt": "Which word begins with a capital letter in ‘Good morning’?",
+    "options": [
+      "morning",
+      "Good"
+    ],
+    "extras": [
+      "good",
+      "good morning"
+    ]
+  },
+  {
+    "prompt": "What can you say when you go to bed?",
+    "options": [
+      "Good night!",
+      "Good afternoon!"
+    ],
+    "extras": [
+      "Good morning!",
+      "Happy birthday!"
+    ]
+  },
+  {
+    "prompt": "Which words can start a chat with a friend?",
+    "options": [
+      "Goodbye!",
+      "Hello, Ria!"
+    ],
+    "extras": [
+      "Go away!",
+      "Leave me alone!"
+    ]
+  },
+  {
+    "prompt": "What does Asha say?",
+    "options": [
+      "Good night!",
+      "Good morning!"
+    ],
+    "extras": [
+      "Good evening!",
+      "Good afternoon!"
+    ]
+  },
+  {
+    "prompt": "Write the name you see.",
+    "options": [
+      "Asha",
+      "Mina"
+    ],
+    "extras": [
+      "Rani",
+      "Tara"
+    ]
+  },
+  {
+    "prompt": "What do the grown birds bring?",
+    "options": [
+      "Food",
+      "A ball"
+    ],
+    "extras": [
+      "A pencil",
+      "A shoe"
+    ]
+  },
+  {
+    "prompt": "‘The bird is in the nest.’ Which word tells where it is?",
+    "options": [
+      "Bird",
+      "In"
+    ],
+    "extras": [
+      "The",
+      "Nest"
+    ]
+  },
+  {
+    "prompt": "Which word starts with the same sound as net?",
+    "options": [
+      "Nose",
+      "Rose"
+    ],
+    "extras": [
+      "Fish",
+      "Bell"
+    ]
+  },
+  {
+    "prompt": "Where does the small sparrow sit?",
+    "options": [
+      "In a nest",
+      "On a mat"
+    ],
+    "extras": [
+      "Under a chair",
+      "In a box"
+    ]
+  },
+  {
+    "prompt": "Say nest. Which word starts with the same sound?",
+    "options": [
+      "Best",
+      "Net"
+    ],
+    "extras": [
+      "Sun",
+      "Hat"
+    ]
+  },
+  {
+    "prompt": "Which animal held on to the tree trunk?",
+    "options": [
+      "A monkey",
+      "A frog"
+    ],
+    "extras": [
+      "A dog",
+      "A duck"
+    ]
+  },
+  {
+    "prompt": "‘A cat sits by a box.’ What is by the box?",
+    "options": [
+      "A frog",
+      "A cat"
+    ],
+    "extras": [
+      "A cow",
+      "A hen"
+    ]
+  },
+  {
+    "prompt": "Which animal name begins like fish?",
+    "options": [
+      "Frog",
+      "Dog"
+    ],
+    "extras": [
+      "Cat",
+      "Hen"
+    ]
+  },
+  {
+    "prompt": "‘A duck swims.’ What is the duck doing?",
+    "options": [
+      "Sitting",
+      "Swimming"
+    ],
+    "extras": [
+      "Running",
+      "Sleeping"
+    ]
+  },
+  {
+    "prompt": "Which animal is holding on to the tree trunk? Say its name.",
+    "options": [
+      "A monkey",
+      "A frog"
+    ],
+    "extras": [
+      "A dog",
+      "A duck"
+    ]
+  },
+  {
+    "prompt": "Which animal do I see? Write one word.",
+    "options": [
+      "Monkey",
+      "Cat"
+    ],
+    "extras": [
+      "Frog",
+      "Dog"
+    ]
+  },
+  {
+    "prompt": "Which way does the cap fall?",
+    "options": [
+      "Up",
+      "Down"
+    ],
+    "extras": [
+      "Left",
+      "Right"
+    ]
+  },
+  {
+    "prompt": "A ball rolls off a table. Which way does it go?",
+    "options": [
+      "Up",
+      "Down"
+    ],
+    "extras": [
+      "Left",
+      "Right"
+    ]
+  },
+  {
+    "prompt": "‘The girl picks up a hat.’ What does she pick up?",
+    "options": [
+      "A hat",
+      "A bag"
+    ],
+    "extras": [
+      "A cup",
+      "A book"
+    ]
+  },
+  {
+    "prompt": "What does the monkey take?",
+    "options": [
+      "A cap",
+      "A cup"
+    ],
+    "extras": [
+      "A pen",
+      "A ball"
+    ]
+  },
+  {
+    "prompt": "The monkey climbs from the ground to a branch. Which way does it go?",
+    "options": [
+      "Down",
+      "Up"
+    ],
+    "extras": [
+      "Left",
+      "Right"
+    ]
+  },
+  {
+    "prompt": "What does the cow eat?",
+    "options": [
+      "Grass",
+      "Rice"
+    ],
+    "extras": [
+      "Stones",
+      "Paper"
+    ]
+  },
+  {
+    "prompt": "Which animal says moo?",
+    "options": [
+      "A duck",
+      "A cow"
+    ],
+    "extras": [
+      "A goat",
+      "A dog"
+    ]
+  },
+  {
+    "prompt": "‘The goat eats leaves.’ What does the goat eat?",
+    "options": [
+      "Grass",
+      "Leaves"
+    ],
+    "extras": [
+      "Rice",
+      "Bread"
+    ]
+  },
+  {
+    "prompt": "Which animal swims?",
+    "options": [
+      "The cow",
+      "The duck"
+    ],
+    "extras": [
+      "The hen",
+      "The butterfly"
+    ]
+  },
+  {
+    "prompt": "Say duck. Which word ends with the same sound?",
+    "options": [
+      "Bus",
+      "Truck"
+    ],
+    "extras": [
+      "Cat",
+      "Hen"
+    ]
+  },
+  {
+    "prompt": "Which fruit was cut open in the picture?",
+    "options": [
+      "A watermelon",
+      "A banana"
+    ],
+    "extras": [
+      "An orange",
+      "A mango"
+    ]
+  },
+  {
+    "prompt": "‘A pear is in the bag.’ Which fruit is in the bag?",
+    "options": [
+      "Apple",
+      "Pear"
+    ],
+    "extras": [
+      "Banana",
+      "Mango"
+    ]
+  },
+  {
+    "prompt": "‘The mango is yellow.’ Which word names its colour?",
+    "options": [
+      "Mango",
+      "Yellow"
+    ],
+    "extras": [
+      "The",
+      "Is"
+    ]
+  },
+  {
+    "prompt": "Which fruit is cut open? Point to it and say its name.",
+    "options": [
+      "A banana",
+      "A watermelon"
+    ],
+    "extras": [
+      "An orange",
+      "A mango"
+    ]
+  },
+  {
+    "prompt": "What fruit do I see? Write one word.",
+    "options": [
+      "Bananas",
+      "Apples"
+    ],
+    "extras": [
+      "Mangoes",
+      "Pears"
+    ]
+  },
+  {
+    "prompt": "‘I have rice.’ What food do I have?",
+    "options": [
+      "Roti",
+      "Rice"
+    ],
+    "extras": [
+      "Milk",
+      "Bread"
+    ]
+  },
+  {
+    "prompt": "Which word can finish ‘I like to eat ___’?",
+    "options": [
+      "Roti",
+      "Chair"
+    ],
+    "extras": [
+      "Pencil",
+      "Shoe"
+    ]
+  },
+  {
+    "prompt": "‘Sam has a pear.’ Who has the pear?",
+    "options": [
+      "Tara",
+      "Sam"
+    ],
+    "extras": [
+      "Ali",
+      "Rani"
+    ]
+  },
+  {
+    "prompt": "Who has an idli?",
+    "options": [
+      "Tara",
+      "Ali"
+    ],
+    "extras": [
+      "Sam",
+      "Mina"
+    ]
+  },
+  {
+    "prompt": "What does Tara have? Write one word.",
+    "options": [
+      "Banana",
+      "Idli"
+    ],
+    "extras": [
+      "Rice",
+      "Roti"
+    ]
+  },
+  {
+    "prompt": "How does the summer sun feel?",
+    "options": [
+      "Hot",
+      "Cold"
+    ],
+    "extras": [
+      "Cool",
+      "Freezing"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with sun?",
+    "options": [
+      "Rain",
+      "Fun"
+    ],
+    "extras": [
+      "Cold",
+      "Hat"
+    ]
+  },
+  {
+    "prompt": "‘It is cold. I wear a coat.’ What do I wear?",
+    "options": [
+      "A coat",
+      "A hat"
+    ],
+    "extras": [
+      "A shirt",
+      "A scarf"
+    ]
+  },
+  {
+    "prompt": "Which season is usually hotter?",
+    "options": [
+      "Winter",
+      "Summer"
+    ],
+    "extras": [
+      "Spring",
+      "Autumn"
+    ]
+  },
+  {
+    "prompt": "When do I put on a warm cap?",
+    "options": [
+      "In winter",
+      "In summer"
+    ],
+    "extras": [
+      "On a hot summer afternoon",
+      "While swimming"
+    ]
+  },
+  {
+    "prompt": "What does Anandi get?",
+    "options": [
+      "Her paints",
+      "Her books"
+    ],
+    "extras": [
+      "Her shoes",
+      "Her toys"
+    ]
+  },
+  {
+    "prompt": "‘The sky is blue.’ Which word names the colour?",
+    "options": [
+      "Sky",
+      "Blue"
+    ],
+    "extras": [
+      "The",
+      "Is"
+    ]
+  },
+  {
+    "prompt": "‘Rain stops. I go out.’ What happens first?",
+    "options": [
+      "Rain stops.",
+      "I go out."
+    ],
+    "extras": [
+      "I come back.",
+      "I go to bed."
+    ]
+  },
+  {
+    "prompt": "What does Anandi see?",
+    "options": [
+      "The moon",
+      "A rainbow"
+    ],
+    "extras": [
+      "A star",
+      "The sun"
+    ]
+  },
+  {
+    "prompt": "What colour is the flower? Write one word.",
+    "options": [
+      "Red",
+      "Blue"
+    ],
+    "extras": [
+      "Yellow",
+      "Green"
+    ]
+  },
+  {
+    "prompt": "Which question asks for a name?",
+    "options": [
+      "What is your name?",
+      "Where is my bag?"
+    ],
+    "extras": [
+      "How old are you?",
+      "What colour is your bag?"
+    ]
+  },
+  {
+    "prompt": "You meet a friend before school. What can you say?",
+    "options": [
+      "Good night.",
+      "Good morning."
+    ],
+    "extras": [
+      "Good evening.",
+      "Good afternoon."
+    ]
+  },
+  {
+    "prompt": "How can you tell someone your name?",
+    "options": [
+      "My name is Ravi.",
+      "I have a bag."
+    ],
+    "extras": [
+      "The sky is blue.",
+      "I can run."
+    ]
+  },
+  {
+    "prompt": "What can you say at bedtime?",
+    "options": [
+      "Good afternoon.",
+      "Good night."
+    ],
+    "extras": [
+      "Good morning.",
+      "Happy birthday."
+    ]
+  },
+  {
+    "prompt": "What greeting did Rani use?",
+    "options": [
+      "Good night",
+      "Good morning"
+    ],
+    "extras": [
+      "Good evening",
+      "Good afternoon"
+    ]
+  },
+  {
+    "prompt": "Which is a polite request?",
+    "options": [
+      "May I have a pencil, please?",
+      "I see a pencil."
+    ],
+    "extras": [
+      "Give me that pencil now!",
+      "That pencil is red."
+    ]
+  },
+  {
+    "prompt": "Someone gives you a cup. What can you say?",
+    "options": [
+      "Good night.",
+      "Thank you."
+    ],
+    "extras": [
+      "Good morning.",
+      "Goodbye."
+    ]
+  },
+  {
+    "prompt": "What can you ask to find your book?",
+    "options": [
+      "Where is my book?",
+      "What is your name?"
+    ],
+    "extras": [
+      "How old are you?",
+      "What colour is your cap?"
+    ]
+  },
+  {
+    "prompt": "‘Where is my cap?’ Which reply helps?",
+    "options": [
+      "My cap is red.",
+      "It is on the chair."
+    ],
+    "extras": [
+      "I have a pencil.",
+      "The sky is blue."
+    ]
+  },
+  {
+    "prompt": "What does Mina ask for?",
+    "options": [
+      "A book",
+      "Water"
+    ],
+    "extras": [
+      "A pencil",
+      "A ball"
+    ]
+  },
+  {
+    "prompt": "Which guide should the bottom of l touch?",
+    "options": [
+      "The lower blue line",
+      "The top red line"
+    ],
+    "extras": [
+      "The upper blue line",
+      "The bottom red line"
+    ]
+  },
+  {
+    "prompt": "Where does the round part of p go?",
+    "options": [
+      "Between the blue lines",
+      "Below both blue lines"
+    ],
+    "extras": [
+      "Above the top red line",
+      "Below the bottom red line"
+    ]
+  },
+  {
+    "prompt": "Which has a space between its two words?",
+    "options": [
+      "redcap",
+      "red cap"
+    ],
+    "extras": [
+      "redc ap",
+      "r edcap"
+    ]
+  },
+  {
+    "prompt": "Where does the space go in ‘blue bag’?",
+    "options": [
+      "Between b and l",
+      "Between blue and bag"
+    ],
+    "extras": [
+      "Between a and g",
+      "Between b and a in bag"
+    ]
+  },
+  {
+    "prompt": "Which label has a clear space?",
+    "options": [
+      "big bag",
+      "bigbag"
+    ],
+    "extras": [
+      "b igbag",
+      "bigba g"
+    ]
+  },
+  {
+    "prompt": "Which sentence begins with a capital and ends with a full stop?",
+    "options": [
+      "I see a cap.",
+      "i see a cap"
+    ],
+    "extras": [
+      "i see a cap.",
+      "I see a cap"
+    ]
+  },
+  {
+    "prompt": "What goes at the end of ‘I see a bag’?",
+    "options": [
+      "A comma",
+      "A full stop"
+    ],
+    "extras": [
+      "A question mark",
+      "An exclamation mark"
+    ]
+  },
+  {
+    "prompt": "Which begins with a capital letter?",
+    "options": [
+      "I see a bird.",
+      "i see a bird."
+    ],
+    "extras": [
+      "i See a bird.",
+      "i see a Bird."
+    ]
+  },
+  {
+    "prompt": "Which sentence has clear word spaces?",
+    "options": [
+      "Isee acat.",
+      "I see a cat."
+    ],
+    "extras": [
+      "I seea cat.",
+      "Iseeacat."
+    ]
+  },
+  {
+    "prompt": "Which pair ends in -an?",
+    "options": [
+      "Cap and tap",
+      "Fan and ran"
+    ],
+    "extras": [
+      "Map and cat",
+      "Dog and sun"
+    ]
+  },
+  {
+    "prompt": "What changes from can to cap?",
+    "options": [
+      "The first sound",
+      "The last sound"
+    ],
+    "extras": [
+      "The middle sound",
+      "All three sounds"
+    ]
+  },
+  {
+    "prompt": "What did the man leave on the bench?",
+    "options": [
+      "His cap",
+      "His bag"
+    ],
+    "extras": [
+      "His cup",
+      "His shoes"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘___ have two books’?",
+    "options": [
+      "They",
+      "Are"
+    ],
+    "extras": [
+      "Has",
+      "Is"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘The pens ___ here’?",
+    "options": [
+      "have",
+      "are"
+    ],
+    "extras": [
+      "has",
+      "is"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘We ___ two pens’?",
+    "options": [
+      "have",
+      "are"
+    ],
+    "extras": [
+      "has",
+      "is"
+    ]
+  },
+  {
+    "prompt": "Which is spelt correctly?",
+    "options": [
+      "thay",
+      "they"
+    ],
+    "extras": [
+      "thei",
+      "thye"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘I went ___ Ravi’?",
+    "options": [
+      "said",
+      "with"
+    ],
+    "extras": [
+      "have",
+      "are"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘This gift is ___ you’?",
+    "options": [
+      "for",
+      "with"
+    ],
+    "extras": [
+      "at",
+      "into"
+    ]
+  },
+  {
+    "prompt": "Which word tells you someone spoke?",
+    "options": [
+      "for",
+      "said"
+    ],
+    "extras": [
+      "with",
+      "are"
+    ]
+  },
+  {
+    "prompt": "Which is spelt correctly?",
+    "options": [
+      "said",
+      "sed"
+    ],
+    "extras": [
+      "saed",
+      "sadi"
+    ]
+  },
+  {
+    "prompt": "Who went with me?",
+    "options": [
+      "Ravi",
+      "Mina"
+    ],
+    "extras": [
+      "Tara",
+      "Ali"
+    ]
+  },
+  {
+    "prompt": "Which word ends with the same sound as ran?",
+    "options": [
+      "flap",
+      "plan"
+    ],
+    "extras": [
+      "cap",
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word ends in -ap?",
+    "options": [
+      "flap",
+      "ran"
+    ],
+    "extras": [
+      "bell",
+      "swim"
+    ]
+  },
+  {
+    "prompt": "Which letter changes when ran becomes rap?",
+    "options": [
+      "The last letter",
+      "The first letter"
+    ],
+    "extras": [
+      "The middle letter",
+      "All the letters"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘Make a ___’?",
+    "options": [
+      "flap",
+      "plan"
+    ],
+    "extras": [
+      "said",
+      "with"
+    ]
+  },
+  {
+    "prompt": "Complete the sentence ‘___ is the bag in my hand.’",
+    "options": [
+      "This",
+      "Or"
+    ],
+    "extras": [
+      "These",
+      "Those"
+    ]
+  },
+  {
+    "prompt": "Read ‘I like to swim.’ What do I like to do?",
+    "options": [
+      "Draw",
+      "Swim"
+    ],
+    "extras": [
+      "Sleep",
+      "Run"
+    ]
+  },
+  {
+    "prompt": "Read ‘That kite is far away.’ Which word points to the kite?",
+    "options": [
+      "Far",
+      "That"
+    ],
+    "extras": [
+      "Kite",
+      "Away"
+    ]
+  },
+  {
+    "prompt": "Which word points to the book in my hand?",
+    "options": [
+      "That",
+      "This"
+    ],
+    "extras": [
+      "They",
+      "With"
+    ]
+  },
+  {
+    "prompt": "What do I like to do?",
+    "options": [
+      "Read",
+      "Draw"
+    ],
+    "extras": [
+      "Run",
+      "Sing"
+    ]
+  },
+  {
+    "prompt": "Which word shows we have a choice?",
+    "options": [
+      "Take",
+      "Or"
+    ],
+    "extras": [
+      "Because",
+      "Under"
+    ]
+  },
+  {
+    "prompt": "What do her friends do when they hear the bell?",
+    "options": [
+      "Leave room",
+      "Ring another bell"
+    ],
+    "extras": [
+      "Hide the bicycle",
+      "Go to sleep"
+    ]
+  },
+  {
+    "prompt": "Read ‘Nila rides home.’ Which word tells what Nila does?",
+    "options": [
+      "Rides",
+      "Home"
+    ],
+    "extras": [
+      "Nila",
+      "Goes"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with bell?",
+    "options": [
+      "Shell",
+      "Ball"
+    ],
+    "extras": [
+      "Fish",
+      "Sun"
+    ]
+  },
+  {
+    "prompt": "‘I slowed down because the path was wet.’ Why did I slow down?",
+    "options": [
+      "The bell rang.",
+      "The path was wet."
+    ],
+    "extras": [
+      "I lost my cap.",
+      "It was bedtime."
+    ]
+  },
+  {
+    "prompt": "Why does Nila ring the bell?",
+    "options": [
+      "To let her friends know she is coming",
+      "To make her bicycle go faster"
+    ],
+    "extras": [
+      "To call a bird",
+      "To stop the rain"
+    ]
+  },
+  {
+    "prompt": "What does Nila ride? Write a short answer.",
+    "options": [
+      "A bus",
+      "A blue bicycle"
+    ],
+    "extras": [
+      "A red car",
+      "A green scooter"
+    ]
+  },
+  {
+    "prompt": "What did one child cover during the game?",
+    "options": [
+      "His eyes",
+      "His ears"
+    ],
+    "extras": [
+      "His nose",
+      "His mouth"
+    ]
+  },
+  {
+    "prompt": "‘I hide, then my friend looks for me.’ What comes after hiding?",
+    "options": [
+      "Counting",
+      "Looking"
+    ],
+    "extras": [
+      "Sleeping",
+      "Eating"
+    ]
+  },
+  {
+    "prompt": "Which question asks who did an action?",
+    "options": [
+      "Where is the tree?",
+      "Who hid behind the tree?"
+    ],
+    "extras": [
+      "When did the game start?",
+      "What colour is the tree?"
+    ]
+  },
+  {
+    "prompt": "Which sentence has a space between every word?",
+    "options": [
+      "Weplay a game.",
+      "We play a game."
+    ],
+    "extras": [
+      "Weplayagame.",
+      "We playa game."
+    ]
+  },
+  {
+    "prompt": "One child covers his eyes. Another peeks from behind a tree. Which game are they likely playing?",
+    "options": [
+      "Skipping rope",
+      "Hide-and-seek"
+    ],
+    "extras": [
+      "Football",
+      "Cricket"
+    ]
+  },
+  {
+    "prompt": "Where is the child hiding? Write a short answer.",
+    "options": [
+      "Behind a tree",
+      "Behind a door"
+    ],
+    "extras": [
+      "Under a table",
+      "Inside a box"
+    ]
+  },
+  {
+    "prompt": "What do the two children take turns doing?",
+    "options": [
+      "Guessing the animals",
+      "Feeding the animals"
+    ],
+    "extras": [
+      "Drawing a map",
+      "Watering plants"
+    ]
+  },
+  {
+    "prompt": "‘I swim like a fish.’ Which word tells what I do?",
+    "options": [
+      "Fish",
+      "Swim"
+    ],
+    "extras": [
+      "Like",
+      "I"
+    ]
+  },
+  {
+    "prompt": "What can a lamb do in ‘Leap like a lamb’?",
+    "options": [
+      "Leap",
+      "Climb"
+    ],
+    "extras": [
+      "Read",
+      "Write"
+    ]
+  },
+  {
+    "prompt": "Which animal does the speaker act like?",
+    "options": [
+      "A frog",
+      "A cat"
+    ],
+    "extras": [
+      "A cow",
+      "A bird"
+    ]
+  },
+  {
+    "prompt": "Which word completes the sentence ‘I can ___ like a bird’?",
+    "options": [
+      "Nest",
+      "Flap"
+    ],
+    "extras": [
+      "Book",
+      "Chair"
+    ]
+  },
+  {
+    "prompt": "What does Anu feel?",
+    "options": [
+      "A block",
+      "A ball"
+    ],
+    "extras": [
+      "A leaf",
+      "A cup"
+    ]
+  },
+  {
+    "prompt": "‘I hear a bell with my eyes closed.’ What helps me notice it?",
+    "options": [
+      "Hearing",
+      "Sight"
+    ],
+    "extras": [
+      "Taste",
+      "Smell"
+    ]
+  },
+  {
+    "prompt": "Which word could describe a ball?",
+    "options": [
+      "Round",
+      "Flat"
+    ],
+    "extras": [
+      "Square",
+      "Triangular"
+    ]
+  },
+  {
+    "prompt": "‘Anu asks a friend for help.’ Who helps Anu?",
+    "options": [
+      "A friend",
+      "A teacher"
+    ],
+    "extras": [
+      "A neighbour",
+      "A shopkeeper"
+    ]
+  },
+  {
+    "prompt": "How does Anu explore the object?",
+    "options": [
+      "By listening",
+      "By touching"
+    ],
+    "extras": [
+      "By smelling",
+      "By tasting"
+    ]
+  },
+  {
+    "prompt": "What are the sides like? Write one word.",
+    "options": [
+      "Flat",
+      "Round"
+    ],
+    "extras": [
+      "Curved",
+      "Pointed"
+    ]
+  },
+  {
+    "prompt": "How does Farah travel?",
+    "options": [
+      "By train",
+      "By boat"
+    ],
+    "extras": [
+      "By bus",
+      "On foot"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with train?",
+    "options": [
+      "Town",
+      "Rain"
+    ],
+    "extras": [
+      "Tree",
+      "Road"
+    ]
+  },
+  {
+    "prompt": "Which question asks how someone will travel?",
+    "options": [
+      "When will you leave?",
+      "Will you go by bus or by train?"
+    ],
+    "extras": [
+      "What is your name?",
+      "What colour is the bus?"
+    ]
+  },
+  {
+    "prompt": "Which place would you go to catch a train?",
+    "options": [
+      "A station",
+      "A bus stop"
+    ],
+    "extras": [
+      "A school",
+      "A playground"
+    ]
+  },
+  {
+    "prompt": "Where is her brother when he waves?",
+    "options": [
+      "On the train",
+      "On the platform"
+    ],
+    "extras": [
+      "At home",
+      "On the bridge"
+    ]
+  },
+  {
+    "prompt": "Who will Farah call? Write a short answer.",
+    "options": [
+      "Her brother",
+      "Her aunt"
+    ],
+    "extras": [
+      "Her father",
+      "Her friend"
+    ]
+  },
+  {
+    "prompt": "Where is the school?",
+    "options": [
+      "Just past the bridge",
+      "Before the pond"
+    ],
+    "extras": [
+      "Beside the station",
+      "Behind the shop"
+    ]
+  },
+  {
+    "prompt": "Which word marks the first step in ‘First wash, then dry’?",
+    "options": [
+      "First",
+      "Then"
+    ],
+    "extras": [
+      "Wash",
+      "Dry"
+    ]
+  },
+  {
+    "prompt": "‘Ravi goes on foot.’ How does he travel?",
+    "options": [
+      "He rides.",
+      "He walks."
+    ],
+    "extras": [
+      "He swims.",
+      "He flies."
+    ]
+  },
+  {
+    "prompt": "‘Go past the shop, then turn left.’ What comes second?",
+    "options": [
+      "Pass the shop.",
+      "Turn left."
+    ],
+    "extras": [
+      "Go home.",
+      "Cross the bridge."
+    ]
+  },
+  {
+    "prompt": "What does Meera pass before she crosses the bridge?",
+    "options": [
+      "A pond",
+      "The school"
+    ],
+    "extras": [
+      "A station",
+      "A park"
+    ]
+  },
+  {
+    "prompt": "What does she cross? Write a short answer.",
+    "options": [
+      "The pond",
+      "The bridge"
+    ],
+    "extras": [
+      "The road",
+      "The railway line"
+    ]
+  },
+  {
+    "prompt": "What two places are on the street?",
+    "options": [
+      "A shop and a park",
+      "A school and a pond"
+    ],
+    "extras": [
+      "A bank and a station",
+      "A bridge and a river"
+    ]
+  },
+  {
+    "prompt": "‘The shoe is under the bed.’ Where should you look?",
+    "options": [
+      "On top of the bed",
+      "Below the bed"
+    ],
+    "extras": [
+      "Inside the wardrobe",
+      "Near the door"
+    ]
+  },
+  {
+    "prompt": "Which sentence describes more than one tree?",
+    "options": [
+      "There is a tree.",
+      "There are two trees."
+    ],
+    "extras": [
+      "There is one tree.",
+      "There was a tree."
+    ]
+  },
+  {
+    "prompt": "Which question asks where the park is?",
+    "options": [
+      "What colour is the park gate?",
+      "Where is the park?"
+    ],
+    "extras": [
+      "How big is the park?",
+      "Do you like the park?"
+    ]
+  },
+  {
+    "prompt": "Where is the toy?",
+    "options": [
+      "Inside the basket",
+      "Under the chair"
+    ],
+    "extras": [
+      "On the table",
+      "Behind the door"
+    ]
+  },
+  {
+    "prompt": "Where does the basket sit? Write a short answer.",
+    "options": [
+      "Under the chair",
+      "On the chair"
+    ],
+    "extras": [
+      "Behind the chair",
+      "Inside a cupboard"
+    ]
+  },
+  {
+    "prompt": "Which shape does Kabir see?",
+    "options": [
+      "A rabbit",
+      "A boat"
+    ],
+    "extras": [
+      "A fish",
+      "A bird"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with cloud?",
+    "options": [
+      "Cold",
+      "Loud"
+    ],
+    "extras": [
+      "Tree",
+      "Sun"
+    ]
+  },
+  {
+    "prompt": "‘The cloud looks like a fish.’ What is being compared to a fish?",
+    "options": [
+      "A cloud",
+      "The wind"
+    ],
+    "extras": [
+      "The tree",
+      "The sun"
+    ]
+  },
+  {
+    "prompt": "Why might Leela see a new shape later?",
+    "options": [
+      "The cloud changes shape.",
+      "The rabbit moves."
+    ],
+    "extras": [
+      "The boat grows.",
+      "The tree moves."
+    ]
+  },
+  {
+    "prompt": "What does the cloud look like to Leela?",
+    "options": [
+      "A rabbit",
+      "A boat"
+    ],
+    "extras": [
+      "A bird",
+      "A fish"
+    ]
+  },
+  {
+    "prompt": "What changes the cloud’s shape? Write one or two words.",
+    "options": [
+      "The wind",
+      "The sun"
+    ],
+    "extras": [
+      "The moon",
+      "The tree"
+    ]
+  },
+  {
+    "prompt": "Who does the fly ask first?",
+    "options": [
+      "The ant",
+      "The cow"
+    ],
+    "extras": [
+      "The dog",
+      "The duck"
+    ]
+  },
+  {
+    "prompt": "Which sentence asks a question?",
+    "options": [
+      "Do you know my name?",
+      "I know your name."
+    ],
+    "extras": [
+      "I see a bird.",
+      "It is my name."
+    ]
+  },
+  {
+    "prompt": "‘The duck forgets where its nest is.’ What has it forgotten?",
+    "options": [
+      "The place",
+      "Its name"
+    ],
+    "extras": [
+      "Its colour",
+      "Its food"
+    ]
+  },
+  {
+    "prompt": "‘Mira asks her friend, then her dad.’ Who does she ask second?",
+    "options": [
+      "Her friend",
+      "Her dad"
+    ],
+    "extras": [
+      "Her mother",
+      "Her teacher"
+    ]
+  },
+  {
+    "prompt": "Who helps the fly remember its name?",
+    "options": [
+      "The cow",
+      "The ant"
+    ],
+    "extras": [
+      "The duck",
+      "The dog"
+    ]
+  },
+  {
+    "prompt": "Which mark should end ‘What is my name’?",
+    "options": [
+      "A full stop (.)",
+      "A question mark (?)"
+    ],
+    "extras": [
+      "A comma (,)",
+      "An exclamation mark (!)"
+    ]
+  },
+  {
+    "prompt": "Where does the crow find the feather?",
+    "options": [
+      "On the ground",
+      "In his nest"
+    ],
+    "extras": [
+      "In a tree",
+      "On a roof"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with tail?",
+    "options": [
+      "Pail",
+      "Tell"
+    ],
+    "extras": [
+      "Tree",
+      "Fish"
+    ]
+  },
+  {
+    "prompt": "‘The crow has a shiny feather.’ Which word describes the feather?",
+    "options": [
+      "Has",
+      "Shiny"
+    ],
+    "extras": [
+      "Crow",
+      "The"
+    ]
+  },
+  {
+    "prompt": "‘The bird puts a leaf in its nest to make it soft.’ Why does it add the leaf?",
+    "options": [
+      "To make the nest soft",
+      "To hide its tail"
+    ],
+    "extras": [
+      "To make the nest hard",
+      "To carry water"
+    ]
+  },
+  {
+    "prompt": "Why does the crow put the feather in his tail?",
+    "options": [
+      "To make a nest",
+      "To look like a peacock"
+    ],
+    "extras": [
+      "To carry food",
+      "To cover his eyes"
+    ]
+  },
+  {
+    "prompt": "Which word describes the feather? Write one word.",
+    "options": [
+      "Bright",
+      "Crow"
+    ],
+    "extras": [
+      "Nest",
+      "Tail"
+    ]
+  },
+  {
+    "prompt": "Where are the friends sitting?",
+    "options": [
+      "On a bench",
+      "In a tree"
+    ],
+    "extras": [
+      "On the ground",
+      "In a classroom"
+    ]
+  },
+  {
+    "prompt": "What happens before the monkey picks up the wrapper?",
+    "options": [
+      "It puts the wrapper in the bin.",
+      "A friend drops the wrapper."
+    ],
+    "extras": [
+      "It climbs a tree.",
+      "It eats a groundnut."
+    ]
+  },
+  {
+    "prompt": "‘I put my rubbish in a bin.’ What does this help keep clean?",
+    "options": [
+      "The food inside my bag",
+      "The place around me"
+    ],
+    "extras": [
+      "The clothes in my cupboard",
+      "The water in my bottle"
+    ]
+  },
+  {
+    "prompt": "Which word tells what the monkey did with the wrapper first?",
+    "options": [
+      "Picked up",
+      "Ate"
+    ],
+    "extras": [
+      "Dropped",
+      "Tore"
+    ]
+  },
+  {
+    "prompt": "What does the monkey put in the bin?",
+    "options": [
+      "A wrapper",
+      "A groundnut"
+    ],
+    "extras": [
+      "A leaf",
+      "A stone"
+    ]
+  },
+  {
+    "prompt": "Where should they put the next wrapper? Write a short answer.",
+    "options": [
+      "On the bench",
+      "In the bin"
+    ],
+    "extras": [
+      "In the tree",
+      "On the road"
+    ]
+  },
+  {
+    "prompt": "What goes into the cup little by little?",
+    "options": [
+      "Water",
+      "Sand"
+    ],
+    "extras": [
+      "Rice",
+      "Milk"
+    ]
+  },
+  {
+    "prompt": "Which word means the opposite of empty?",
+    "options": [
+      "Full",
+      "Small"
+    ],
+    "extras": [
+      "Tall",
+      "Cold"
+    ]
+  },
+  {
+    "prompt": "‘One drop, then another, fills the spoon.’ What fills the spoon?",
+    "options": [
+      "Drops of water",
+      "The spoon itself"
+    ],
+    "extras": [
+      "Sand",
+      "Stones"
+    ]
+  },
+  {
+    "prompt": "What could you do to save water while brushing?",
+    "options": [
+      "Turn the tap off.",
+      "Leave the tap running."
+    ],
+    "extras": [
+      "Leave the tap dripping.",
+      "Run the tap all day."
+    ]
+  },
+  {
+    "prompt": "Why is the cup full at lunchtime?",
+    "options": [
+      "Someone puts sand in it.",
+      "Water keeps dripping into it."
+    ],
+    "extras": [
+      "The cup grows larger.",
+      "The cup falls down."
+    ]
+  },
+  {
+    "prompt": "How can you stop wasting water? Write a short answer.",
+    "options": [
+      "Turn the tap off.",
+      "Use another cup."
+    ],
+    "extras": [
+      "Leave the tap running.",
+      "Keep the tap dripping."
+    ]
+  },
+  {
+    "prompt": "Which language does Sana speak at home?",
+    "options": [
+      "Urdu",
+      "Malayalam"
+    ],
+    "extras": [
+      "Hindi",
+      "Tamil"
+    ]
+  },
+  {
+    "prompt": "Which question asks about a language?",
+    "options": [
+      "What games do you play?",
+      "What language do you speak at home?"
+    ],
+    "extras": [
+      "What is your name?",
+      "Where do you live?"
+    ]
+  },
+  {
+    "prompt": "Which name begins with a capital letter?",
+    "options": [
+      "sana",
+      "Sana"
+    ],
+    "extras": [
+      "saNa",
+      "sAna"
+    ]
+  },
+  {
+    "prompt": "A friend teaches you a new greeting. What is a good reply?",
+    "options": [
+      "Where is my bag?",
+      "Thank you for teaching me."
+    ],
+    "extras": [
+      "I do not want to learn.",
+      "Go away."
+    ]
+  },
+  {
+    "prompt": "What do Sana and Leela teach each other?",
+    "options": [
+      "How to say hello",
+      "How to draw a map"
+    ],
+    "extras": [
+      "How to cook rice",
+      "How to ride a bicycle"
+    ]
+  },
+  {
+    "prompt": "Which language does Leela speak at home? Write the name.",
+    "options": [
+      "Urdu",
+      "Malayalam"
+    ],
+    "extras": [
+      "Hindi",
+      "Tamil"
+    ]
+  },
+  {
+    "prompt": "Which question asks for directions?",
+    "options": [
+      "How do I get to the park?",
+      "Do you like the park?"
+    ],
+    "extras": [
+      "What colour is your bag?",
+      "What is your name?"
+    ]
+  },
+  {
+    "prompt": "‘First, go straight. Then turn right.’ What do you do first?",
+    "options": [
+      "Turn right.",
+      "Go straight."
+    ],
+    "extras": [
+      "Turn left.",
+      "Cross the bridge."
+    ]
+  },
+  {
+    "prompt": "A friend says, ‘The shop is beside the park.’ Where is the shop?",
+    "options": [
+      "Next to the park",
+      "Inside the park"
+    ],
+    "extras": [
+      "Far from the park",
+      "Under the park"
+    ]
+  },
+  {
+    "prompt": "Which word tells what to do next?",
+    "options": [
+      "First",
+      "Then"
+    ],
+    "extras": [
+      "Before",
+      "Yesterday"
+    ]
+  },
+  {
+    "prompt": "What comes just after you pass the tree?",
+    "options": [
+      "Turn right.",
+      "Turn left."
+    ],
+    "extras": [
+      "Go back.",
+      "Stop at the tree."
+    ]
+  },
+  {
+    "prompt": "‘I like to read.’ Which follow-up fits?",
+    "options": [
+      "What do you like to read?",
+      "Where is my shoe?"
+    ],
+    "extras": [
+      "What colour are your shoes?",
+      "When do you eat lunch?"
+    ]
+  },
+  {
+    "prompt": "‘I play on Sunday.’ Which question would get that answer?",
+    "options": [
+      "Who do you play with?",
+      "When do you play?"
+    ],
+    "extras": [
+      "Where is your bag?",
+      "What is your name?"
+    ]
+  },
+  {
+    "prompt": "‘My sister comes with me.’ Who comes along?",
+    "options": [
+      "My sister",
+      "My brother"
+    ],
+    "extras": [
+      "My mother",
+      "My friend"
+    ]
+  },
+  {
+    "prompt": "‘I like to draw flowers.’ Which reply stays on topic?",
+    "options": [
+      "Is that your bag?",
+      "Which flowers do you draw?"
+    ],
+    "extras": [
+      "Where is your shoe?",
+      "What time is lunch?"
+    ]
+  },
+  {
+    "prompt": "What does Omar ask about?",
+    "options": [
+      "The bird’s colour",
+      "Asha’s age"
+    ],
+    "extras": [
+      "The bird's food",
+      "The bird's nest"
+    ]
+  },
+  {
+    "prompt": "Which part of h stays between the blue lines?",
+    "options": [
+      "The top of its tall stroke",
+      "The hump"
+    ],
+    "extras": [
+      "The bottom of its tall stroke",
+      "The space below its baseline"
+    ]
+  },
+  {
+    "prompt": "Which has a space between the two words?",
+    "options": [
+      "red bell",
+      "redbell"
+    ],
+    "extras": [
+      "r edbell",
+      "redbel l"
+    ]
+  },
+  {
+    "prompt": "Which word has two l letters?",
+    "options": [
+      "red",
+      "bell"
+    ],
+    "extras": [
+      "bag",
+      "cap"
+    ]
+  },
+  {
+    "prompt": "Where should you leave a finger space in ‘blue bike’?",
+    "options": [
+      "Between blue and bike",
+      "Between b and l"
+    ],
+    "extras": [
+      "Between i and k",
+      "Between k and e"
+    ]
+  },
+  {
+    "prompt": "Which version keeps the letters of one word together?",
+    "options": [
+      "b i k e",
+      "bike"
+    ],
+    "extras": [
+      "bi ke",
+      "bik e"
+    ]
+  },
+  {
+    "prompt": "Which sentence is ready to read?",
+    "options": [
+      "the kite has a tail",
+      "The kite has a tail."
+    ],
+    "extras": [
+      "the kite has a tail.",
+      "Thekitehasatail."
+    ]
+  },
+  {
+    "prompt": "Where is the full stop in ‘The kite has a tail.’?",
+    "options": [
+      "After tail",
+      "After kite"
+    ],
+    "extras": [
+      "After The",
+      "After has"
+    ]
+  },
+  {
+    "prompt": "Which is easiest to read?",
+    "options": [
+      "A red kite.",
+      "Aredkite."
+    ],
+    "extras": [
+      "A redkite.",
+      "Ared kite."
+    ]
+  },
+  {
+    "prompt": "Which sentence asks for a place?",
+    "options": [
+      "The school is near.",
+      "Where is the school?"
+    ],
+    "extras": [
+      "I see a school.",
+      "The school is big."
+    ]
+  },
+  {
+    "prompt": "Which question starts with a capital?",
+    "options": [
+      "Where is the park?",
+      "where is the park?"
+    ],
+    "extras": [
+      "where Is the park?",
+      "where is the Park?"
+    ]
+  },
+  {
+    "prompt": "Which word can start the second step?",
+    "options": [
+      "First",
+      "Then"
+    ],
+    "extras": [
+      "Before",
+      "Yesterday"
+    ]
+  },
+  {
+    "prompt": "Which sentence has clear spaces and a full stop?",
+    "options": [
+      "I see a bridge.",
+      "Isee abridge"
+    ],
+    "extras": [
+      "Iseeabridge.",
+      "I seea bridge."
+    ]
+  },
+  {
+    "prompt": "What should you check at the start of each sentence?",
+    "options": [
+      "A capital letter",
+      "A full stop"
+    ],
+    "extras": [
+      "A comma",
+      "A question mark"
+    ]
+  },
+  {
+    "prompt": "Which word names a parent?",
+    "options": [
+      "Room",
+      "Mother"
+    ],
+    "extras": [
+      "Chair",
+      "Ball"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I go ___ after school.’",
+    "options": [
+      "home",
+      "father"
+    ],
+    "extras": [
+      "pen",
+      "mother"
+    ]
+  },
+  {
+    "prompt": "Which word starts with the same sound as fan?",
+    "options": [
+      "Room",
+      "Father"
+    ],
+    "extras": [
+      "Book",
+      "Mother"
+    ]
+  },
+  {
+    "prompt": "Complete ‘My bed is in my ___.’",
+    "options": [
+      "room",
+      "mother"
+    ],
+    "extras": [
+      "father",
+      "pen"
+    ]
+  },
+  {
+    "prompt": "Where do they sit?",
+    "options": [
+      "In the room",
+      "In the park"
+    ],
+    "extras": [
+      "On the bus",
+      "At school"
+    ]
+  },
+  {
+    "prompt": "Which word names something to read?",
+    "options": [
+      "Book",
+      "Pen"
+    ],
+    "extras": [
+      "Ball",
+      "Cup"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with tag?",
+    "options": [
+      "Bag",
+      "Book"
+    ],
+    "extras": [
+      "Cup",
+      "Pen"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I take my bag to ___.’",
+    "options": [
+      "pen",
+      "school"
+    ],
+    "extras": [
+      "rice",
+      "milk"
+    ]
+  },
+  {
+    "prompt": "Where do I put my pen?",
+    "options": [
+      "In my bag",
+      "On my chair"
+    ],
+    "extras": [
+      "On the roof",
+      "Under the tree"
+    ]
+  },
+  {
+    "prompt": "Which word names a drink?",
+    "options": [
+      "Milk",
+      "Rice"
+    ],
+    "extras": [
+      "Pen",
+      "Chair"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I filled my bottle with ___.’",
+    "options": [
+      "rice",
+      "water"
+    ],
+    "extras": [
+      "book",
+      "stone"
+    ]
+  },
+  {
+    "prompt": "Which word starts with the same sound as red?",
+    "options": [
+      "Rice",
+      "Milk"
+    ],
+    "extras": [
+      "Book",
+      "Water"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I ate an ___.’",
+    "options": [
+      "water",
+      "apple"
+    ],
+    "extras": [
+      "pen",
+      "chair"
+    ]
+  },
+  {
+    "prompt": "Which fruit do I eat?",
+    "options": [
+      "Rice",
+      "An apple"
+    ],
+    "extras": [
+      "A book",
+      "A chair"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I ___ water.’",
+    "options": [
+      "play",
+      "drink"
+    ],
+    "extras": [
+      "read",
+      "sleep"
+    ]
+  },
+  {
+    "prompt": "Which word goes with ‘a story’?",
+    "options": [
+      "Read",
+      "Eat"
+    ],
+    "extras": [
+      "Drink",
+      "Wear"
+    ]
+  },
+  {
+    "prompt": "Which word can go before ‘with a ball’?",
+    "options": [
+      "Drink",
+      "Play"
+    ],
+    "extras": [
+      "Read",
+      "Sleep"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I ___ an apple.’",
+    "options": [
+      "eat",
+      "read"
+    ],
+    "extras": [
+      "sleep",
+      "write"
+    ]
+  },
+  {
+    "prompt": "What do I do with the book?",
+    "options": [
+      "Read it",
+      "Drink it"
+    ],
+    "extras": [
+      "Wear it",
+      "Eat it"
+    ]
+  },
+  {
+    "prompt": "Which word means the opposite of big?",
+    "options": [
+      "Small",
+      "Blue"
+    ],
+    "extras": [
+      "Round",
+      "Red"
+    ]
+  },
+  {
+    "prompt": "Which word names a colour?",
+    "options": [
+      "Small",
+      "Red"
+    ],
+    "extras": [
+      "Big",
+      "Round"
+    ]
+  },
+  {
+    "prompt": "Complete ‘The clear sky looks ___.’",
+    "options": [
+      "blue",
+      "big"
+    ],
+    "extras": [
+      "small",
+      "round"
+    ]
+  },
+  {
+    "prompt": "What colour is the small ball?",
+    "options": [
+      "Blue",
+      "Red"
+    ],
+    "extras": [
+      "Green",
+      "Yellow"
+    ]
+  },
+  {
+    "prompt": "What can you say when you meet a friend?",
+    "options": [
+      "Sorry",
+      "Hello"
+    ],
+    "extras": [
+      "Go away",
+      "Leave me alone"
+    ]
+  },
+  {
+    "prompt": "What can you say when a friend helps you?",
+    "options": [
+      "Thanks",
+      "Hello"
+    ],
+    "extras": [
+      "Good night",
+      "Goodbye"
+    ]
+  },
+  {
+    "prompt": "You step on a friend's foot by accident. What can you say?",
+    "options": [
+      "Please",
+      "Sorry"
+    ],
+    "extras": [
+      "Hello",
+      "Good night"
+    ]
+  },
+  {
+    "prompt": "Which word makes ‘May I join you?’ more polite?",
+    "options": [
+      "Please",
+      "Hello"
+    ],
+    "extras": [
+      "Thanks",
+      "Goodbye"
+    ]
+  },
+  {
+    "prompt": "What do I say when I ask?",
+    "options": [
+      "Please",
+      "Sorry"
+    ],
+    "extras": [
+      "Good night",
+      "Goodbye"
+    ]
+  },
+  {
+    "prompt": "Complete ‘___ is my pen?’ The answer is ‘On the desk.’",
+    "options": [
+      "Where",
+      "Who"
+    ],
+    "extras": [
+      "What",
+      "When"
+    ]
+  },
+  {
+    "prompt": "Which word asks about a person?",
+    "options": [
+      "What",
+      "Who"
+    ],
+    "extras": [
+      "Where",
+      "When"
+    ]
+  },
+  {
+    "prompt": "Complete ‘___ is in the box?’ The answer is ‘A ball.’",
+    "options": [
+      "What",
+      "When"
+    ],
+    "extras": [
+      "Who",
+      "Where"
+    ]
+  },
+  {
+    "prompt": "Complete ‘___ does school start?’ The answer is ‘At nine.’",
+    "options": [
+      "Where",
+      "When"
+    ],
+    "extras": [
+      "Who",
+      "What"
+    ]
+  },
+  {
+    "prompt": "Which word asks about a time?",
+    "options": [
+      "Where",
+      "When"
+    ],
+    "extras": [
+      "Who",
+      "What"
+    ]
+  },
+  {
+    "prompt": "Where are the shoes?",
+    "options": [
+      "Under the bench",
+      "Near the door"
+    ],
+    "extras": [
+      "In the cupboard",
+      "On the roof"
+    ]
+  },
+  {
+    "prompt": "Which word means close to?",
+    "options": [
+      "Behind",
+      "Near"
+    ],
+    "extras": [
+      "Far",
+      "Above"
+    ]
+  },
+  {
+    "prompt": "Complete ‘The middle chair is ___ two chairs.’",
+    "options": [
+      "between",
+      "under"
+    ],
+    "extras": [
+      "above",
+      "behind"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I stood ___ my friend, at her back.’",
+    "options": [
+      "near",
+      "behind"
+    ],
+    "extras": [
+      "above",
+      "inside"
+    ]
+  },
+  {
+    "prompt": "Where is the ball?",
+    "options": [
+      "Behind the door",
+      "Between two bags"
+    ],
+    "extras": [
+      "Under the bed",
+      "On the table"
+    ]
+  },
+  {
+    "prompt": "Which means the day after today?",
+    "options": [
+      "Before",
+      "Tomorrow"
+    ],
+    "extras": [
+      "Today",
+      "Yesterday"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I wash my hands ___ I eat.’",
+    "options": [
+      "before",
+      "tomorrow"
+    ],
+    "extras": [
+      "under",
+      "inside"
+    ]
+  },
+  {
+    "prompt": "I finish eating, then play. Which word goes in ‘I play ___ lunch’?",
+    "options": [
+      "before",
+      "after"
+    ],
+    "extras": [
+      "under",
+      "inside"
+    ]
+  },
+  {
+    "prompt": "Complete ‘Yesterday was Monday, so ___ is Tuesday.’",
+    "options": [
+      "today",
+      "tomorrow"
+    ],
+    "extras": [
+      "yesterday",
+      "before"
+    ]
+  },
+  {
+    "prompt": "When will I bring my ball?",
+    "options": [
+      "Tomorrow",
+      "Today"
+    ],
+    "extras": [
+      "Yesterday",
+      "Last week"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I stayed in ___ it was wet.’",
+    "options": [
+      "because",
+      "then"
+    ],
+    "extras": [
+      "under",
+      "with"
+    ]
+  },
+  {
+    "prompt": "Which word can mark the next thing that happens?",
+    "options": [
+      "Then",
+      "Because"
+    ],
+    "extras": [
+      "Before",
+      "Yesterday"
+    ]
+  },
+  {
+    "prompt": "Which word introduces the reason I stayed in?",
+    "options": [
+      "Because",
+      "Then"
+    ],
+    "extras": [
+      "Under",
+      "Inside"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: गाय ___ देती है।",
+    "options": [
+      "सेब",
+      "दूध"
+    ],
+    "extras": [
+      "कलम",
+      "किताब"
+    ]
+  },
+  {
+    "prompt": "‘बस ___ आएगी?’ जवाब है ‘नौ बजे।’",
+    "options": [
+      "कौन",
+      "कब"
+    ],
+    "extras": [
+      "क्या",
+      "कहाँ"
+    ]
+  },
+  {
+    "prompt": "अगर आज सोमवार है, तो ‘___ मैं आऊँगा’ में मंगलवार के लिए कौन-सा शब्द ठीक है?",
+    "options": [
+      "आज",
+      "कल"
+    ],
+    "extras": [
+      "परसों",
+      "पिछले हफ़्ते"
+    ]
+  },
+  {
+    "prompt": "गेंद कब लाऊँगा?",
+    "options": [
+      "आज",
+      "कल"
+    ],
+    "extras": [
+      "परसों",
+      "पिछले हफ़्ते"
+    ]
+  },
+  {
+    "prompt": "अपने बारे में बोलते समय कौन-सा शब्द इस्तेमाल करते हैं?",
+    "options": [
+      "तुम",
+      "मैं"
+    ],
+    "extras": [
+      "वह",
+      "आप"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मीना यहाँ नहीं है। ___ घर पर है।",
+    "options": [
+      "वह",
+      "तुम"
+    ],
+    "extras": [
+      "मैं",
+      "हम"
+    ]
+  },
+  {
+    "prompt": "किसी दोस्त से सीधे बात करते समय कौन-सा शब्द कह सकते हैं?",
+    "options": [
+      "वह",
+      "तुम"
+    ],
+    "extras": [
+      "मैं",
+      "हम"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मैं और अमन दोस्त हैं। ___ साथ खेलते हैं।",
+    "options": [
+      "हम",
+      "मैं"
+    ],
+    "extras": [
+      "तुम",
+      "वह"
+    ]
+  },
+  {
+    "prompt": "कौन-सा शब्द तीनों बच्चों के लिए है?",
+    "options": [
+      "हम",
+      "वह"
+    ],
+    "extras": [
+      "मैं",
+      "तुम"
+    ]
+  },
+  {
+    "prompt": "वाक्य पूरा करो: मीना किताब ___ रही है।",
+    "options": [
+      "पढ़",
+      "खेल"
+    ],
+    "extras": [
+      "सो",
+      "खा"
+    ]
+  },
+  {
+    "prompt": "सही वर्तनी चुनो।",
+    "options": [
+      "नाम",
+      "नम"
+    ],
+    "extras": [
+      "नआम",
+      "नमआ"
+    ]
+  },
+  {
+    "prompt": "नुक्ते वाला रूप चुनो।",
+    "options": [
+      "ड़",
+      "ड"
+    ],
+    "extras": [
+      "क",
+      "ग"
+    ]
+  },
+  {
+    "prompt": "नुक्ते वाला रूप चुनो।",
+    "options": [
+      "ढ",
+      "ढ़"
+    ],
+    "extras": [
+      "घ",
+      "च"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with man?",
+    "options": [
+      "Map",
+      "Fan"
+    ],
+    "extras": [
+      "Cup",
+      "Dog"
+    ]
+  },
+  {
+    "prompt": "What word do r and an make?",
+    "options": [
+      "Ran",
+      "Rap"
+    ],
+    "extras": [
+      "Ram",
+      "Rat"
+    ]
+  },
+  {
+    "prompt": "Which word ends in -an?",
+    "options": [
+      "Fan",
+      "Fat"
+    ],
+    "extras": [
+      "Cap",
+      "Dog"
+    ]
+  },
+  {
+    "prompt": "Read ‘I can sit.’ Which word ends in -an?",
+    "options": [
+      "Sit",
+      "Can"
+    ],
+    "extras": [
+      "I",
+      "Cat"
+    ]
+  },
+  {
+    "prompt": "What word do m and an make?",
+    "options": [
+      "Man",
+      "Map"
+    ],
+    "extras": [
+      "Mat",
+      "Mop"
+    ]
+  },
+  {
+    "prompt": "Change the first sound in man to the sound for p. What word do you get?",
+    "options": [
+      "Pen",
+      "Pan"
+    ],
+    "extras": [
+      "Pin",
+      "Pot"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with tap?",
+    "options": [
+      "Cap",
+      "Can"
+    ],
+    "extras": [
+      "Dog",
+      "Sit"
+    ]
+  },
+  {
+    "prompt": "What word do n and ap make?",
+    "options": [
+      "Nan",
+      "Nap"
+    ],
+    "extras": [
+      "Net",
+      "Not"
+    ]
+  },
+  {
+    "prompt": "Which word ends in -ap?",
+    "options": [
+      "Map",
+      "Mat"
+    ],
+    "extras": [
+      "Fan",
+      "Dog"
+    ]
+  },
+  {
+    "prompt": "What word do m and ap make?",
+    "options": [
+      "Man",
+      "Map"
+    ],
+    "extras": [
+      "Mop",
+      "Mat"
+    ]
+  },
+  {
+    "prompt": "Change the first sound in map to the sound for t. What word do you get?",
+    "options": [
+      "Tap",
+      "Tan"
+    ],
+    "extras": [
+      "Tip",
+      "Top"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘I ___ a bag’?",
+    "options": [
+      "a",
+      "see"
+    ],
+    "extras": [
+      "is",
+      "are"
+    ]
+  },
+  {
+    "prompt": "Which word comes just after I in both sentences?",
+    "options": [
+      "See",
+      "Bag"
+    ],
+    "extras": [
+      "Cat",
+      "Pen"
+    ]
+  },
+  {
+    "prompt": "Which word means the cap belongs to me?",
+    "options": [
+      "on",
+      "my"
+    ],
+    "extras": [
+      "is",
+      "an"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘My bag ___ here’?",
+    "options": [
+      "is",
+      "my"
+    ],
+    "extras": [
+      "are",
+      "has"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘I see ___ cat’?",
+    "options": [
+      "the",
+      "is"
+    ],
+    "extras": [
+      "are",
+      "has"
+    ]
+  },
+  {
+    "prompt": "Which word begins with f?",
+    "options": [
+      "can",
+      "fan"
+    ],
+    "extras": [
+      "dog",
+      "map"
+    ]
+  },
+  {
+    "prompt": "Which word can you use to cook?",
+    "options": [
+      "pan",
+      "fan"
+    ],
+    "extras": [
+      "cap",
+      "map"
+    ]
+  },
+  {
+    "prompt": "Which letters end the word can?",
+    "options": [
+      "ap",
+      "an"
+    ],
+    "extras": [
+      "at",
+      "in"
+    ]
+  },
+  {
+    "prompt": "Which word completes ‘I ___ run’?",
+    "options": [
+      "can",
+      "pan"
+    ],
+    "extras": [
+      "is",
+      "the"
+    ]
+  },
+  {
+    "prompt": "Which word names something you wear?",
+    "options": [
+      "cap",
+      "map"
+    ],
+    "extras": [
+      "fan",
+      "pan"
+    ]
+  },
+  {
+    "prompt": "Which word starts with t?",
+    "options": [
+      "cap",
+      "tap"
+    ],
+    "extras": [
+      "man",
+      "fan"
+    ]
+  },
+  {
+    "prompt": "Which letters end the word map?",
+    "options": [
+      "ap",
+      "an"
+    ],
+    "extras": [
+      "at",
+      "in"
+    ]
+  },
+  {
+    "prompt": "Which word names something that can show you the way?",
+    "options": [
+      "tap",
+      "map"
+    ],
+    "extras": [
+      "cap",
+      "pan"
+    ]
+  },
+  {
+    "prompt": "Which starts with the same sound as cap?",
+    "options": [
+      "Tap",
+      "Cat"
+    ],
+    "extras": [
+      "Sun",
+      "Pen"
+    ]
+  },
+  {
+    "prompt": "Say the sounds for m, a and p together. Which word do you make?",
+    "options": [
+      "Map",
+      "Mat"
+    ],
+    "extras": [
+      "Man",
+      "Mop"
+    ]
+  },
+  {
+    "prompt": "Which word did you make?",
+    "options": [
+      "Cap",
+      "Cup"
+    ],
+    "extras": [
+      "Map",
+      "Dog"
+    ]
+  },
+  {
+    "prompt": "What is the new word?",
+    "options": [
+      "Tip",
+      "Tap"
+    ],
+    "extras": [
+      "Top",
+      "Tin"
+    ]
+  },
+  {
+    "prompt": "Which begins with the same sound as hand?",
+    "options": [
+      "Hat",
+      "Mat"
+    ],
+    "extras": [
+      "Sun",
+      "Pen"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with clap?",
+    "options": [
+      "Cup",
+      "Map"
+    ],
+    "extras": [
+      "Dog",
+      "Pen"
+    ]
+  },
+  {
+    "prompt": "Say clap and tap. Which word also rhymes with tap?",
+    "options": [
+      "Run",
+      "Cap"
+    ],
+    "extras": [
+      "Dog",
+      "Sit"
+    ]
+  },
+  {
+    "prompt": "‘Two birds sit in a tree.’ How many birds sit there?",
+    "options": [
+      "One",
+      "Two"
+    ],
+    "extras": [
+      "Three",
+      "Four"
+    ]
+  },
+  {
+    "prompt": "Which word starts with the same sound as cap?",
+    "options": [
+      "Cat",
+      "Mat"
+    ],
+    "extras": [
+      "Sun",
+      "Pen"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with hen?",
+    "options": [
+      "Pen",
+      "Hat"
+    ],
+    "extras": [
+      "Dog",
+      "Cup"
+    ]
+  },
+  {
+    "prompt": "Which word starts with the same sound as peas?",
+    "options": [
+      "Pen",
+      "Hen"
+    ],
+    "extras": [
+      "Cat",
+      "Dog"
+    ]
+  },
+  {
+    "prompt": "What do the friends do together?",
+    "options": [
+      "Eat",
+      "Run"
+    ],
+    "extras": [
+      "Sleep",
+      "Read"
+    ]
+  },
+  {
+    "prompt": "Say hot. Which word rhymes with hot?",
+    "options": [
+      "Hat",
+      "Pot"
+    ],
+    "extras": [
+      "Sun",
+      "Dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts with the same sound as rain?",
+    "options": [
+      "Sun",
+      "Red"
+    ],
+    "extras": [
+      "Hat",
+      "Cup"
+    ]
+  },
+  {
+    "prompt": "Which label names something you wear on your head?",
+    "options": [
+      "cap",
+      "cup"
+    ],
+    "extras": [
+      "bag",
+      "pen"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with cap?",
+    "options": [
+      "tap",
+      "top"
+    ],
+    "extras": [
+      "dog",
+      "sit"
+    ]
+  },
+  {
+    "prompt": "How many words are in ‘red cap’?",
+    "options": [
+      "Two",
+      "One"
+    ],
+    "extras": [
+      "Three",
+      "Four"
+    ]
+  },
+  {
+    "prompt": "Which word has the same ending as map?",
+    "options": [
+      "Tap",
+      "Man"
+    ],
+    "extras": [
+      "Dog",
+      "Sun"
+    ]
+  },
+  {
+    "prompt": "Read ‘I can see a cap.’ Which word has the last sound n?",
+    "options": [
+      "Can",
+      "Cap"
+    ],
+    "extras": [
+      "See",
+      "A"
+    ]
+  },
+  {
+    "prompt": "Change the last sound in lap from p to n. What ending does the new word have?",
+    "options": [
+      "-ap",
+      "-an"
+    ],
+    "extras": [
+      "-at",
+      "-ot"
+    ]
+  },
+  {
+    "prompt": "How many books do they have?",
+    "options": [
+      "One",
+      "Two"
+    ],
+    "extras": [
+      "Three",
+      "Four"
+    ]
+  },
+  {
+    "prompt": "Complete the choice ‘Will you have milk ___ water?’",
+    "options": [
+      "or",
+      "to"
+    ],
+    "extras": [
+      "is",
+      "are"
+    ]
+  },
+  {
+    "prompt": "Which word rhymes with hop?",
+    "options": [
+      "Top",
+      "Hot"
+    ],
+    "extras": [
+      "Dog",
+      "Pen"
+    ]
+  },
+  {
+    "prompt": "Which is ready to start a sentence?",
+    "options": [
+      "the",
+      "The"
+    ],
+    "extras": [
+      "tHe",
+      "tHE"
+    ]
+  },
+  {
+    "prompt": "Which mark goes at the end of ‘Where is the school’?",
+    "options": [
+      "?",
+      "."
+    ],
+    "extras": [
+      ",",
+      "!"
+    ]
+  },
+  {
+    "prompt": "Which mark finishes ‘How do I get to the park’?",
+    "options": [
+      ".",
+      "?"
+    ],
+    "extras": [
+      ",",
+      "!"
+    ]
+  },
+  {
+    "prompt": "‘First I pass the shop. Then I cross the road.’ How many sentences are there?",
+    "options": [
+      "One",
+      "Two"
+    ],
+    "extras": [
+      "Three",
+      "Four"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I write with a ___.’",
+    "options": [
+      "bag",
+      "pen"
+    ],
+    "extras": [
+      "cup",
+      "shoe"
+    ]
+  },
+  {
+    "prompt": "Which word tells the size of an elephant?",
+    "options": [
+      "Red",
+      "Big"
+    ],
+    "extras": [
+      "Round",
+      "Blue"
+    ]
+  },
+  {
+    "prompt": "Which word stands in for Ravi?",
+    "options": [
+      "He",
+      "Her"
+    ],
+    "extras": [
+      "She",
+      "They"
+    ]
+  },
+  {
+    "prompt": "Complete ‘Ravi opens ___ bag.’",
+    "options": [
+      "he",
+      "his"
+    ],
+    "extras": [
+      "she",
+      "her"
+    ]
+  },
+  {
+    "prompt": "Complete ‘Meera reads ___ book.’",
+    "options": [
+      "her",
+      "she"
+    ],
+    "extras": [
+      "he",
+      "his"
+    ]
+  },
+  {
+    "prompt": "Complete ‘Meera has a pen. ___ writes with it.’",
+    "options": [
+      "His",
+      "She"
+    ],
+    "extras": [
+      "He",
+      "They"
+    ]
+  },
+  {
+    "prompt": "Which word stands in for Meera?",
+    "options": [
+      "He",
+      "She"
+    ],
+    "extras": [
+      "His",
+      "It"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I took a book ___ a pen.’",
+    "options": [
+      "but",
+      "and"
+    ],
+    "extras": [
+      "because",
+      "then"
+    ]
+  },
+  {
+    "prompt": "Complete ‘I want to play, ___ it is too late.’",
+    "options": [
+      "and",
+      "but"
+    ],
+    "extras": [
+      "under",
+      "with"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 4, 9, 2",
+    "options": [
+      "9 → 4 → 2",
+      "4 → 2 → 9",
+      "2 → 4 → 9"
+    ],
+    "extras": [
+      "2 → 9 → 4"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 9, 5, 13",
+    "options": [
+      "13 → 9 → 5",
+      "5 → 9 → 13",
+      "9 → 13 → 5"
+    ],
+    "extras": [
+      "13 → 5 → 9"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 20, 18, 0",
+    "options": [
+      "18 → 0 → 20",
+      "0 → 18 → 20",
+      "20 → 18 → 0"
+    ],
+    "extras": [
+      "0 → 20 → 18"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 39, 57, 45",
+    "options": [
+      "39 → 45 → 57",
+      "45 → 57 → 39",
+      "57 → 45 → 39"
+    ],
+    "extras": [
+      "57 → 39 → 45"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 69, 71, 59, 70",
+    "options": [
+      "71 → 70 → 69 → 59",
+      "69 → 59 → 70 → 71",
+      "59 → 69 → 70 → 71"
+    ],
+    "extras": [
+      "59 → 69 → 71 → 70"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 98, 0, 100, 89",
+    "options": [
+      "100 → 98 → 89 → 0",
+      "0 → 89 → 98 → 100",
+      "98 → 100 → 89 → 0"
+    ],
+    "extras": [
+      "100 → 98 → 0 → 89"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 38, 28, 83, 30",
+    "options": [
+      "30 → 28 → 38 → 83",
+      "28 → 30 → 38 → 83",
+      "83 → 38 → 30 → 28"
+    ],
+    "extras": [
+      "28 → 30 → 83 → 38"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 11, 91, 19, 9",
+    "options": [
+      "9 → 11 → 19 → 91",
+      "19 → 91 → 11 → 9",
+      "91 → 19 → 11 → 9"
+    ],
+    "extras": [
+      "91 → 19 → 9 → 11"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 7, 0, 3",
+    "options": [
+      "0 → 3 → 7",
+      "7 → 3 → 0",
+      "3 → 0 → 7"
+    ],
+    "extras": [
+      "0 → 7 → 3"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 6, 10, 2",
+    "options": [
+      "6 → 10 → 2",
+      "10 → 6 → 2",
+      "2 → 6 → 10"
+    ],
+    "extras": [
+      "10 → 2 → 6"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 12, 8, 20",
+    "options": [
+      "20 → 12 → 8",
+      "12 → 8 → 20",
+      "8 → 12 → 20"
+    ],
+    "extras": [
+      "8 → 20 → 12"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 19, 11, 15",
+    "options": [
+      "19 → 15 → 11",
+      "11 → 15 → 19",
+      "15 → 19 → 11"
+    ],
+    "extras": [
+      "19 → 11 → 15"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 41, 19, 32",
+    "options": [
+      "32 → 19 → 41",
+      "19 → 32 → 41",
+      "41 → 32 → 19"
+    ],
+    "extras": [
+      "19 → 41 → 32"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 99, 79, 89",
+    "options": [
+      "79 → 89 → 99",
+      "89 → 99 → 79",
+      "99 → 89 → 79"
+    ],
+    "extras": [
+      "99 → 79 → 89"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 50, 39, 49, 41",
+    "options": [
+      "39 → 41 → 49 → 50",
+      "50 → 49 → 41 → 39",
+      "41 → 39 → 49 → 50"
+    ],
+    "extras": [
+      "39 → 41 → 50 → 49"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 62, 19, 60, 27",
+    "options": [
+      "60 → 62 → 27 → 19",
+      "62 → 60 → 27 → 19",
+      "19 → 27 → 60 → 62"
+    ],
+    "extras": [
+      "62 → 60 → 19 → 27"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 54, 45, 5, 50",
+    "options": [
+      "54 → 50 → 45 → 5",
+      "45 → 5 → 50 → 54",
+      "5 → 45 → 50 → 54"
+    ],
+    "extras": [
+      "5 → 45 → 54 → 50"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 91, 99, 90, 100",
+    "options": [
+      "100 → 99 → 91 → 90",
+      "90 → 91 → 99 → 100",
+      "99 → 100 → 91 → 90"
+    ],
+    "extras": [
+      "100 → 99 → 90 → 91"
+    ]
+  },
+  {
+    "prompt": "छोटे से बड़े का क्रम चुनो। संख्याएँ: 20, 12, 2, 0",
+    "options": [
+      "2 → 0 → 12 → 20",
+      "0 → 2 → 12 → 20",
+      "20 → 12 → 2 → 0"
+    ],
+    "extras": [
+      "0 → 2 → 20 → 12"
+    ]
+  },
+  {
+    "prompt": "बड़े से छोटे का क्रम चुनो। संख्याएँ: 77, 70, 87, 80",
+    "options": [
+      "70 → 77 → 80 → 87",
+      "80 → 87 → 77 → 70",
+      "87 → 80 → 77 → 70"
+    ],
+    "extras": [
+      "87 → 80 → 70 → 77"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 4, 9, 2",
+    "options": [
+      "9 → 4 → 2",
+      "4 → 2 → 9",
+      "2 → 4 → 9"
+    ],
+    "extras": [
+      "2 → 9 → 4"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 9, 5, 13",
+    "options": [
+      "13 → 9 → 5",
+      "5 → 9 → 13",
+      "9 → 13 → 5"
+    ],
+    "extras": [
+      "13 → 5 → 9"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 20, 18, 0",
+    "options": [
+      "18 → 0 → 20",
+      "0 → 18 → 20",
+      "20 → 18 → 0"
+    ],
+    "extras": [
+      "0 → 20 → 18"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 39, 57, 45",
+    "options": [
+      "39 → 45 → 57",
+      "45 → 57 → 39",
+      "57 → 45 → 39"
+    ],
+    "extras": [
+      "57 → 39 → 45"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 69, 71, 59, 70",
+    "options": [
+      "71 → 70 → 69 → 59",
+      "69 → 59 → 70 → 71",
+      "59 → 69 → 70 → 71"
+    ],
+    "extras": [
+      "59 → 69 → 71 → 70"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 98, 0, 100, 89",
+    "options": [
+      "100 → 98 → 89 → 0",
+      "0 → 89 → 98 → 100",
+      "98 → 100 → 89 → 0"
+    ],
+    "extras": [
+      "100 → 98 → 0 → 89"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 38, 28, 83, 30",
+    "options": [
+      "30 → 28 → 38 → 83",
+      "28 → 30 → 38 → 83",
+      "83 → 38 → 30 → 28"
+    ],
+    "extras": [
+      "28 → 30 → 83 → 38"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 11, 91, 19, 9",
+    "options": [
+      "9 → 11 → 19 → 91",
+      "19 → 91 → 11 → 9",
+      "91 → 19 → 11 → 9"
+    ],
+    "extras": [
+      "91 → 19 → 9 → 11"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 7, 0, 3",
+    "options": [
+      "0 → 3 → 7",
+      "7 → 3 → 0",
+      "3 → 0 → 7"
+    ],
+    "extras": [
+      "0 → 7 → 3"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 6, 10, 2",
+    "options": [
+      "6 → 10 → 2",
+      "10 → 6 → 2",
+      "2 → 6 → 10"
+    ],
+    "extras": [
+      "10 → 2 → 6"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 12, 8, 20",
+    "options": [
+      "20 → 12 → 8",
+      "12 → 8 → 20",
+      "8 → 12 → 20"
+    ],
+    "extras": [
+      "8 → 20 → 12"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 19, 11, 15",
+    "options": [
+      "19 → 15 → 11",
+      "11 → 15 → 19",
+      "15 → 19 → 11"
+    ],
+    "extras": [
+      "19 → 11 → 15"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 41, 19, 32",
+    "options": [
+      "32 → 19 → 41",
+      "19 → 32 → 41",
+      "41 → 32 → 19"
+    ],
+    "extras": [
+      "19 → 41 → 32"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 99, 79, 89",
+    "options": [
+      "79 → 89 → 99",
+      "89 → 99 → 79",
+      "99 → 89 → 79"
+    ],
+    "extras": [
+      "99 → 79 → 89"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 50, 39, 49, 41",
+    "options": [
+      "39 → 41 → 49 → 50",
+      "50 → 49 → 41 → 39",
+      "41 → 39 → 49 → 50"
+    ],
+    "extras": [
+      "39 → 41 → 50 → 49"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 62, 19, 60, 27",
+    "options": [
+      "60 → 62 → 27 → 19",
+      "62 → 60 → 27 → 19",
+      "19 → 27 → 60 → 62"
+    ],
+    "extras": [
+      "62 → 60 → 19 → 27"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 54, 45, 5, 50",
+    "options": [
+      "54 → 50 → 45 → 5",
+      "45 → 5 → 50 → 54",
+      "5 → 45 → 50 → 54"
+    ],
+    "extras": [
+      "5 → 45 → 54 → 50"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 91, 99, 90, 100",
+    "options": [
+      "100 → 99 → 91 → 90",
+      "90 → 91 → 99 → 100",
+      "99 → 100 → 91 → 90"
+    ],
+    "extras": [
+      "100 → 99 → 90 → 91"
+    ]
+  },
+  {
+    "prompt": "Choose the order from smallest to largest. Numbers: 20, 12, 2, 0",
+    "options": [
+      "2 → 0 → 12 → 20",
+      "0 → 2 → 12 → 20",
+      "20 → 12 → 2 → 0"
+    ],
+    "extras": [
+      "0 → 2 → 20 → 12"
+    ]
+  },
+  {
+    "prompt": "Choose the order from largest to smallest. Numbers: 77, 70, 87, 80",
+    "options": [
+      "70 → 77 → 80 → 87",
+      "80 → 87 → 77 → 70",
+      "87 → 80 → 77 → 70"
+    ],
+    "extras": [
+      "87 → 80 → 70 → 77"
+    ]
+  },
+  {
+    "prompt": "Which word starts like A?",
+    "options": [
+      "apple",
+      "dog",
+      "cat"
+    ],
+    "extras": [
+      "sun"
+    ]
+  },
+  {
+    "prompt": "Which word starts like B?",
+    "options": [
+      "egg",
+      "fish",
+      "ball"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like C?",
+    "options": [
+      "sun",
+      "cup",
+      "mat"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like D?",
+    "options": [
+      "drum",
+      "hut",
+      "van"
+    ],
+    "extras": [
+      "cat"
+    ]
+  },
+  {
+    "prompt": "Which word starts like E?",
+    "options": [
+      "kite",
+      "rose",
+      "elephant"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like F?",
+    "options": [
+      "nest",
+      "fan",
+      "pot"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like G?",
+    "options": [
+      "goat",
+      "lamp",
+      "well"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like H?",
+    "options": [
+      "zebra",
+      "quill",
+      "hand"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like I?",
+    "options": [
+      "cap",
+      "inkpot",
+      "bat"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like J?",
+    "options": [
+      "jug",
+      "rat",
+      "sun"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like K?",
+    "options": [
+      "moon",
+      "tree",
+      "kite"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like L?",
+    "options": [
+      "dog",
+      "lemon",
+      "cup"
+    ],
+    "extras": [
+      "cat"
+    ]
+  },
+  {
+    "prompt": "Which word starts like M?",
+    "options": [
+      "mango",
+      "ant",
+      "bee"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like N?",
+    "options": [
+      "nest",
+      "dog",
+      "cup"
+    ],
+    "extras": [
+      "cat"
+    ]
+  },
+  {
+    "prompt": "Which word starts like O?",
+    "options": [
+      "bat",
+      "fan",
+      "orange"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like P?",
+    "options": [
+      "kite",
+      "parrot",
+      "net"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like Q?",
+    "options": [
+      "quill",
+      "ant",
+      "mango"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like R?",
+    "options": [
+      "ball",
+      "egg",
+      "rose"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like S?",
+    "options": [
+      "hen",
+      "snake",
+      "door"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like T?",
+    "options": [
+      "tiger",
+      "van",
+      "well"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like U?",
+    "options": [
+      "cat",
+      "goat",
+      "umbrella"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like V?",
+    "options": [
+      "lion",
+      "van",
+      "bat"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like W?",
+    "options": [
+      "whale",
+      "dot",
+      "pan"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like X?",
+    "options": [
+      "cat",
+      "hen",
+      "x-ray"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like Y?",
+    "options": [
+      "sun",
+      "yak",
+      "pen"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts like Z?",
+    "options": [
+      "zebra",
+      "mug",
+      "ring"
+    ],
+    "extras": [
+      "dog"
+    ]
+  },
+  {
+    "prompt": "Which word starts with a different sound?",
+    "options": [
+      "bag",
+      "cap",
+      "balloon"
+    ],
+    "extras": [
+      "book"
+    ]
+  },
+  {
+    "prompt": "Which word starts with a different sound?",
+    "options": [
+      "arm",
+      "clock",
+      "ant"
+    ],
+    "extras": [
+      "apple"
+    ]
+  },
+  {
+    "prompt": "Which word starts with a different sound?",
+    "options": [
+      "dog",
+      "egg",
+      "ear"
+    ],
+    "extras": [
+      "elephant"
+    ]
+  },
+  {
+    "prompt": "Which word starts with a different sound?",
+    "options": [
+      "mango",
+      "lion",
+      "mouse"
+    ],
+    "extras": [
+      "mat"
+    ]
+  },
+  {
+    "prompt": "Which word starts with a different sound?",
+    "options": [
+      "parrot",
+      "pot",
+      "rat"
+    ],
+    "extras": [
+      "pen"
+    ]
+  },
+  {
+    "prompt": "Which word starts with a different sound?",
+    "options": [
+      "lion",
+      "kite",
+      "key"
+    ],
+    "extras": [
+      "king"
+    ]
+  },
+  {
+    "prompt": "Which word starts with a different sound?",
+    "options": [
+      "van",
+      "vase",
+      "yak"
+    ],
+    "extras": [
+      "violin"
+    ]
+  },
+  {
+    "prompt": "___ my nose.",
+    "options": [
+      "This is",
+      "These are"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ my ears.",
+    "options": [
+      "These are",
+      "This is"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ a mango.",
+    "options": [
+      "This is",
+      "These are"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ oranges.",
+    "options": [
+      "These are",
+      "This is"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ my hand.",
+    "options": [
+      "This is",
+      "These are"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ my legs.",
+    "options": [
+      "These are",
+      "This is"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ a sparrow.",
+    "options": [
+      "This is",
+      "These are"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ my eyes.",
+    "options": [
+      "These are",
+      "This is"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ a cow.",
+    "options": [
+      "This is",
+      "These are"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "___ tomatoes.",
+    "options": [
+      "These are",
+      "This is"
+    ],
+    "extras": [
+      "I am",
+      "You are"
+    ]
+  },
+  {
+    "prompt": "cauliflower",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the cauliflower in this worksheet?",
+    "options": [
+      "green",
+      "purple",
+      "white"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "tomato",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the tomato in this worksheet?",
+    "options": [
+      "red",
+      "white",
+      "green"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "banana",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the banana in this worksheet?",
+    "options": [
+      "green",
+      "yellow",
+      "white"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "apple",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the apple in this worksheet?",
+    "options": [
+      "white",
+      "green",
+      "red"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "grapes",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the grapes in this worksheet?",
+    "options": [
+      "purple",
+      "white",
+      "green"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "mango",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the mango in this worksheet?",
+    "options": [
+      "green",
+      "yellow",
+      "white"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "onion",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the onion in this worksheet?",
+    "options": [
+      "white",
+      "green",
+      "pink"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "guava",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the guava in this worksheet?",
+    "options": [
+      "green",
+      "white",
+      "purple"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "orange",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the orange in this worksheet?",
+    "options": [
+      "green",
+      "orange",
+      "white"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "carrot",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the carrot in this worksheet?",
+    "options": [
+      "white",
+      "green",
+      "orange"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "brinjal",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the brinjal in this worksheet?",
+    "options": [
+      "purple",
+      "white",
+      "green"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "potato",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "What colour is the potato in this worksheet?",
+    "options": [
+      "green",
+      "brown",
+      "white"
+    ],
+    "extras": [
+      "blue"
+    ]
+  },
+  {
+    "prompt": "What does it feel like?",
+    "options": [
+      "Hot",
+      "Cold",
+      "Mild"
+    ],
+    "extras": [
+      "Boiling"
+    ]
+  },
+  {
+    "prompt": "What does it feel like?",
+    "options": [
+      "Cold",
+      "Mild",
+      "Hot"
+    ],
+    "extras": [
+      "Boiling"
+    ]
+  },
+  {
+    "prompt": "What can keep you dry?",
+    "options": [
+      "New leaves",
+      "Umbrella",
+      "Warm cap"
+    ],
+    "extras": [
+      "Sandals"
+    ]
+  },
+  {
+    "prompt": "What might you see on trees?",
+    "options": [
+      "Umbrella",
+      "Warm cap",
+      "New leaves"
+    ],
+    "extras": [
+      "Mittens"
+    ]
+  },
+  {
+    "prompt": "___ ant",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ bag",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ axe",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ rat",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ apple",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ cap",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ arm",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ cat",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ egg",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ pan",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ map",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "ant",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "axe",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "apple",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "arm",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "rat",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "cat",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "mat",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "cap",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "pan",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "bag",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "pen",
+    "options": [
+      "Short e",
+      "Short i",
+      "Short o"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "bell",
+    "options": [
+      "Short i",
+      "Short o",
+      "Short e"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "hen",
+    "options": [
+      "Short o",
+      "Short e",
+      "Short i"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "egg",
+    "options": [
+      "Short e",
+      "Short i",
+      "Short o"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "well",
+    "options": [
+      "Short i",
+      "Short o",
+      "Short e"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "pin",
+    "options": [
+      "Short o",
+      "Short e",
+      "Short i"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "fish",
+    "options": [
+      "Short e",
+      "Short i",
+      "Short o"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "ring",
+    "options": [
+      "Short i",
+      "Short o",
+      "Short e"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "bin",
+    "options": [
+      "Short o",
+      "Short e",
+      "Short i"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "ship",
+    "options": [
+      "Short e",
+      "Short i",
+      "Short o"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "fox",
+    "options": [
+      "Short i",
+      "Short o",
+      "Short e"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "lock",
+    "options": [
+      "Short o",
+      "Short e",
+      "Short i"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "frock",
+    "options": [
+      "Short e",
+      "Short i",
+      "Short o"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "dot",
+    "options": [
+      "Short i",
+      "Short o",
+      "Short e"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "ox",
+    "options": [
+      "Short o",
+      "Short e",
+      "Short i"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "top",
+    "options": [
+      "Short e",
+      "Short i",
+      "Short o"
+    ],
+    "extras": [
+      "Short a"
+    ]
+  },
+  {
+    "prompt": "___ ant",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ bag",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ egg",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ pen",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ ox",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ cat",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ umbrella",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ dog",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ inch",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ hat",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ orange",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ fish",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ igloo",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ ring",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ engine",
+    "options": [
+      "an",
+      "a"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "___ mug",
+    "options": [
+      "a",
+      "an"
+    ],
+    "extras": [
+      "am",
+      "is"
+    ]
+  },
+  {
+    "prompt": "ship",
+    "options": [
+      "Water",
+      "Land",
+      "Air"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "cart",
+    "options": [
+      "Land",
+      "Air",
+      "Water"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "bus",
+    "options": [
+      "Air",
+      "Water",
+      "Land"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "aeroplane",
+    "options": [
+      "Water",
+      "Land",
+      "Air"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "helicopter",
+    "options": [
+      "Land",
+      "Air",
+      "Water"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "rocket",
+    "options": [
+      "Air",
+      "Water",
+      "Land"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "car",
+    "options": [
+      "Water",
+      "Land",
+      "Air"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "bicycle",
+    "options": [
+      "Land",
+      "Air",
+      "Water"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "tractor",
+    "options": [
+      "Air",
+      "Water",
+      "Land"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "boat",
+    "options": [
+      "Water",
+      "Land",
+      "Air"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "yacht",
+    "options": [
+      "Land",
+      "Air",
+      "Water"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "train",
+    "options": [
+      "Air",
+      "Water",
+      "Land"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "raft",
+    "options": [
+      "Water",
+      "Land",
+      "Air"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "truck",
+    "options": [
+      "Land",
+      "Air",
+      "Water"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "jeep",
+    "options": [
+      "Air",
+      "Water",
+      "Land"
+    ],
+    "extras": [
+      "Underwater"
+    ]
+  },
+  {
+    "prompt": "lun___",
+    "options": [
+      "sh",
+      "ch"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "tea___er",
+    "options": [
+      "ch",
+      "sh"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___air",
+    "options": [
+      "sh",
+      "ch"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___art",
+    "options": [
+      "ch",
+      "sh"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___ips",
+    "options": [
+      "sh",
+      "ch"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "mu___",
+    "options": [
+      "ch",
+      "sh"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___ining",
+    "options": [
+      "sh",
+      "ch"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___orts",
+    "options": [
+      "ch",
+      "sh"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___irt",
+    "options": [
+      "sh",
+      "ch"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___awl",
+    "options": [
+      "ch",
+      "sh"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "___oes",
+    "options": [
+      "sh",
+      "ch"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "fi___",
+    "options": [
+      "ch",
+      "sh"
+    ],
+    "extras": [
+      "th",
+      "ph"
+    ]
+  },
+  {
+    "prompt": "I say ___ when I get help.",
+    "options": [
+      "goodbye",
+      "thank you",
+      "good night"
+    ],
+    "extras": [
+      "Go away"
+    ]
+  },
+  {
+    "prompt": "Cow",
+    "options": [
+      "moo",
+      "quack",
+      "cluck"
+    ],
+    "extras": [
+      "meow"
+    ]
+  },
+  {
+    "prompt": "Duck",
+    "options": [
+      "quack",
+      "cluck",
+      "moo"
+    ],
+    "extras": [
+      "meow"
+    ]
+  },
+  {
+    "prompt": "Hen",
+    "options": [
+      "cluck",
+      "moo",
+      "quack"
+    ],
+    "extras": [
+      "meow"
+    ]
+  },
+  {
+    "prompt": "banana",
+    "options": [
+      "Vegetable",
+      "Fruit"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "carrot",
+    "options": [
+      "Vegetable",
+      "Fruit"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "pea",
+    "options": [
+      "Fruit",
+      "Vegetable"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "potato",
+    "options": [
+      "Vegetable",
+      "Fruit"
+    ],
+    "extras": [
+      "Vehicle",
+      "Furniture"
+    ]
+  },
+  {
+    "prompt": "पेड़",
+    "options": [
+      "निर्जीव",
+      "सजीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "नदी",
+    "options": [
+      "सजीव",
+      "निर्जीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "बादल",
+    "options": [
+      "निर्जीव",
+      "सजीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "मछली",
+    "options": [
+      "सजीव",
+      "निर्जीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "पत्थर",
+    "options": [
+      "निर्जीव",
+      "सजीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "तितली",
+    "options": [
+      "सजीव",
+      "निर्जीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "बीज",
+    "options": [
+      "निर्जीव",
+      "सजीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "पहाड़",
+    "options": [
+      "सजीव",
+      "निर्जीव"
+    ],
+    "extras": [
+      "संख्या",
+      "रंग"
+    ]
+  },
+  {
+    "prompt": "किसका परिवार?",
+    "options": [
+      "स्कूल",
+      "मेरा"
+    ],
+    "extras": [
+      "बस्ता",
+      "पानी"
+    ]
+  },
+  {
+    "prompt": "34 ___ 52",
+    "options": [
+      "<",
+      "=",
+      ">"
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "34 ___ 52",
+    "options": [
+      "=",
+      ">",
+      "<"
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "71 ___ 71",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "71 ___ 71",
+    "options": [
+      "<",
+      "=",
+      ">"
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "48 ___ 39",
+    "options": [
+      "=",
+      ">",
+      "<"
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "26 ___ 62",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "56 ___ 65",
+    "options": [
+      "<",
+      "=",
+      ">"
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "89 ___ 98",
+    "options": [
+      "=",
+      ">",
+      "<"
+    ],
+    "extras": [
+      "None of these"
+    ]
+  },
+  {
+    "prompt": "Who has more sticks?",
+    "options": [
+      "Priya",
+      "Raju"
+    ],
+    "extras": [
+      "Both have the same number",
+      "Neither has any sticks"
+    ]
+  },
+  {
+    "prompt": "Which shape comes next?",
+    "options": [
+      "○",
+      "△",
+      "◇"
+    ],
+    "extras": [
+      "■"
+    ]
+  },
+  {
+    "prompt": "Which shape comes next?",
+    "options": [
+      "△",
+      "◇",
+      "○"
+    ],
+    "extras": [
+      "■"
+    ]
+  },
+  {
+    "prompt": "Which shape comes next?",
+    "options": [
+      "◇",
+      "○",
+      "△"
+    ],
+    "extras": [
+      "■"
+    ]
+  },
+  {
+    "prompt": "Which shape comes next?",
+    "options": [
+      "★",
+      "♦",
+      "◇"
+    ],
+    "extras": [
+      "■"
+    ]
+  },
+  {
+    "prompt": "Which shape comes next?",
+    "options": [
+      "♦",
+      "◇",
+      "★"
+    ],
+    "extras": [
+      "■"
+    ]
+  },
+  {
+    "prompt": "Which shape comes next?",
+    "options": [
+      "◇",
+      "★",
+      "♦"
+    ],
+    "extras": [
+      "■"
+    ]
+  },
+  {
+    "prompt": "What day was yesterday?",
+    "options": [
+      "Friday",
+      "Sunday",
+      "Monday"
+    ],
+    "extras": [
+      "Tuesday"
+    ]
+  },
+  {
+    "prompt": "What day is tomorrow?",
+    "options": [
+      "Tuesday",
+      "Wednesday",
+      "Sunday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "What day is after tomorrow?",
+    "options": [
+      "Thursday",
+      "Monday",
+      "Wednesday"
+    ],
+    "extras": [
+      "Tuesday"
+    ]
+  },
+  {
+    "prompt": "What day was yesterday?",
+    "options": [
+      "Sunday",
+      "Tuesday",
+      "Wednesday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "What day is tomorrow?",
+    "options": [
+      "Thursday",
+      "Friday",
+      "Tuesday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "What day is after tomorrow?",
+    "options": [
+      "Saturday",
+      "Wednesday",
+      "Friday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "What day was yesterday?",
+    "options": [
+      "Tuesday",
+      "Thursday",
+      "Friday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "What day is tomorrow?",
+    "options": [
+      "Saturday",
+      "Sunday",
+      "Thursday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "What day is after tomorrow?",
+    "options": [
+      "Monday",
+      "Friday",
+      "Sunday"
+    ],
+    "extras": [
+      "Tuesday"
+    ]
+  },
+  {
+    "prompt": "What day was yesterday?",
+    "options": [
+      "Thursday",
+      "Saturday",
+      "Sunday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "What day is tomorrow?",
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Saturday"
+    ],
+    "extras": [
+      "Wednesday"
+    ]
+  },
+  {
+    "prompt": "What day is after tomorrow?",
+    "options": [
+      "Wednesday",
+      "Sunday",
+      "Tuesday"
+    ],
+    "extras": [
+      "Monday"
+    ]
+  },
+  {
+    "prompt": "A fence post standing upright",
+    "options": [
+      "Slanting",
+      "Vertical",
+      "Horizontal"
+    ],
+    "extras": [
+      "Curved"
+    ]
+  },
+  {
+    "prompt": "The horizon at a beach",
+    "options": [
+      "Vertical",
+      "Horizontal",
+      "Slanting"
+    ],
+    "extras": [
+      "Curved"
+    ]
+  },
+  {
+    "prompt": "The slide in a playground",
+    "options": [
+      "Horizontal",
+      "Slanting",
+      "Vertical"
+    ],
+    "extras": [
+      "Curved"
+    ]
+  },
+  {
+    "prompt": "A banana shape",
+    "options": [
+      "Curved",
+      "Straight"
+    ],
+    "extras": [
+      "Zigzag",
+      "Spiral"
+    ]
+  },
+  {
+    "prompt": "The letter 'O'",
+    "options": [
+      "Open",
+      "Closed"
+    ],
+    "extras": [
+      "Both open and closed",
+      "No figure is described"
+    ]
+  },
+  {
+    "prompt": "A road going straight ahead",
+    "options": [
+      "Curved",
+      "Straight"
+    ],
+    "extras": [
+      "Zigzag",
+      "Spiral"
+    ]
+  },
+  {
+    "prompt": "A complete circle",
+    "options": [
+      "Open",
+      "Closed"
+    ],
+    "extras": [
+      "Both open and closed",
+      "No figure is described"
+    ]
+  },
+  {
+    "prompt": "A letter C shape (not joined)",
+    "options": [
+      "Closed",
+      "Open"
+    ],
+    "extras": [
+      "Both open and closed",
+      "No figure is described"
+    ]
+  },
+  {
+    "prompt": "A rectangle",
+    "options": [
+      "Open",
+      "Closed"
+    ],
+    "extras": [
+      "Both open and closed",
+      "No figure is described"
+    ]
+  },
+  {
+    "prompt": "An arc (half circle, not joined)",
+    "options": [
+      "Closed",
+      "Open"
+    ],
+    "extras": [
+      "Both open and closed",
+      "No figure is described"
+    ]
+  },
+  {
+    "prompt": "The letter O",
+    "options": [
+      "Open",
+      "Closed"
+    ],
+    "extras": [
+      "Both open and closed",
+      "No figure is described"
+    ]
+  },
+  {
+    "prompt": "A square",
+    "options": [
+      "Closed",
+      "Open"
+    ],
+    "extras": [
+      "Both open and closed",
+      "No figure is described"
+    ]
+  },
+  {
+    "prompt": "The length of a dining table is about",
+    "options": [
+      "1 m (100 cm)",
+      "1 km",
+      "1 cm"
+    ],
+    "extras": [
+      "10 m"
+    ]
+  },
+  {
+    "prompt": "The height of a door is about",
+    "options": [
+      "200 cm",
+      "2 cm",
+      "20 cm"
+    ],
+    "extras": [
+      "2000 cm"
+    ]
+  },
+  {
+    "prompt": "The length of your hand is about",
+    "options": [
+      "2 cm",
+      "15 cm",
+      "50 cm"
+    ],
+    "extras": [
+      "5 m"
+    ]
+  },
+  {
+    "prompt": "Which operation will you use?",
+    "options": [
+      "Multiply",
+      "Divide"
+    ],
+    "extras": [
+      "Add",
+      "Subtract"
+    ]
+  },
+  {
+    "prompt": "Which operation will you use?",
+    "options": [
+      "Divide",
+      "Multiply"
+    ],
+    "extras": [
+      "Add",
+      "Subtract"
+    ]
+  },
+  {
+    "prompt": "Which month comes 3 months after October? ___",
+    "options": [
+      "December",
+      "January",
+      "February"
+    ],
+    "extras": [
+      "March"
+    ]
+  },
+  {
+    "prompt": "What time does the clock show?",
+    "options": [
+      "4:00",
+      "3:00",
+      "3:30"
+    ],
+    "extras": [
+      "2:00"
+    ]
+  },
+  {
+    "prompt": "What time does the clock show?",
+    "options": [
+      "7:00",
+      "7:30",
+      "8:00"
+    ],
+    "extras": [
+      "2:00"
+    ]
+  },
+  {
+    "prompt": "What time does the clock show?",
+    "options": [
+      "11:30",
+      "12:00",
+      "11:00"
+    ],
+    "extras": [
+      "2:00"
+    ]
+  },
+  {
+    "prompt": "What time does the clock show?",
+    "options": [
+      "5:30",
+      "4:30",
+      "4:00"
+    ],
+    "extras": [
+      "2:00"
+    ]
+  },
+  {
+    "prompt": "What time does the clock show?",
+    "options": [
+      "8:30",
+      "8:00",
+      "9:30"
+    ],
+    "extras": [
+      "2:00"
+    ]
+  },
+  {
+    "prompt": "What time does the clock show?",
+    "options": [
+      "12:00",
+      "1:30",
+      "12:30"
+    ],
+    "extras": [
+      "2:00"
+    ]
+  },
+  {
+    "prompt": "Which sport is the MOST popular? ___",
+    "options": [
+      "Football",
+      "Kabaddi",
+      "Cricket"
+    ],
+    "extras": [
+      "Badminton"
+    ]
+  },
+  {
+    "prompt": "Which sport is the LEAST popular? ___",
+    "options": [
+      "Kho-kho and Badminton",
+      "Cricket",
+      "Kabaddi"
+    ],
+    "extras": [
+      "Football"
+    ]
+  },
+  {
+    "prompt": "Do more students prefer running games (Kabaddi + Kho-kho) or bat-and-ball games (Cricket + Badminton)? ___",
+    "options": [
+      "Running games",
+      "Bat-and-ball games"
+    ],
+    "extras": [
+      "Both groups have the same total",
+      "No students chose either group"
+    ]
+  },
+  {
+    "prompt": "Which picture has a ball inside the box?",
+    "options": [
+      "▣",
+      "▢ ⚽",
+      "⚽ ▢"
+    ],
+    "extras": [
+      "⚽"
+    ]
+  },
+  {
+    "prompt": "under",
+    "options": [
+      "close to",
+      "below",
+      "in the box"
+    ],
+    "extras": [
+      "above"
+    ]
+  },
+  {
+    "prompt": "inside",
+    "options": [
+      "below",
+      "in the box",
+      "close to"
+    ],
+    "extras": [
+      "outside the box"
+    ]
+  },
+  {
+    "prompt": "near",
+    "options": [
+      "in the box",
+      "close to",
+      "below"
+    ],
+    "extras": [
+      "far away"
+    ]
+  },
+  {
+    "prompt": "What shape is a tin can?",
+    "options": [
+      "Cylinder",
+      "Sphere",
+      "Cube"
+    ],
+    "extras": [
+      "Cone"
+    ]
+  },
+  {
+    "prompt": "Which shape has no flat face?",
+    "options": [
+      "Sphere",
+      "Cylinder",
+      "Cube"
+    ],
+    "extras": [
+      "Cuboid"
+    ]
+  },
+  {
+    "prompt": "42 ___ 24",
+    "options": [
+      ">",
+      "<",
+      "="
+    ],
+    "extras": [
+      "None of these"
+    ]
+  }
+]

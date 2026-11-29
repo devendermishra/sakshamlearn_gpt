@@ -4,7 +4,7 @@ const path = require('node:path');
 const http = require('node:http');
 const crypto = require('node:crypto');
 const {chromium} = require(path.join(path.dirname(process.execPath), '../node_modules/playwright'));
-const policy = fs.readFileSync(path.join(__dirname, '../android/OfflinePolicy.kt'), 'utf8');
+const policy = fs.readFileSync(path.join(__dirname, '../android/OfflinePolicy.kt'), 'utf8').replace(/\r\n/g,'\n');
 // Exercise the actual CSP shipped in the Android response header.
 const csp = [...policy.match(/const val CSP = ([\s\S]*?)\n\n/)[1].matchAll(/"([^"]*)"/g)].map(m=>m[1]).join('');
 (async()=>{

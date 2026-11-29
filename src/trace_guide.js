@@ -1,8 +1,57 @@
 // Reduce the filled glyph to one connected centre line. Sampling the outline or
 // stippling the fill produces two competing routes around Hindi loops.
-function traceGuide(mask, width, height) {
+function compactGlyphMarks(mask, width, height) {
+    const seen = new Uint8Array(width * height), marks = [];
+    for (let start = 0; start < seen.length; start++) {
+        if (seen[start] || mask[start * 4 + 3] <= 100) continue;
+        const stack = [start], component = []; seen[start] = 1;
+        let x0 = width, x1 = 0, y0 = height, y1 = 0;
+        while (stack.length) {
+            const i = stack.pop(), x = i % width, y = Math.floor(i / width);
+            component.push(i); x0 = Math.min(x0,x); x1 = Math.max(x1,x); y0 = Math.min(y0,y); y1 = Math.max(y1,y);
+            for (let dy=-1;dy<=1;dy++) for (let dx=-1;dx<=1;dx++) {
+                if (x+dx<0 || x+dx>=width || y+dy<0 || y+dy>=height) continue;
+                const next=i+dy*width+dx;
+                if (!seen[next] && mask[next*4+3]>100) { seen[next]=1; stack.push(next); }
+            }
+        }
+        const w=x1-x0+1,h=y1-y0+1;
+        if (w<=height*.105 && h<=height*.16 && w/h>=.3 && w/h<=3.5 && component.length/(w*h)>.55) {
+            // A compact closed letter loop is still a tracing path. Flood the
+            // background around this candidate to detect any enclosed counter.
+            const stride=w+2, area=new Uint8Array(stride*(h+2)), outside=[0];
+            for (const i of component) area[(Math.floor(i/width)-y0+1)*stride+i%width-x0+1]=1;
+            area[0]=2;
+            while(outside.length) {
+                const i=outside.pop(),x=i%stride,y=Math.floor(i/stride);
+                for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+                    const nx=x+dx,ny=y+dy,next=ny*stride+nx;
+                    if(nx>=0&&nx<stride&&ny>=0&&ny<h+2&&!area[next]) {area[next]=2;outside.push(next);}
+                }
+            }
+            if (!area.includes(0)) marks.push({pixels:component, x:(x0+x1)/2,y:(y0+y1)/2,r:Math.max(1,Math.min(height*.03,Math.sqrt(component.length/Math.PI)))});
+        }
+    }
+    return marks;
+}
+
+function roundModelDots(ctx) {
+    const {width,height}=ctx.canvas;
+    const data=ctx.getImageData(0,0,width,height);
+    const marks=compactGlyphMarks(data.data,width,height);
+    if (!marks.length) return;
+    for (const mark of marks) for (const i of mark.pixels) data.data[i*4+3]=0;
+    ctx.putImageData(data,0,0);
+    ctx.save(); ctx.setTransform(1,0,0,1,0,0);
+    for (const {x,y,r} of marks) { ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill(); }
+    ctx.restore();
+}
+
+function traceGuide(mask, width, height, preserveMarks = false) {
     const pixels = new Uint8Array(width * height);
     for (let i = 0; i < pixels.length; i++) pixels[i] = mask[i * 4 + 3] > 100 ? 1 : 0;
+    const marks = preserveMarks ? compactGlyphMarks(mask,width,height) : [];
+    for (const mark of marks) for (const i of mark.pixels) pixels[i]=0;
     let changed = true;
     while (changed) {
         changed = false;
@@ -69,6 +118,7 @@ function traceGuide(mask, width, height) {
         if (closed ? area < 0 : Math.abs(last[1]-first[1]) > Math.abs(last[0]-first[0])
             ? last[1] < first[1] : last[0] < first[0]) path.reverse();
     }
+    if (marks.length) paths.marks = marks.map(({x,y,r})=>[x,y,r]);
     return paths;
 }
 
@@ -81,6 +131,8 @@ function paintTraceGuide(ctx, paths) {
     const arrows = [];
     ctx.save();
     ctx.fillStyle = '#43534e';
+    // Letter dots are solid round marks, not short tracing strokes or arrows.
+    for (const [x,y,r] of paths.marks || []) { ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill(); }
     const placed = new Set();
     function dot(x, y, dotRadius) {
         const key = Math.round(x * 2) + ':' + Math.round(y * 2);

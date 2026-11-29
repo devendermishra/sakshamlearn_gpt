@@ -138,10 +138,10 @@ pub(crate) fn PencilCanvas(
     rsx! {
         div { id: "pencil-workspace", class: if fit_page { "pencil-full-page" } else { "" },
             nav { class: "actions",
-                button { "data-pencil-action": "pen", aria_pressed: "true", {language.text("पेन", "Pen")} }
-                button { "data-pencil-action": "eraser", aria_pressed: "false", {language.text("रबड़", "Eraser")} }
-                button { "data-pencil-action": "undo", {language.text("पिछला निशान हटाएँ", "Undo stroke")} }
-                button { "data-pencil-action": "clear", {language.text("इस अभ्यास को साफ करें", "Clear exercise")} }
+                button { class: "icon-only", "data-pencil-action": "pen", aria_pressed: "true", aria_label: language.text("पेन", "Pen"), title: language.text("पेन", "Pen") }
+                button { class: "icon-only", "data-pencil-action": "eraser", aria_pressed: "false", aria_label: language.text("रबड़", "Eraser"), title: language.text("रबड़", "Eraser") }
+                button { class: "icon-only", "data-pencil-action": "undo", aria_label: language.text("पिछला निशान हटाएँ", "Undo stroke"), title: language.text("पिछला निशान हटाएँ", "Undo stroke") }
+                button { class: "icon-only", "data-pencil-action": "clear", aria_label: language.text("इस अभ्यास को साफ करें", "Clear exercise"), title: language.text("इस अभ्यास को साफ करें", "Clear exercise") }
                 if !fit_page {
                 button { aria_pressed: pan(), onclick: move |_| pan.toggle(), {if pan() { language.text("पेन से लिखें", "Draw with pen") } else { language.text("पन्ना खिसकाएँ", "Move page") }} }
                 button { disabled: zoom()<=100, onclick: move |_| zoom.set(zoom()-50), "−" }

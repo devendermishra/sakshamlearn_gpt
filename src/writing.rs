@@ -56,6 +56,23 @@ struct InkEvent {
     done: bool,
 }
 
+#[derive(Clone, Copy)]
+pub struct AvailableWidth(pub bool);
+
+// Older alphabet cards stored three cells per row. Merge them into the new
+// full-width rows in calibrated coordinates, without changing stroke height.
+fn alphabet_rows(initial: Ink) -> Ink {
+    if initial.len()!=6 { return initial; }
+    let mut rows: Ink=vec![Vec::new();2];
+    for (index,cell) in initial.into_iter().enumerate() {
+        for mut stroke in cell {
+            for point in &mut stroke {point[0]=((index%3) as f32+point[0])*40.0/145.0;}
+            rows[index/3].push(stroke);
+        }
+    }
+    rows
+}
+
 #[component]
 pub fn InkPad(
     id: String,
@@ -65,6 +82,7 @@ pub fn InkPad(
     #[props(default = 1)] lines: usize,
     #[props(default)] work_columns: Option<usize>,
     #[props(default)] full_sheet: bool,
+    #[props(default)] available_width: bool,
     #[props(default)] single_trace: bool,
     #[props(default)] readonly: bool,
     #[props(default)] paper: Paper,
@@ -76,6 +94,9 @@ pub fn InkPad(
     #[props(default)] on_ink: Option<EventHandler<Ink>>,
     #[props(default)] on_done: Option<EventHandler<Ink>>,
 ) -> Element {
+    let alphabet_row = paper==Paper::English && model.len()==1 && model.as_bytes()[0].is_ascii_alphabetic();
+    let initial = if alphabet_row {alphabet_rows(initial)} else {initial};
+    let available_width = available_width || alphabet_row || try_consume_context::<AvailableWidth>().is_some_and(|v| v.0);
     let equation_width = if table_trace.is_some() {
         5
     } else if paper == Paper::Digit && single_trace {
@@ -89,7 +110,7 @@ pub fn InkPad(
         _ => 0,
     };
     let tracing = !model.is_empty() || table_trace.is_some();
-    let line_trace = tracing && single_trace && paper != Paper::Digit;
+    let line_trace = tracing && (single_trace || alphabet_row) && paper != Paper::Digit;
     let english_paper = paper == Paper::English;
     let notes = paper.regrouping_cells();
     let blank_columns = match paper {
@@ -101,7 +122,7 @@ pub fn InkPad(
         "id": id, "model": model, "initial": initial, "readonly": readonly,
         "square": !matches!(paper, Paper::Hindi | Paper::English | Paper::Blank),
         "plain": paper == Paper::Blank,
-        "fullSheet": full_sheet, "lineTrace": line_trace, "equationWidth": equation_width,
+        "fullSheet": full_sheet, "availableWidth": available_width, "alphabetRow": alphabet_row, "lineTrace": line_trace, "equationWidth": equation_width,
         "englishPaper": english_paper, "digitWidth": digit_width,
         "sentenceWidth": 145.0 * scale.horizontal,
         "blankColumns": blank_columns, "noteColumns": notes, "lines": lines,
@@ -165,6 +186,9 @@ pub fn InkPad(
     } else {
         class.to_owned()
     };
+    let class = if available_width && !full_sheet && matches!(paper, Paper::Hindi | Paper::English) {
+        format!("{class} ink-available-width")
+    } else { class };
     let english_gap = if english_paper {
         ENGLISH_NOTEBOOK_GAP_MM * scale.vertical
     } else {
@@ -187,6 +211,14 @@ pub fn InkPad(
         section { id: "{id}", class: "{class}", style: "{paper_style}",
             if tracing && matches!(paper, Paper::Hindi | Paper::English) {
                 p { class: "instructions", {language.text("पहली पंक्ति में बिंदियों पर लिखो। दूसरी पंक्ति में खुद लिखो।", "Trace the dots on the first row. Write on your own on the second row.")} }
+                if alphabet_row {
+                    p { class: "letter-placement-hint",
+                        {match language {
+                            Language::Hindi => format!("{model} को सफेद हिस्से में लिखो।"),
+                            Language::English => format!("Write {model} in the white band."),
+                        }}
+                    }
+                }
             } else if equation_width > 0 {
                 p { class: "instructions", "{two_rows}" }
             } else if digit_width > 0 {
@@ -228,16 +260,19 @@ pub fn InkPad(
                         div { class: "ink-grid" }
                     }
                 } else {
-                    div { class: "ink-grid" }
+                    div { class: "ink-trace-layout",
+                        div { class: "ink-example" }
+                        div { class: "ink-grid" }
+                    }
                 }
                 if notebook.is_some() { div { class: "notebook-rule" } }
             }
             if !readonly {
                 div { class: "actions",
-                    button { "data-ink-tool": "pen", aria_pressed: "true", {language.text("पेन", "Pen")} }
-                    button { "data-ink-tool": "eraser", aria_pressed: "false", {language.text("रबड़", "Eraser")} }
-                    button { "data-undo": "", {language.text("एक रेखा हटाओ", "Undo last stroke")} }
-                    button { "data-clear": "", {language.text("फिर से लिखो", "Clear writing")} }
+                    button { class: "icon-only", "data-ink-tool": "pen", aria_pressed: "true", aria_label: language.text("पेन", "Pen"), title: language.text("पेन", "Pen") }
+                    button { class: "icon-only", "data-ink-tool": "eraser", aria_pressed: "false", aria_label: language.text("रबड़", "Eraser"), title: language.text("रबड़", "Eraser") }
+                    button { class: "icon-only", "data-undo": "", aria_label: language.text("एक रेखा हटाओ", "Undo last stroke"), title: language.text("एक रेखा हटाओ", "Undo last stroke") }
+                    button { class: "icon-only", "data-clear": "", aria_label: language.text("फिर से लिखो", "Clear writing"), title: language.text("फिर से लिखो", "Clear writing") }
                     if can_finish { button { disabled: crate::exercise_lock::locked(), class: "primary", "data-done": "", "{done}" } }
                 }
                 p { role: "status", class: "ink-status" }
@@ -249,6 +284,20 @@ pub fn InkPad(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn old_alphabet_cells_merge_without_moving_saved_handwriting() {
+        let mut old: Ink=vec![Vec::new();6];
+        old[1]=vec![vec![[0.25,0.5],[0.75,0.6]]];
+        old[5]=vec![vec![[0.5,0.7]]];
+        let rows=alphabet_rows(old);
+        assert_eq!(rows.len(),2);
+        assert!((rows[0][0][0][0]*145.0-50.0).abs()<0.001);
+        assert!((rows[1][0][0][0]*145.0-100.0).abs()<0.001);
+        assert_eq!(rows[0][0][0][1],0.5);
+        assert_eq!(alphabet_rows(rows.clone()),rows);
+        assert!(alphabet_rows(Vec::new()).is_empty());
+    }
 
     #[test]
     fn adjusts_both_axes_from_physical_measurements() {

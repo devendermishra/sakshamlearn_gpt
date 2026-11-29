@@ -738,6 +738,8 @@ fn TaskRunner(
     math_language: Language,
     scale: PaperScale,
 ) -> Element {
+    let rough_key = (task.subject=="math").then(||format!("daily-{}",task.id));
+    use_context_provider(|| crate::writing::AvailableWidth(true));
     let memory = use_signal(|| progress.answers.get(&task.id).cloned().unwrap_or_default());
     use_context_provider(|| ActivityMemory(memory));
     let answer_id = task.id.clone();
@@ -787,7 +789,7 @@ fn TaskRunner(
             let source = &worksheets::SHEETS[sheet];
             let id = task.id.clone();
             rsx! { div { class: "daily-task",
-                worksheets::Exercise { sheet, position: *index, language, scale,
+                worksheets::Exercise { rough_key, sheet, position: *index, language, scale,
                     draft: progress.worksheets.get(&task.id).cloned().unwrap_or_default(), pending_answer,
                     on_edit: move |draft| { let mut n=progress.clone(); n.worksheets.insert(id.clone(),draft); persist.call(n); },
                     on_next: move |_| done.call(()) }
@@ -806,7 +808,7 @@ fn TaskRunner(
             let topic = topic(&task.subject, id, language);
             let index = *index;
             if *recall {
-                return rsx! { Activity { kind: Kind::Choice(topic.recall[index].clone()), initial: Ink::new(), scale, language, recall: true,
+                return rsx! { Activity { rough_key, kind: Kind::Choice(topic.recall[index].clone()), initial: Ink::new(), scale, language, recall: true,
                 on_input: move |input: Input| {
                     let (input,context) = input.unpack();
                     if matches!(input,Input::Answer(_)) {
@@ -828,7 +830,7 @@ fn TaskRunner(
                 .map(|(ink, lines)| (ink.clone(), lines));
             let helper_draft = progress.helpers.get(&task.id).cloned().unwrap_or_default();
             let exercise = &topic.exercises[index];
-            rsx! { Activity { kind: exercise.kind.clone(), picture: exercise.picture.clone().or_else(||crate::pictures::for_kind(&exercise.kind).map(str::to_owned)),
+            rsx! { Activity { rough_key, kind: exercise.kind.clone(), picture: exercise.picture.clone().or_else(||crate::pictures::for_kind(&exercise.kind).map(str::to_owned)),
                 initial, scale, language, helper_draft, revision_source,
                 handwriting: task.subject=="en", ruled_paper: Paper::for_subject(&task.subject),
                 on_input: move |input: Input| {

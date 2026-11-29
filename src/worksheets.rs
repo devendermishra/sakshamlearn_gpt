@@ -218,12 +218,20 @@ pub(crate) fn Exercise(
     language: Language,
     scale: PaperScale,
     draft: Draft,
+    #[props(default)] rough_key: Option<String>,
     pending_answer: Signal<Option<String>>,
     on_edit: EventHandler<Draft>,
     on_next: EventHandler<()>,
 ) -> Element {
     let sheet = &SHEETS[sheet];
     let task = &sheet.tasks[position];
+    let answer_choices = use_signal(|| match &task.action {
+        Action::Choice {options,correct}=>crate::choices::four(&crate::content::Question {
+            prompt:task.prompt.clone(),options:options.clone(),answer:*correct
+        },draft.taps.last().copied()),
+        _=>Vec::new(),
+    });
+    let rough_key = rough_key.unwrap_or_else(||format!("worksheet-{}-{position}",sheet.id));
     let prompt_language = text_language(&task.prompt, language);
     let (verb, complete, missed) = match &task.action {
         Action::Choice { correct, .. } => (
@@ -271,14 +279,17 @@ pub(crate) fn Exercise(
                 p { "{hint}" }
             }
             match &task.action {
-                Action::Choice { options, .. } => rsx! {
+                Action::Choice { correct, .. } => rsx! {
                     div { class: "cards worksheet-choices",
-                        for (index, option) in options.iter().enumerate() {
+                        for (index, option) in answer_choices() {
                             {
                                 let mut next = draft.clone();
                                 next.taps = vec![index];
                                 rsx! { button { key: "{index}", aria_pressed: draft.taps.last() == Some(&index),
-                                    disabled: complete, onclick: move |_| on_edit.call(next.clone()), "{option}" } }
+                                    class: if draft.taps.last()==Some(&index) { if index==*correct { "answer-choice answer-correct" } else { "answer-choice answer-wrong" } } else { "answer-choice" },
+                                    disabled: complete, onclick: move |_| on_edit.call(next.clone()),
+                                    if draft.taps.last()==Some(&index) { span { class: "choice-mark", aria_hidden: "true", if index==*correct { "✓" } else { "✕" } } }
+                                    "{option}" } }
                             }
                         }
                     }
@@ -348,12 +359,15 @@ pub(crate) fn Exercise(
                 },
                 Action::Adult => rsx! {},
             }
+            if sheet.subject=="math" {
+                crate::rough_sheet::ExerciseRoughWork { exercise_key: rough_key, language, scale }
+            }
             if complete {
-                p { class: "worksheet-feedback", role: "status",
+                p { class: "worksheet-feedback answer-feedback correct", role: "status",
                     {language.text("✓ सही।", "✓ That’s right.")}
                 }
             } else if missed {
-                p { class: "worksheet-feedback", role: "status",
+                p { class: "worksheet-feedback answer-feedback incorrect", role: "status",
                     {language.text("फिर कोशिश करो।", "Try again.")} " {hint}"
                 }
             }

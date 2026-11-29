@@ -4,6 +4,7 @@ mod assessment;
 mod mastery;
 mod planner;
 mod exercise_lock;
+mod choices;
 mod aba;
 mod daily_exercises;
 mod appearance;
@@ -94,6 +95,7 @@ impl PartialEq for StateInput {
 
 #[component]
 fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
+    use_effect(|| { let _ = document::eval(include_str!("button_icons.js")); });
     let mut data = use_signal(|| initial.0);
     let exercise_locked = use_signal(|| false);
     use_context_provider(|| exercise_lock::Controls(exercise_locked));
@@ -129,6 +131,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         Ok(())
     });
     let local_folder = path.with_file_name("learner-work");
+    use_context_provider(|| rough_sheet::WorkDirectory(local_folder.clone()));
 
     let save_progress = persistence::use_saver(path.clone(), save_error);
     let commit = use_callback(move |next: State| {
@@ -488,7 +491,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                 rsx! {
                     h1 { "{title}" }
                     if let Some(kind) = kind {
-                        activity::RememberedActivity { key: "jump-{id}-{index}", data, commit, memory_key: format!("jump-{subject}-{id}-{index}"), picture, kind, initial: ink, scale, language, handwriting,
+                        activity::RememberedActivity { math: math_selected, key: "jump-{id}-{index}", data, commit, memory_key: format!("jump-{subject}-{id}-{index}"), picture, kind, initial: ink, scale, language, handwriting,
                             on_input: move |input: progress::Input| {
                                 if !input.is_draft() && *exercise_locked.peek() { return; }
                                 let mut next = data.peek().clone();
@@ -522,7 +525,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                         let total = round.questions.len();
                         rsx! { section { key: "daily-{date}-{position}",
                             p { class: "step", "{title} · {current} / {total}" }
-                            activity::RememberedActivity { data, commit, memory_key: format!("daily-{daily_key}-{date}-{position}"), kind: Kind::Choice(question.clone()),
+                            activity::RememberedActivity { math: math_selected, data, commit, memory_key: format!("daily-{daily_key}-{date}-{position}"), kind: Kind::Choice(question.clone()),
                                 initial: Vec::new(), scale: PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale),
                                 recall: true, language, handwriting, on_input: move |input: progress::Input| {
                                 if !input.is_draft() && *exercise_locked.peek() { return; }
@@ -608,7 +611,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                   section { key: "{activity_key}",
                     h1 { "{title}" }
                     if recall { h2 { "{recall_label}" } } else { p { class: "step", "{practice_label} {index + 1} / {total}" } }
-                    activity::RememberedActivity { data, commit, memory_key: format!("session-{subject}-{}-{review}-{index}",topic.progress_id()), picture, kind, initial: ink, helper_draft, scale, recall, language, handwriting,
+                    activity::RememberedActivity { math: math_selected, data, commit, memory_key: format!("session-{subject}-{}-{review}-{index}",topic.progress_id()), picture, kind, initial: ink, helper_draft, scale, recall, language, handwriting,
                         ruled_paper: content::Paper::for_subject(&subject), revision_source,
                         on_input: move |input: progress::Input| {
                                 if !input.is_draft() && *exercise_locked.peek() { return; }

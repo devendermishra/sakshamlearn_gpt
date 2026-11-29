@@ -22,7 +22,7 @@ fn blank_topic() -> Topic {
 }
 
 fn blank_question() -> Question {
-    Question::pair("", "", "", 0)
+    Question { prompt: String::new(), options: vec![String::new();4], answer: 0 }
 }
 
 fn form(kind: &Kind) -> &'static str {
@@ -446,9 +446,32 @@ fn ExerciseFields(
 
 #[component]
 fn QuestionFields(question: Question, on_change: EventHandler<Question>) -> Element {
+    let mut question=question;
+    let binary=crate::choices::binary(&question.options);
+    if !binary && question.options.len()<4 {question.options.resize(4,String::new());}
+    let format=if binary {
+        if question.options.iter().any(|o| matches!(o.to_lowercase().as_str(),"true"|"false"|"सही"|"गलत")) {"true-false"} else {"yes-no"}
+    } else {"four"};
+    let format_question=question.clone();
     let prompt = question.clone();
     let correct = question.clone();
     rsx! {
+        label { "Answer format"
+            select { aria_label: "Answer format", value: format, onchange: move |event| {
+                let mut updated=format_question.clone();
+                match event.value().as_str() {
+                    "yes-no"=>updated.options=vec!["Yes".into(),"No".into()],
+                    "true-false"=>updated.options=vec!["True".into(),"False".into()],
+                    _=>updated.options.resize(4,String::new()),
+                }
+                if updated.answer>=updated.options.len() {updated.answer=0;}
+                on_change.call(updated);
+            },
+                option { value: "four", "Four choices" }
+                option { value: "yes-no", "Yes / No" }
+                option { value: "true-false", "True / False" }
+            }
+        }
         label { "Question"
             textarea { value: "{question.prompt}", oninput: move |event| {
                 let mut updated = prompt.clone();

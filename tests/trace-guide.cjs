@@ -64,3 +64,17 @@ test('tiny closed loops have enough separate round dots to remain readable', () 
         assert.ok(Math.hypot(a.x-b.x, a.y-b.y) > a.r+b.r, 'dots must leave open gaps');
     }
 });
+
+test('actual letter dots remain round and separate from paths and tiny loops', () => {
+    const width=100,height=100,mask=new Uint8Array(width*height*4);
+    for(let y=0;y<height;y++)for(let x=0;x<width;x++) {
+        const dot=x>=20&&x<=24&&y>=10&&y<=19;
+        const stem=x>=20&&x<=24&&y>=35&&y<=80;
+        const loop=x>=60&&x<=68&&y>=10&&y<=18 && !(x>=63&&x<=65&&y>=13&&y<=15);
+        if(dot||stem||loop)mask[(y*width+x)*4+3]=255;
+    }
+    const paths=traceGuide(mask,width,height,true);
+    assert.equal(paths.marks.length,1);
+    assert.ok(paths.some(p=>p.length>2&&p[0][0]===p.at(-1)[0]&&p[0][1]===p.at(-1)[1]),'small loop stays open');
+    assert.ok(paths.marks[0][2]<=3,'actual dot has a compact radius');
+});

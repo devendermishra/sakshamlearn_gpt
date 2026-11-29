@@ -43,3 +43,62 @@ pub fn RoughSheet(path: PathBuf, paper: Paper, language: Language, scale: PaperS
         }
     }
 }
+
+
+#[derive(Clone)]
+pub struct WorkDirectory(pub PathBuf);
+
+pub fn rough_path(directory: &std::path::Path, exercise_key: &str) -> PathBuf {
+    use sha2::{Digest, Sha256};
+    directory.join(format!("rough-exercise-{:x}.json", Sha256::digest(exercise_key.as_bytes())))
+}
+
+#[component]
+pub fn ExerciseRoughWork(exercise_key: String, language: Language, scale: PaperScale) -> Element {
+    let directory = try_consume_context::<WorkDirectory>();
+    if let Some(directory) = directory {
+        rsx! { EmbeddedRoughWork { directory: directory.0, exercise_key, language, scale } }
+    } else { rsx! {} }
+}
+
+#[component]
+pub fn EmbeddedRoughWork(directory: PathBuf, exercise_key: String, language: Language, scale: PaperScale) -> Element {
+    let path = rough_path(&directory, &exercise_key);
+    let (mut draft, loaded) = crate::persistence::use_loaded(|| state::load_local::<Ink>(&path).map_err(|e|e.to_string()));
+    let failed = use_signal(|| false);
+    let saver = crate::persistence::use_saver(path, failed);
+    let save = use_callback(move |ink: Ink| { saver.call(ink.clone()); draft.set(ink); });
+    let mut opened = use_signal(|| false);
+    rsx! {
+        details { class: "embedded-rough", open: opened(),
+            summary { onclick: move |event| { event.prevent_default(); opened.set(!opened()); },
+                {language.text("रफ़ काम", "Rough work")} }
+            if opened() {
+                if loaded.is_ok() {
+                    InkPad { id: "exercise-rough-ink", model: "", initial: draft(), paper: Paper::Digit,
+                        scale, language, lines: 6, on_ink: move |ink| save.call(ink) }
+                    if failed() {
+                        p { role: "alert", {language.text("रफ़ काम सहेजा नहीं गया।", "Rough work could not be saved.")} }
+                        button { onclick: move |_| save.call(draft()), {language.text("फिर सहेजें", "Try saving again")} }
+                    }
+                } else { p { role: "alert", {language.text("सहेजा रफ़ काम नहीं खुला।", "Saved rough work could not be opened.")} } }
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod exercise_tests {
+    use super::*;
+    #[test]
+    fn scratch_paper_is_stable_separate_and_round_trips() {
+        let dir=tempfile::tempdir().unwrap();
+        let first=rough_path(dir.path(),"daily-math-lesson-1");
+        assert_eq!(first,rough_path(dir.path(),"daily-math-lesson-1"));
+        assert_ne!(first,rough_path(dir.path(),"daily-math-lesson-2"));
+        assert_eq!(rough_path(dir.path(),"../unsafe/क").parent(),Some(dir.path()));
+        let ink: Ink=vec![vec![vec![[0.1,0.2],[0.4,0.5]]]];
+        state::save_local(&first,&ink).unwrap();
+        assert_eq!(state::load_local::<Ink>(&first).unwrap(),ink);
+    }
+}

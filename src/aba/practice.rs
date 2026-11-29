@@ -268,7 +268,12 @@ pub(super) fn Practice(
          Mode::Adult=>cue(&selected,language,item.map(|a|language.text(a.hindi_prompt,a.prompt)).unwrap_or(""))
         };
         let expected=match mode {Mode::YesNo=>usize::from(position%2!=0),Mode::Sort=>usize::from(card.category=="bird"),_=>position%2};
-        let choices=if expected==0 {[current,other]}else{[other,current]};
+        let mut choices=if expected==0 {vec![current,other]}else{vec![other,current]};
+        for id in ["ball","pencil","cup","apple","dog","car"] {
+            if choices.len()==4 {break;}
+            let candidate=pictures::card(id).unwrap();
+            if !choices.iter().any(|old|pictures::card(old).unwrap().en==candidate.en) {choices.push(id);}
+        }
         let chosen=round.choices.get(&position).copied();
         let interactive=matches!(mode,Mode::Identify|Mode::Match|Mode::Sort|Mode::Pattern|Mode::YesNo);
         let response=if round.helped {"With help"}else{"Independent"};
@@ -286,15 +291,18 @@ pub(super) fn Practice(
           }
           if interactive {
            div {class:"picture-choices",
-            for i in 0..2 {
-             button {disabled:chosen==Some(expected),aria_pressed:chosen==Some(i),onclick:{let r=round.clone();move|_|{let mut r=r.clone();r.choices.insert(position,i);if i!=expected{r.helped=true;}edit.call(r);}},
+            for i in 0..if mode==Mode::YesNo {2}else{4} {
+             button {disabled:chosen==Some(expected),aria_pressed:chosen==Some(i),
+              class:if chosen==Some(i) {if i==expected {"answer-choice answer-correct"}else{"answer-choice answer-wrong"}}else{"answer-choice"},
+              onclick:{let r=round.clone();move|_|{let mut r=r.clone();r.choices.insert(position,i);if i!=expected{r.helped=true;}edit.call(r);}},
+              if chosen==Some(i) {span {class:"choice-mark",aria_hidden:"true",if i==expected {"✓"}else{"✕"}}}
               if mode==Mode::YesNo {{if i==0{language.text("हाँ","Yes")}else{language.text("नहीं","No")}}}
-              else if mode==Mode::Sort {{if i==0{language.text("वाहन","Transport")}else{language.text("पक्षी","Bird")}}}
+              else if mode==Mode::Sort {{match i {0=>language.text("वाहन","Transport"),1=>language.text("पक्षी","Bird"),2=>language.text("खाना","Food"),_=>language.text("घर की चीज़","Household object")}}}
               else {Image {id:choices[i].to_string(),language}}
              }
             }
            }
-           if let Some(answer)=chosen {p {role:"status",{if answer==expected {language.text("अच्छा प्रयास!","Well done!")}else{language.text("फिर देखें और कोशिश करें।","Look again and try once more.")}}}}
+           if let Some(answer)=chosen {p {class:if answer==expected {"answer-feedback correct"}else{"answer-feedback incorrect"},role:"status",{if answer==expected {language.text("अच्छा प्रयास!","Well done!")}else{language.text("फिर देखें और कोशिश करें।","Look again and try once more.")}}}}
            if chosen==Some(expected){button { disabled: crate::exercise_lock::locked(),class:"primary",onclick:crate::exercise_lock::guard(move|_|record.call(response.to_string())),{language.text("अगला","Next")}}}
           }
           details {class:"learner-help",summary {{language.text("बड़ों के लिए उदाहरण","Adult model")}} p {"{model}"}}

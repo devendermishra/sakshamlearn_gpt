@@ -33,6 +33,7 @@ async function run(profile, check) {
   const context=browser.contexts()[0];
   const page=context.pages()[0] || await context.waitForEvent('page');
   page.setDefaultTimeout(15000);
+  await button(page,'Basic').waitFor({timeout:60000});
   await check(page);
  } finally {
   await browser?.close().catch(()=>{});
@@ -184,8 +185,10 @@ async function stroke(page) {
   await button(page,'Next samples').waitFor();
   assert.equal(await page.getByRole('button',{name:/^Optimization sample /}).count(),30);
   await button(page,'Next samples').click();
+  await page.getByRole('button',{name:/^Optimization sample 30 /}).waitFor();
   assert.equal(await page.getByRole('button',{name:/^Optimization sample /}).count(),30);
   await button(page,'Next samples').click();
+  await page.getByRole('button',{name:/^Optimization sample 60 /}).waitFor();
   assert.equal(await page.getByRole('button',{name:/^Optimization sample /}).count(),1);
   await page.getByRole('button',{name:/^Optimization sample 60 /}).click();
   await page.locator('#review-ink canvas').first().waitFor();

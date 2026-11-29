@@ -9,6 +9,10 @@ use std::{collections::BTreeSet, path::PathBuf};
 
 #[derive(Clone, Copy, PartialEq)]
 enum Set {
+    HindiLetters,
+    Barakhadi(usize),
+    Capitals,
+    SmallLetters,
     Words,
     Sentences,
     Numbers,
@@ -19,6 +23,10 @@ enum Set {
 impl Set {
     fn title(self, language: Language) -> String {
         match self {
+            Self::HindiLetters => language.text("एक अक्षर", "Single Hindi letter").into(),
+            Self::Barakhadi(_) => language.text("एक बारहखड़ी", "Single barahkhadi").into(),
+            Self::Capitals => language.text("बड़े अक्षर A–Z", "Capital letters A–Z").into(),
+            Self::SmallLetters => language.text("छोटे अक्षर a–z", "Small letters a–z").into(),
             Self::Words => language.text("रोज़ के शब्द", "Common words").into(),
             Self::Sentences => language.text("छोटे वाक्य", "Short sentences").into(),
             Self::Numbers => language.text("संख्याएँ", "Numbers").into(),
@@ -36,8 +44,30 @@ struct Model {
     text: String,
 }
 
+fn hindi_consonants() -> Vec<String> {
+    content::BUNDLED.iter().filter(|s|s.id=="hi").flat_map(|s|&s.topics)
+        .filter(|t|t.grade==1 && t.group.id=="barakhadi").map(|t|t.title.clone()).collect()
+}
+
+fn hindi_letters() -> Vec<String> {
+    let mut letters: Vec<String> = content::BUNDLED.iter().filter(|s|s.id=="hi").flat_map(|s|&s.topics)
+        .filter(|t|t.grade==1 && t.id.starts_with("vowels-"))
+        .flat_map(|t|&t.exercises).filter_map(|e|match &e.kind {Kind::Trace{model,..}=>Some(model.clone()),_=>None}).collect();
+    letters.extend(hindi_consonants());
+    letters
+}
+
 fn models(subject: &str, grade: u8, set: Set) -> Vec<Model> {
     match set {
+        Set::HindiLetters => hindi_letters().into_iter().map(|text| Model{id:format!("letter-{text}"),text}).collect(),
+        Set::Capitals | Set::SmallLetters => {
+            let letters = if set==Set::Capitals {b'A'..=b'Z'} else {b'a'..=b'z'};
+            letters.map(|ch|Model{id:format!("letter-{}",ch as char),text:(ch as char).to_string()}).collect()
+        }
+        Set::Barakhadi(index) => hindi_consonants().get(index).map(|letter| {
+            ["","ा","ि","ी","ु","ू","े","ै","ो","ौ","ं","ः"].iter().enumerate()
+                .map(|(form,matra)|Model{id:format!("barakhadi-{letter}-{form}"),text:format!("{letter}{matra}")}).collect()
+        }).unwrap_or_default(),
         Set::Words => {
             let mut seen = BTreeSet::new();
             content::BUNDLED
@@ -173,8 +203,10 @@ pub fn TracingPractice(
     };
     let groups: &[Set] = if math {
         &[Set::Numbers, Set::Addition]
+    } else if subject=="hi" {
+        &[Set::HindiLetters, Set::Barakhadi(0), Set::Words, Set::Sentences]
     } else {
-        &[Set::Words, Set::Sentences]
+        &[Set::Capitals, Set::SmallLetters, Set::Words, Set::Sentences]
     };
     let choose_set = use_callback(move |group| {
         position.set(0);
@@ -196,6 +228,20 @@ pub fn TracingPractice(
                             {language.text("‹ सभी लिखाई अभ्यास", "‹ All tracing practice")}
                         }
                         h1 { "{heading}" }
+                        if let Set::Barakhadi(selected) = group {
+                            label { {language.text("व्यंजन चुनो", "Choose a consonant")}
+                                select { aria_label: language.text("व्यंजन चुनो", "Choose a consonant"), value: "{selected}", disabled: crate::exercise_lock::locked(),
+                                    onchange: crate::exercise_lock::guard(move |event: Event<FormData>| {
+                                        if let Ok(index)=event.value().parse::<usize>() {
+                                            if index<hindi_consonants().len() { choose_set.call(Set::Barakhadi(index)); }
+                                        }
+                                    }),
+                                    for (index,letter) in hindi_consonants().iter().enumerate() {
+                                        option { value: "{index}", "{letter}" }
+                                    }
+                                }
+                            }
+                        }
                         crate::exercise_lock::LockControl { language }
                         if let Set::Table(size) = group {
                             crate::activity::TableConcept { size, language }
@@ -341,7 +387,7 @@ fn TraceModel(
         section { class: "trace-model",
             h2 { "{model}" }
             if initial.is_ok() {
-                InkPad { id, model, initial: draft(), paper, scale, language, single_trace: true,
+                InkPad { id, model, initial: draft(), paper, scale, language, single_trace: true, available_width: true,
                     on_ink: move |ink| save.call(ink) }
                 if failed() {
                     p { role: "alert", {language.text("लिखाई सहेजी नहीं गई।", "Your writing could not be saved.")} }
@@ -393,6 +439,25 @@ mod tests {
         assert_eq!(sheet[94].len(), 3);
         assert!(sheet[94][0][0][0] < sheet[94][1][0][0]);
         assert!(sheet[94][1][0][0] < sheet[94][2][0][0]);
+    }
+
+    #[test]
+    fn single_form_catalogs_have_stable_distinct_ids() {
+        for grade in [1,2] {
+            let letters=models("hi",grade,Set::HindiLetters);
+            assert!(letters.iter().any(|m|m.text=="ऋ"));
+            assert!(letters.iter().any(|m|m.text=="ज्ञ"));
+            assert_eq!(letters.iter().map(|m|&m.id).collect::<BTreeSet<_>>().len(),letters.len());
+            assert_eq!(models("en",grade,Set::Capitals).len(),26);
+            assert_eq!(models("en",grade,Set::SmallLetters).len(),26);
+            for i in 0..hindi_consonants().len() {
+                let forms=models("hi",grade,Set::Barakhadi(i));
+                assert_eq!(forms.len(),12);
+                assert_eq!(forms[7].text,format!("{}ै",hindi_consonants()[i]));
+                assert_eq!(forms[9].text,format!("{}ौ",hindi_consonants()[i]));
+            }
+        }
+        assert!(models("hi",1,Set::Barakhadi(usize::MAX)).is_empty());
     }
 
     #[test]
