@@ -322,6 +322,8 @@ struct Progress {
     #[serde(default)]
     answers: BTreeMap<String, ActivityDraft>,
     #[serde(default)]
+    corrections: Vec<String>,
+    #[serde(default)]
     helpers: BTreeMap<String, state::HelperDraft>,
 }
 
@@ -349,12 +351,39 @@ impl Default for Progress {
             pencil: BTreeMap::new(),
             lessons: State::default(),
             answers: BTreeMap::new(),
+            corrections: Vec::new(),
             helpers: BTreeMap::new(),
         }
     }
 }
 
 impl Progress {
+    fn remember_correction(&mut self, id: &str, required: bool) {
+        if required {
+            self.corrections.retain(|saved| saved != id);
+            self.corrections.push(id.to_owned());
+            self.completed.remove(id);
+        } else {
+            self.corrections.retain(|saved| saved != id);
+        }
+    }
+
+    fn correction(&self, day: Option<usize>, subject: Option<&str>) -> Option<(usize, String)> {
+        self.corrections.iter().rev().find_map(|id| {
+            self.plan().days.iter().filter(|d| day.is_none_or(|n| n == d.number))
+                .find_map(|d| d.tasks.iter().find(|t| &t.id == id
+                    && subject.is_none_or(|s| t.subject == s))
+                    .map(|t| (d.number, t.id.clone())))
+        })
+    }
+
+    fn resume_correction(&mut self) {
+        if let Some((day, id)) = self.correction(None, None) {
+            self.day = day;
+            self.active = Some(id);
+        }
+    }
+
     fn plan(&self) -> &'static Manifest {
         self.selected_plan.manifest()
     }
@@ -380,6 +409,7 @@ impl Progress {
         self.active = location.active;
         self.paused = location.paused;
         self.attempt += 1;
+        self.resume_correction();
     }
     fn day_complete(&self, day: &Day) -> bool {
         day.tasks.iter().all(|t| self.completed.contains(&t.id))
@@ -392,6 +422,7 @@ impl Progress {
             .map_or(self.plan().days.len(), |d| d.number)
     }
     fn advance(&mut self, task: &Task) {
+        if self.corrections.contains(&task.id) { return; }
         self.completed.insert(task.id.clone());
         self.retrying.remove(&task.id);
         let tasks = &self.plan().days[self.day - 1].tasks;
@@ -452,6 +483,11 @@ impl Progress {
     }
 
     fn lesson_input(&mut self, task: &Task, input: Input, language: Language) -> bool {
+        if matches!(input.raw(), Input::SubmitSolution { correct: false, .. }) {
+            self.remember_correction(&task.id, true);
+            return true;
+        }
+        if !input.is_draft() && self.corrections.contains(&task.id) { return false; }
         let Source::Lesson {
             topic: id,
             index,
@@ -552,6 +588,30 @@ fn load(path: &Path) -> Result<Progress, String> {
             return Err("Saved plan location is invalid. Its work has been preserved.".into());
         }
     }
+    // Recover older saves whose wrong choice was allowed to count as complete.
+    for task in PLAN.days.iter().flat_map(|d| &d.tasks) {
+        let Some(draft) = progress.answers.get(&task.id) else { continue; };
+        let answer = match &task.source {
+            Source::Lesson { topic: id, index, recall } => {
+                let topic = topic(&task.subject, id, Language::Hindi);
+                if *recall { Some(topic.recall[*index].answer) } else {
+                    match &topic.exercises[*index].kind {
+                        Kind::Choice(q) | Kind::Picture(_, q) | Kind::Read(_, q)
+                        | Kind::Answer(_, q) | Kind::Listen(_, q)
+                        | Kind::Count { question: q, .. } => Some(q.answer),
+                        _ => None,
+                    }
+                }
+            }
+            _ => None,
+        };
+        let required = draft.correction_required || answer.is_some_and(|answer|
+            draft.selected.is_some_and(|selected| selected != answer));
+        if required && !progress.corrections.contains(&task.id) {
+            progress.remember_correction(&task.id, true);
+        }
+    }
+    progress.resume_correction();
     Ok(progress)
 }
 
@@ -653,7 +713,7 @@ pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperS
                 }
             } else {
                 button { disabled: crate::exercise_lock::locked(), class: "primary", onclick: crate::exercise_lock::guard(move |_| {
-                    let mut n=progress(); n.day=n.next_day(); n.active=None; persist.call(n);
+                    let mut n=progress(); n.day=n.next_day(); n.active=None; n.resume_correction(); persist.call(n);
                 }), "Continue next unfinished day · अगला अधूरा दिन" }
                 details {
                     summary { "Choose a day · दिन चुनें" }
@@ -677,15 +737,15 @@ pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperS
                             button { disabled: crate::exercise_lock::locked() || !day.tasks.iter().any(|t| t.subject==subject), class: "primary", onclick: crate::exercise_lock::guard(move |_| {
                                 let mut n=progress();
                                 let tasks=&n.plan().days[n.day-1].tasks;
-                                n.active=tasks.iter().find(|t| t.subject==subject && !n.completed.contains(&t.id))
-                                    .or_else(|| tasks.iter().find(|t| t.subject==subject)).map(|t| t.id.clone());
+                                n.active=n.correction(Some(n.day), Some(subject)).map(|(_, id)| id).or_else(|| tasks.iter().find(|t| t.subject==subject && !n.completed.contains(&t.id))
+                                    .or_else(|| tasks.iter().find(|t| t.subject==subject)).map(|t| t.id.clone()));
                                 persist.call(n);
                             }), "Start / Resume · शुरू / जारी" }
                             details { summary { "Goals and exercises · लक्ष्य और अभ्यास" }
                                 div { class: "daily-goals",
                                     for task in day.tasks.iter().filter(|t| t.subject==subject) {
                                         { let id=task.id.clone(); rsx! {
-                                            button { disabled: crate::exercise_lock::locked(), "data-task-id": "{task.id}", onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.active=Some(id.clone()); persist.call(n); }),
+                                            button { disabled: crate::exercise_lock::locked(), "data-task-id": "{task.id}", onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.active=Some(n.correction(Some(n.day), Some(&task.subject)).map_or_else(|| id.clone(), |(_, id)| id)); persist.call(n); }),
                                                 if current.completed.contains(&task.id) { "✓ " }
                                                 "{task.goal} · {task.source_label} · #{task.number()}"
                                             }
@@ -742,6 +802,7 @@ fn TaskRunner(
     use_context_provider(|| crate::writing::AvailableWidth(true));
     let memory = use_signal(|| progress.answers.get(&task.id).cloned().unwrap_or_default());
     use_context_provider(|| ActivityMemory(memory));
+    use_context_provider(|| crate::activity::RequireCorrect);
     let answer_id = task.id.clone();
     let answer_progress = progress.clone();
     let save_answer = use_callback(move |draft: ActivityDraft| {
@@ -749,6 +810,7 @@ fn TaskRunner(
             && draft != ActivityDraft::default()
         {
             let mut next = answer_progress.clone();
+            next.remember_correction(&answer_id, draft.correction_required);
             next.answers.insert(answer_id.clone(), draft);
             persist.call(next);
         }
@@ -787,15 +849,22 @@ fn TaskRunner(
                 .position(|s| &s.id == sheet)
                 .unwrap();
             let source = &worksheets::SHEETS[sheet];
+            let index = *index;
             let id = task.id.clone();
             rsx! { div { class: "daily-task",
-                worksheets::Exercise { rough_key, sheet, position: *index, language, scale,
+                worksheets::Exercise { rough_key, sheet, position: index, language, scale,
                     draft: progress.worksheets.get(&task.id).cloned().unwrap_or_default(), pending_answer,
-                    on_edit: move |draft| { let mut n=progress.clone(); n.worksheets.insert(id.clone(),draft); persist.call(n); },
+                    on_edit: move |draft| {
+                        let mut n=progress.clone();
+                        if let Some(required) = worksheets::needs_correction(&source.tasks[index].action, &draft) {
+                            n.remember_correction(&id, required);
+                        }
+                        n.worksheets.insert(id.clone(),draft); persist.call(n);
+                    },
                     on_next: move |_| done.call(()) }
-                if !source.adult.is_empty() || !source.tasks[*index].key.is_empty() {
+                if !source.adult.is_empty() || !source.tasks[index].key.is_empty() {
                     details { summary { "For grown-ups · बड़ों के लिए" }
-                        p { "{source.adult}" } p { "{source.tasks[*index].key}" }
+                        p { "{source.adult}" } p { "{source.tasks[index].key}" }
                     }
                 }
             } }
@@ -810,6 +879,7 @@ fn TaskRunner(
             if *recall {
                 return rsx! { Activity { rough_key, kind: Kind::Choice(topic.recall[index].clone()), initial: Ink::new(), scale, language, recall: true,
                 on_input: move |input: Input| {
+                    if crate::exercise_lock::locked() { return; }
                     let (input,context) = input.unpack();
                     if matches!(input,Input::Answer(_)) {
                         let mut n = progress.clone();
@@ -1107,6 +1177,68 @@ mod tests {
             serde_json::to_string(&*PLAN).unwrap(),
             serde_json::to_string(&build_manifest()).unwrap()
         );
+    }
+
+    #[test]
+    fn wrong_answers_block_completion_and_resume_last_correction() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("daily-exercises.json");
+        let tasks: Vec<_> = PLAN.days.iter().flat_map(|day| day.tasks.iter().map(move |t| (day, t)))
+            .filter(|(_, t)| matches!(t.source, Source::Lesson { recall: true, .. }))
+            .take(2).collect();
+        let mut p = Progress::default();
+        for (day, task) in &tasks {
+            p.day = day.number;
+            p.active = Some(task.id.clone());
+            p.answers.insert(task.id.clone(), ActivityDraft { correction_required: true, ..ActivityDraft::default() });
+            p.remember_correction(&task.id, true);
+            p.advance(task);
+            assert!(!p.completed.contains(&task.id));
+            assert_eq!(p.active.as_ref(), Some(&task.id));
+        }
+        p.active = None; // Leaving for the overview must not lose the correction.
+        state::save_local(&path, &p).unwrap();
+        let mut p = load(&path).unwrap();
+        let (day, task) = tasks[1];
+        assert_eq!(p.day, day.number);
+        assert_eq!(p.active.as_ref(), Some(&task.id));
+        p.answers.get_mut(&task.id).unwrap().correction_required = false;
+        p.remember_correction(&task.id, false);
+        p.advance(task);
+        assert!(p.completed.contains(&task.id));
+        p.switch_plan(PlanId::Class1);
+        assert_eq!(p.active.as_ref(), Some(&tasks[0].1.id));
+    }
+
+    #[test]
+    fn legacy_wrong_choice_is_reopened_but_corrected_misses_stay_complete() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("daily-exercises.json");
+        let (day, task) = PLAN.days.iter().find_map(|d| d.tasks.iter()
+            .find(|t| matches!(t.source, Source::Lesson { recall: true, .. })).map(|t| (d,t))).unwrap();
+        let Source::Lesson { topic: id, index, .. } = &task.source else { unreachable!() };
+        let answer = topic(&task.subject, id, Language::Hindi).recall[*index].answer;
+        let mut p = Progress { day: day.number, ..Progress::default() };
+        p.completed.insert(task.id.clone());
+        p.answers.insert(task.id.clone(), ActivityDraft { selected: Some((answer+1)%2), missed: true, ..ActivityDraft::default() });
+        state::save_local(&path, &p).unwrap();
+        let restored = load(&path).unwrap();
+        assert!(!restored.completed.contains(&task.id));
+        assert_eq!(restored.active.as_ref(), Some(&task.id));
+        p.answers.get_mut(&task.id).unwrap().selected = Some(answer);
+        state::save_local(&path, &p).unwrap();
+        assert!(load(&path).unwrap().completed.contains(&task.id));
+    }
+
+    #[test]
+    fn failed_math_submission_cannot_advance() {
+        let (day, task) = PLAN.days.iter().find_map(|d| d.tasks.iter()
+            .find(|t| t.subject == "math").map(|t| (d,t))).unwrap();
+        let mut p = Progress { day: day.number, active: Some(task.id.clone()), ..Progress::default() };
+        assert!(p.lesson_input(task, Input::SubmitSolution { ink: vec![], correct: false }, Language::English));
+        assert!(!p.completed.contains(&task.id));
+        assert_eq!(p.active.as_ref(), Some(&task.id));
+        assert!(p.corrections.contains(&task.id));
     }
 
     #[test]

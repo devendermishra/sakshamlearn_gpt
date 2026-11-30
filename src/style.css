@@ -675,6 +675,9 @@ main:has(.basic-pattern-mode) { max-width:none; padding:.75rem 1rem 1rem; }
 .table-fact-equation input { width: 6rem; min-height: 3.5rem; margin: 0; text-align: center; font-size: 2rem; }
 .keypad.table-number-pad { grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; gap: .6rem; margin: 1rem 0 .5rem; }
 .keypad.table-number-pad button { min-height: 3.5rem; font-size: 1.75rem; padding: .25rem; }
+.table-answer-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+.table-answer-choices button { min-width: 0; min-height: 4rem; margin: 0; font-size: 2rem; font-weight: 700; }
+.table-answer-choices button:last-child { grid-column: 1 / -1; }
 .table-fact-feedback { min-height: 3.5rem; }
 .table-fact-feedback .answer-feedback { margin: 0; }
 .table-fact-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }

@@ -378,6 +378,16 @@ pub(crate) fn Exercise(
     }
 }
 
+// None means no scored response has been checked yet.
+pub(crate) fn needs_correction(action: &Action, draft: &Draft) -> Option<bool> {
+    match action {
+        Action::Choice { correct, .. } => draft.taps.last().map(|selected| selected != correct),
+        Action::Number { answer } if draft.checked => Some(!same_number(&draft.input, answer)),
+        Action::Order { order, .. } if draft.checked || draft.taps.len() == order.len() => Some(draft.checked),
+        _ => None,
+    }
+}
+
 fn same_number(input: &str, answer: &str) -> bool {
     parse_numbers(input).is_some_and(|value| Some(value) == parse_numbers(answer))
 }

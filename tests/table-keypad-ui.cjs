@@ -33,7 +33,7 @@ async function run(profile, check) {
   const context=browser.contexts()[0];
   const page=context.pages()[0] || await context.waitForEvent('page');
   page.setDefaultTimeout(15000);
-  await check(page);
+  try { await check(page); } catch(error) { console.error((await page.locator('body').innerText()).slice(-6500)); throw error; }
  } finally {
   await browser?.close().catch(()=>{});
   if(child.exitCode===null) child.kill();
@@ -67,38 +67,40 @@ async function run(profile, check) {
   await page.locator('[data-daily-subject="math"] summary').click();
   await page.locator(`[data-task-id="${task}"]`).click();
 
-  await page.getByLabel('10 × 1 =',{exact:true}).waitFor();
-  assert.equal(await page.locator('.table-number-pad button').count(),11);
-  assert.equal(await button(page,'Show keypad').count(),0);
-  assert.equal(await button(page,'Hide keypad').count(),0);
+  const choices=page.locator('.table-answer-choices');
+  await choices.waitFor();
+  assert.equal(await choices.locator('button').count(),5);
+  assert.equal(await page.locator('.table-number-pad').count(),0);
+  assert.equal(await page.locator('.table-answer-entry input').count(),0);
+  assert.equal(await button(page,'Check').count(),0);
   assert.equal(await button(page,'Next').isDisabled(),true);
-  for(const viewport of [{width:800,height:900},{width:1280,height:900}]) {
+  for(const viewport of [{width:360,height:800},{width:800,height:900},{width:1280,height:900}]) {
    await page.setViewportSize(viewport);
-   const pad=page.locator('.table-number-pad');
-   await pad.scrollIntoViewIfNeeded();
-   const box=await pad.boundingBox();
+   await choices.scrollIntoViewIfNeeded();
+   const box=await choices.boundingBox();
    assert.ok(box.x>=0&&box.x+box.width<=viewport.width);
-   const buttons=await pad.locator('button').all();
-   for(const b of buttons) {const r=await b.boundingBox();assert.ok(r.width>=48&&r.height>=48);}
-   const first=await buttons[0].boundingBox(),third=await buttons[2].boundingBox(),fourth=await buttons[3].boundingBox();
-   assert.ok(Math.abs(first.y-third.y)<2&&fourth.y>first.y,'Three-column number pad');
-   await page.screenshot({path:path.join(output,`table-number-pad-${viewport.width}.png`),fullPage:true});
+   for(const b of await choices.locator('button').all()) {
+    const r=await b.boundingBox();assert.ok(r.width>=48&&r.height>=48);
+   }
+   await page.screenshot({path:path.join(output,`table-five-choices-${viewport.width}.png`),fullPage:true});
   }
-  const pad=page.locator('.table-number-pad');
-  await pad.getByRole('button',{name:'9',exact:true}).click();
-  await button(page,'Check').click();
+  const labels=await choices.locator('button').allTextContents();
+  const wrong=labels.find(label=>label.trim()!=='10').trim();
+  await choices.getByRole('button',{name:wrong,exact:true}).click();
   await page.locator('.table-answer-entry .incorrect').waitFor();
-  assert.equal(await page.getByLabel('10 × 1 =',{exact:true}).inputValue(),'9','Wrong answer retained');
-  await pad.getByRole('button',{name:'Backspace',exact:true}).click();
-  await pad.getByRole('button',{name:'1',exact:true}).click();
-  await pad.getByRole('button',{name:'0',exact:true}).click();
-  await button(page,'Check').click();
+  assert.equal(await button(page,'Next').isDisabled(),true);
+  await saved(p=>p.answers[task]?.table_entry.wrong&&p.corrections.includes(task));
+  await choices.getByRole('button',{name:'10',exact:true}).click();
   await page.locator('.table-answer-entry .correct').waitFor();
   await saved(p=>p.answers[task]?.table_entry.correct[0]);
-  assert.equal(await page.getByLabel('10 × 1 =',{exact:true}).count(),1,'No automatic advance');
+  assert.match(await page.locator('.table-fact-equation').innerText(),/10 × 1 = 10/);
   await button(page,'Next').click();
-  await page.getByLabel('10 × 2 =',{exact:true}).fill('2');
-  await saved(p=>p.answers[task]?.table_entry.index===1&&p.answers[task].table_entry.answers[1]==='2');
+  await page.getByText('10 × 2 = ?',{exact:true}).waitFor();
+  const second=await choices.locator('button').allTextContents();
+  const wrongSecond=second.find(label=>label.trim()!=='20').trim();
+  await choices.getByRole('button',{name:wrongSecond,exact:true}).click();
+  await saved(p=>p.answers[task]?.table_entry.index===1&&p.answers[task].table_entry.wrong);
+  globalThis.secondChoices=second;
   await button(page,'Take a break · थोड़ा आराम').click();
   await saved(p=>p.paused);
  });
@@ -106,13 +108,16 @@ async function run(profile, check) {
 
   await button(page,'Daily exercise plans · रोज़ के अभ्यास').click();
   await button(page,'Continue · जारी रखें').click();
-  const input=page.getByLabel('10 × 2 =',{exact:true});
-  await input.waitFor();assert.equal(await input.inputValue(),'2');
+  const choices=page.locator('.table-answer-choices');
+  await choices.waitFor();
+  assert.match(await page.locator('.table-fact-equation').innerText(),/10 × 2 =/);
+  assert.deepEqual((await choices.locator('button').allTextContents()).map(s=>s.replace(' ✕','')),globalThis.secondChoices);
+  assert.equal(await button(page,'Next').isDisabled(),true,'Wrong answer survives restart');
   await button(page,'Lock exercise').click();
   for(let fact=2;fact<=10;fact++) {
-   const field=page.getByLabel(`10 × ${fact} =`,{exact:true});
-   await field.fill(fact===2?'२०':String(fact*10));
-   await button(page,'Check').click();
+   await page.waitForFunction(fact=>document.querySelector('.table-fact-equation')?.textContent.startsWith(`10 × ${fact} =`),fact);
+   console.log('Checking fact',fact);
+   await choices.getByRole('button',{name:String(fact*10),exact:true}).click();
    await page.locator('.table-answer-entry .correct').waitFor();
    if(fact<10)await button(page,'Next').click();
   }
@@ -122,7 +127,7 @@ async function run(profile, check) {
   await button(page,'Next').click();
   await saved(p=>p.completed.includes(task));
  });
- console.log('Verified single-fact daily table, visible touch pad, wrong/retry feedback, explicit next, Hindi digits, restart recovery and final lock.');
+ console.log('Verified five large daily table choices, immediate checking, wrong/retry feedback, explicit next, restart recovery and final lock.');
 })().catch(error=>{console.error(error);process.exitCode=1;});
 
 

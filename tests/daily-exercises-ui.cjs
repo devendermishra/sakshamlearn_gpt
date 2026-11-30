@@ -65,6 +65,7 @@ const open=async page=>{
  let active;
  let worksheet;
  let lessonChoice;
+ let correctChoice;
  const sheets=JSON.parse(await fs.readFile(path.join(root,'src/content/worksheets.json'),'utf8'));
  await run(profile,async page=>{
   await open(page);
@@ -138,9 +139,16 @@ const open=async page=>{
   await page.locator('[data-day="3"]').click();
   if(!await page.locator('[data-task-id="'+lessonChoice+'"]').isVisible()) await page.locator('[data-daily-subject="en"] summary').click();
   await page.locator('[data-task-id="'+lessonChoice+'"]').click();
-  await button(page,'Show choices').click();
-  await page.locator('.answers button').first().click();
-  await waitSave(file,p=>p.answers[lessonChoice]?.selected===0);
+  await button(page,'I need a hint').click();
+  assert.equal(await button(page,'Next').isDisabled(),true);
+  const hint=await page.getByRole('status').filter({hasText:'The correct answer is'}).innerText();
+  correctChoice=hint.replace('The correct answer is','').trim();
+  const choices=page.locator('.answers button');
+  for(let i=0;i<await choices.count();i++) {
+   if((await choices.nth(i).innerText()).trim()!==correctChoice) { await choices.nth(i).click(); break; }
+  }
+  assert.equal(await button(page,'Next').isDisabled(),true);
+  await waitSave(file,p=>p.answers[lessonChoice]?.correction_required && !p.completed.includes(lessonChoice));
   await button(page,'Take a break · थोड़ा आराम').click();
   await waitSave(file,p=>p.paused);
  });
@@ -148,6 +156,9 @@ const open=async page=>{
   await open(page);
   await button(page,'Continue · जारी रखें').click();
   await button(page,'Next').waitFor();
+  assert.equal(await button(page,'Next').isDisabled(),true);
+  await button(page,correctChoice).click();
+  await waitSave(file,p=>!p.answers[lessonChoice].correction_required);
   await button(page,'Next').click();
   await waitSave(file,p=>p.completed.includes(lessonChoice));
   await button(page,'Combined · 60 days').click();
