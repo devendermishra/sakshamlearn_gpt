@@ -1,4 +1,6 @@
 mod common_words;
+mod class1;
+
 mod english;
 mod hindi;
 mod mathematics;
@@ -65,7 +67,7 @@ impl Topic {
             return Err("Enter an activity title.".into());
         }
         if !matches!(self.grade, 1 | 2) {
-            return Err("Choose Class 1 or 2.".into());
+            return Err("Invalid saved class.".into());
         }
         if self.exercises.is_empty() {
             return Err("Add at least one exercise.".into());
@@ -94,7 +96,7 @@ impl Topic {
                 ));
             }
         }
-        if self.recall.is_empty() || !self.recall.iter().all(Question::valid) {
+        if (self.recall.is_empty() && !self.exercises.iter().all(|e| matches!(e.kind, Kind::ReadOnly(_)))) || !self.recall.iter().all(Question::valid) {
             return Err(
                 "Add at least one recall question with distinct answers and a correct choice."
                     .into(),
@@ -167,6 +169,7 @@ pub enum Kind {
     Choice(Question),
     Picture(Picture, Question),
     Read(String, Question),
+    ReadOnly(String),
     Answer(String, Question),
     Trace {
         model: String,
@@ -302,6 +305,7 @@ impl Kind {
             ),
             Self::Choice(_)
             | Self::Picture(..)
+            | Self::ReadOnly(..)
             | Self::Read(..)
             | Self::Listen(..)
             | Self::Count { .. } => return None,
@@ -323,6 +327,7 @@ impl Kind {
             Self::Read(text, question)
             | Self::Listen(text, question)
             | Self::Answer(text, question) => filled(text) && question.valid(),
+            Self::ReadOnly(text) => filled(text),
             Self::Trace { model, .. } => filled(model),
             Self::Compose(prompt, lines, _) | Self::Revise(prompt, lines) => {
                 filled(prompt) && (1..=5).contains(lines)
@@ -373,6 +378,7 @@ pub static BUNDLED: LazyLock<Vec<Subject>> = LazyLock::new(|| {
             topics: common_words::hindi()
                 .into_iter()
                 .chain(hindi::topics())
+                .chain(class1::topics("hi", Language::Hindi))
                 .collect(),
         },
         Subject {
@@ -381,18 +387,19 @@ pub static BUNDLED: LazyLock<Vec<Subject>> = LazyLock::new(|| {
             topics: english::topics()
                 .into_iter()
                 .chain(common_words::english())
+                .chain(class1::topics("en", Language::English))
                 .collect(),
         },
         Subject {
             id: "math".into(),
             name: "गणित".into(),
-            topics: mathematics::topics(Language::Hindi),
+            topics: mathematics::topics(Language::Hindi).into_iter().chain(class1::topics("math", Language::Hindi)).collect(),
         },
     ]
 });
 
 pub fn english_math_topic(topic: &Topic) -> &Topic {
-    static ENGLISH: LazyLock<Vec<Topic>> = LazyLock::new(|| mathematics::topics(Language::English));
+    static ENGLISH: LazyLock<Vec<Topic>> = LazyLock::new(|| mathematics::topics(Language::English).into_iter().chain(class1::topics("math", Language::English)).collect());
     ENGLISH
         .iter()
         .find(|translation| translation.id == topic.id)
@@ -416,6 +423,7 @@ impl CustomCatalog {
             .topics
             .iter()
             .chain(self.additions.get(&subject.id).into_iter().flatten())
+            .filter(|topic| topic.grade == 1)
     }
 
     pub fn create_subject(&mut self, name: &str) -> Result<(), String> {
@@ -432,6 +440,7 @@ impl CustomCatalog {
     }
 
     pub fn publish(&mut self, subject_id: &str, mut topic: Topic) -> Result<(), String> {
+        if topic.grade != 1 { return Err("Only Class 1 activities can be published.".into()); }
         topic.title = topic.title.trim().into();
         topic.validate()?;
         if !self.subjects().any(|subject| subject.id == subject_id) {
@@ -462,6 +471,7 @@ pub fn new_id() -> String {
 }
 
 pub fn review_questions(topic: &Topic, interval: Option<usize>) -> &[Question] {
+    if topic.recall.is_empty() { return &[]; }
     let Some(interval) = interval else {
         return &topic.recall[..1];
     };

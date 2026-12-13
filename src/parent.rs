@@ -205,14 +205,15 @@ fn MasteryDashboard(data: Signal<State>, durable: Callback<State,Result<(),Strin
     let mut error = use_signal(String::new);
     let snapshot = data.read();
     let mut selected_subject = use_signal(|| "en".to_string());
-    let mut selected_grade = use_signal(|| 2u8);
+    let mut selected_grade = use_signal(|| 1u8);
     let mut evidence_page = use_signal(||0usize);
     let catalog = crate::assessment::catalog();
     let mut competencies = std::collections::BTreeMap::new();
     for m in &catalog { if m.subject==selected_subject() && m.grade==selected_grade() { competencies.entry(m.competency.clone()).or_insert(m); } }
     let mut competencies:Vec<_>=competencies.into_iter().collect();
     competencies.sort_by_key(|(id,_)|(!snapshot.evidence.attempts.values().any(|a|a.competency_id==*id),id.clone()));
-    let overdue=snapshot.evidence.reviews.values().filter(|c|c.due<=state::day()).count();
+    let active_ids: std::collections::BTreeSet<_> = catalog.iter().filter(|m| m.grade == 1).map(|m| m.competency.as_str()).collect();
+    let overdue=snapshot.evidence.reviews.iter().filter(|(id,c)| active_ids.contains(id.as_str()) && c.due<=state::day()).count();
     let pages=competencies.len().div_ceil(40).max(1);
     let current_page=evidence_page().min(pages-1);
     let recommendation = crate::planner::build(&snapshot,selected_grade(),state::day());
@@ -233,7 +234,7 @@ fn MasteryDashboard(data: Signal<State>, durable: Callback<State,Result<(),Strin
         h3 { "Subject summaries" }
         for subject in ["en","hi","math"] {
             {
-                let ids: std::collections::BTreeSet<_> = catalog.iter().filter(|m|m.subject==subject).map(|m|m.competency.as_str()).collect();
+                let ids: std::collections::BTreeSet<_> = catalog.iter().filter(|m|m.subject==subject && m.grade == 1).map(|m|m.competency.as_str()).collect();
                 let established = ids.iter().filter(|id|matches!(crate::mastery::estimate(&snapshot.evidence,id).level,crate::mastery::Level::IndependentSuccess|crate::mastery::Level::Retained)).count();
                 let retained = ids.iter().filter(|id|crate::mastery::estimate(&snapshot.evidence,id).level==crate::mastery::Level::Retained).count();
                 rsx! { p { "{subject}: {established} / {ids.len()} with independent success; {retained} retained" } }
@@ -242,8 +243,8 @@ fn MasteryDashboard(data: Signal<State>, durable: Callback<State,Result<(),Strin
         label { "Subject " select { aria_label: "Evidence subject", value: selected_subject(), onchange: move |e| { selected_subject.set(e.value()); evidence_page.set(0); },
             option { value: "en", "English" } option { value: "hi", "Hindi" } option { value: "math", "Mathematics" }
         } }
-        label { "Class " select { aria_label: "Evidence class", value: "{selected_grade()}", onchange: move |e| { selected_grade.set(e.value().parse().unwrap_or(2)); evidence_page.set(0); },
-            option { value: "1", "Class 1" } option { value: "2", "Class 2" }
+        label { "Class " select { aria_label: "Evidence class", value: "{selected_grade()}", onchange: move |e| { selected_grade.set(e.value().parse().unwrap_or(1)); evidence_page.set(0); },
+            option { value: "1", "Class 1" }
         } }
         h3 { "Recommended next targets" }
         for t in recommendation.tasks.iter().take(6) { p { "{t.label}: {t.reason.label()} · about {t.minutes} min" } }

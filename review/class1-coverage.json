@@ -1,0 +1,818 @@
+[
+  {
+    "subject": "en",
+    "chapter": 1,
+    "title": "Two Little Hands",
+    "pdf": "books/English/class1/aemr101.pdf",
+    "pdf_pages": [
+      1,
+      14
+    ],
+    "printed_pages": "1–14",
+    "topics": [
+      "en1-book-01"
+    ],
+    "reading_cards": 7,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-01",
+      "en1-read-only-02",
+      "en1-read-only-03",
+      "en1-read-only-04",
+      "en1-read-only-05",
+      "en1-read-only-06",
+      "en1-read-only-07"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 2,
+    "title": "Greetings",
+    "pdf": "books/English/class1/aemr102.pdf",
+    "pdf_pages": [
+      1,
+      32
+    ],
+    "printed_pages": "15–46",
+    "topics": [
+      "en1-book-02"
+    ],
+    "reading_cards": 7,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-08",
+      "en1-read-only-09",
+      "en1-read-only-10",
+      "en1-read-only-11",
+      "en1-read-only-12",
+      "en1-read-only-13",
+      "en1-read-only-14"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 3,
+    "title": "Picture Time",
+    "pdf": "books/English/class1/aemr103.pdf",
+    "pdf_pages": [
+      1,
+      7
+    ],
+    "printed_pages": "47–53",
+    "topics": [
+      "en1-book-03"
+    ],
+    "reading_cards": 7,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-15",
+      "en1-read-only-16",
+      "en1-read-only-17",
+      "en1-read-only-18",
+      "en1-read-only-19",
+      "en1-read-only-20",
+      "en1-read-only-21"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 4,
+    "title": "The Cap-seller and the Monkeys",
+    "pdf": "books/English/class1/aemr104.pdf",
+    "pdf_pages": [
+      1,
+      21
+    ],
+    "printed_pages": "54–74",
+    "topics": [
+      "en1-book-04"
+    ],
+    "reading_cards": 7,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-22",
+      "en1-read-only-23",
+      "en1-read-only-24",
+      "en1-read-only-25",
+      "en1-read-only-26",
+      "en1-read-only-27",
+      "en1-read-only-28"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 5,
+    "title": "A Farm",
+    "pdf": "books/English/class1/aemr105.pdf",
+    "pdf_pages": [
+      1,
+      9
+    ],
+    "printed_pages": "75–83",
+    "topics": [
+      "en1-book-05"
+    ],
+    "reading_cards": 7,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-29",
+      "en1-read-only-30",
+      "en1-read-only-31",
+      "en1-read-only-32",
+      "en1-read-only-33",
+      "en1-read-only-34",
+      "en1-read-only-35"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 6,
+    "title": "Fun with Pictures",
+    "pdf": "books/English/class1/aemr106.pdf",
+    "pdf_pages": [
+      1,
+      14
+    ],
+    "printed_pages": "84–97",
+    "topics": [
+      "en1-book-06"
+    ],
+    "reading_cards": 7,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-36",
+      "en1-read-only-37",
+      "en1-read-only-38",
+      "en1-read-only-39",
+      "en1-read-only-40",
+      "en1-read-only-41",
+      "en1-read-only-42"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 7,
+    "title": "The Food We Eat",
+    "pdf": "books/English/class1/aemr107.pdf",
+    "pdf_pages": [
+      1,
+      8
+    ],
+    "printed_pages": "98–105",
+    "topics": [
+      "en1-book-07"
+    ],
+    "reading_cards": 6,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-43",
+      "en1-read-only-44",
+      "en1-read-only-45",
+      "en1-read-only-46",
+      "en1-read-only-47",
+      "en1-read-only-48"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 8,
+    "title": "The Four Seasons",
+    "pdf": "books/English/class1/aemr108.pdf",
+    "pdf_pages": [
+      1,
+      9
+    ],
+    "printed_pages": "106–114",
+    "topics": [
+      "en1-book-08"
+    ],
+    "reading_cards": 6,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-49",
+      "en1-read-only-50",
+      "en1-read-only-51",
+      "en1-read-only-52",
+      "en1-read-only-53",
+      "en1-read-only-54"
+    ]
+  },
+  {
+    "subject": "en",
+    "chapter": 9,
+    "title": "Anandi’s Rainbow",
+    "pdf": "books/English/class1/aemr109.pdf",
+    "pdf_pages": [
+      1,
+      8
+    ],
+    "printed_pages": "115–122",
+    "topics": [
+      "en1-book-09"
+    ],
+    "reading_cards": 6,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "en1-read-only-55",
+      "en1-read-only-56",
+      "en1-read-only-57",
+      "en1-read-only-58",
+      "en1-read-only-59",
+      "en1-read-only-60"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 1,
+    "title": "मीना का परिवार",
+    "pdf": "books/Hindi/class1/ahsr101.pdf",
+    "pdf_pages": [
+      1,
+      7
+    ],
+    "printed_pages": "1–7",
+    "topics": [
+      "hi1-book-01"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-04",
+      "hi1-read-only-05",
+      "hi1-read-only-06"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 2,
+    "title": "दादा-दादी",
+    "pdf": "books/Hindi/class1/ahsr102.pdf",
+    "pdf_pages": [
+      1,
+      3
+    ],
+    "printed_pages": "8–10",
+    "topics": [
+      "hi1-book-02"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-07",
+      "hi1-read-only-08",
+      "hi1-read-only-09"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 3,
+    "title": "रीना का दिन",
+    "pdf": "books/Hindi/class1/ahsr103.pdf",
+    "pdf_pages": [
+      1,
+      5
+    ],
+    "printed_pages": "11–15",
+    "topics": [
+      "hi1-book-03"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-10",
+      "hi1-read-only-11",
+      "hi1-read-only-12"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 4,
+    "title": "रानी भी",
+    "pdf": "books/Hindi/class1/ahsr104.pdf",
+    "pdf_pages": [
+      1,
+      9
+    ],
+    "printed_pages": "16–24",
+    "topics": [
+      "hi1-book-04"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-13",
+      "hi1-read-only-14",
+      "hi1-read-only-15"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 5,
+    "title": "मिठाई",
+    "pdf": "books/Hindi/class1/ahsr105.pdf",
+    "pdf_pages": [
+      1,
+      9
+    ],
+    "printed_pages": "25–33",
+    "topics": [
+      "hi1-book-05"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-16",
+      "hi1-read-only-17",
+      "hi1-read-only-18"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 6,
+    "title": "तीन साथी",
+    "pdf": "books/Hindi/class1/ahsr106.pdf",
+    "pdf_pages": [
+      1,
+      9
+    ],
+    "printed_pages": "34–42",
+    "topics": [
+      "hi1-book-06"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-19",
+      "hi1-read-only-20",
+      "hi1-read-only-21"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 7,
+    "title": "वाह, मेरे घोड़े!",
+    "pdf": "books/Hindi/class1/ahsr107.pdf",
+    "pdf_pages": [
+      1,
+      3
+    ],
+    "printed_pages": "43–45",
+    "topics": [
+      "hi1-book-07"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-22",
+      "hi1-read-only-23",
+      "hi1-read-only-24"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 8,
+    "title": "खतरे में साँप",
+    "pdf": "books/Hindi/class1/ahsr108.pdf",
+    "pdf_pages": [
+      1,
+      8
+    ],
+    "printed_pages": "46–53",
+    "topics": [
+      "hi1-book-08"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-25",
+      "hi1-read-only-26",
+      "hi1-read-only-27"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 9,
+    "title": "आलू की सड़क",
+    "pdf": "books/Hindi/class1/ahsr109.pdf",
+    "pdf_pages": [
+      1,
+      6
+    ],
+    "printed_pages": "54–59",
+    "topics": [
+      "hi1-book-09"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-28",
+      "hi1-read-only-29",
+      "hi1-read-only-30"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 10,
+    "title": "झूलम-झूली",
+    "pdf": "books/Hindi/class1/ahsr110.pdf",
+    "pdf_pages": [
+      1,
+      7
+    ],
+    "printed_pages": "60–66",
+    "topics": [
+      "hi1-book-10"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-31",
+      "hi1-read-only-32",
+      "hi1-read-only-33"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 11,
+    "title": "भुट्टे",
+    "pdf": "books/Hindi/class1/ahsr111.pdf",
+    "pdf_pages": [
+      1,
+      3
+    ],
+    "printed_pages": "67–69",
+    "topics": [
+      "hi1-book-11"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-34",
+      "hi1-read-only-35",
+      "hi1-read-only-36"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 12,
+    "title": "फूली रोटी",
+    "pdf": "books/Hindi/class1/ahsr112.pdf",
+    "pdf_pages": [
+      1,
+      8
+    ],
+    "printed_pages": "70–77",
+    "topics": [
+      "hi1-book-12"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-37",
+      "hi1-read-only-38",
+      "hi1-read-only-39"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 13,
+    "title": "मेला",
+    "pdf": "books/Hindi/class1/ahsr113.pdf",
+    "pdf_pages": [
+      1,
+      7
+    ],
+    "printed_pages": "78–84",
+    "topics": [
+      "hi1-book-13"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-40",
+      "hi1-read-only-41",
+      "hi1-read-only-42"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 14,
+    "title": "बरखा और मेघा",
+    "pdf": "books/Hindi/class1/ahsr114.pdf",
+    "pdf_pages": [
+      1,
+      2
+    ],
+    "printed_pages": "85–86",
+    "topics": [
+      "hi1-book-14"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-43",
+      "hi1-read-only-44",
+      "hi1-read-only-45"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 15,
+    "title": "होली",
+    "pdf": "books/Hindi/class1/ahsr115.pdf",
+    "pdf_pages": [
+      1,
+      4
+    ],
+    "printed_pages": "87–90",
+    "topics": [
+      "hi1-book-15"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-46",
+      "hi1-read-only-47",
+      "hi1-read-only-48"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 16,
+    "title": "जन्मदिवस पर पेड़ लगाओ",
+    "pdf": "books/Hindi/class1/ahsr116.pdf",
+    "pdf_pages": [
+      1,
+      3
+    ],
+    "printed_pages": "91–93",
+    "topics": [
+      "hi1-book-16"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-49",
+      "hi1-read-only-50",
+      "hi1-read-only-51"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 17,
+    "title": "हवा",
+    "pdf": "books/Hindi/class1/ahsr117.pdf",
+    "pdf_pages": [
+      1,
+      4
+    ],
+    "printed_pages": "94–97",
+    "topics": [
+      "hi1-book-17"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-52",
+      "hi1-read-only-53",
+      "hi1-read-only-54"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 18,
+    "title": "कितनी प्यारी है ये दुनिया",
+    "pdf": "books/Hindi/class1/ahsr118.pdf",
+    "pdf_pages": [
+      1,
+      5
+    ],
+    "printed_pages": "98–102",
+    "topics": [
+      "hi1-book-18"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-55",
+      "hi1-read-only-56",
+      "hi1-read-only-57"
+    ]
+  },
+  {
+    "subject": "hi",
+    "chapter": 19,
+    "title": "चाँद का बच्चा",
+    "pdf": "books/Hindi/class1/ahsr119.pdf",
+    "pdf_pages": [
+      1,
+      12
+    ],
+    "printed_pages": "103–114",
+    "topics": [
+      "hi1-book-19"
+    ],
+    "reading_cards": 3,
+    "skills": "word recognition; sentence comprehension; contextual vocabulary; copying; reading only",
+    "reading_topics": [
+      "hi1-read-only-58",
+      "hi1-read-only-59",
+      "hi1-read-only-60"
+    ]
+  },
+  {
+    "subject": "math",
+    "chapter": 1,
+    "title": "Finding the Furry Cat!",
+    "pdf": "books/Mathematics/class1/aejm101.pdf",
+    "pdf_pages": [
+      1,
+      9
+    ],
+    "printed_pages": "1–9",
+    "topics": [
+      "math1-book-01"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 2,
+    "title": "What is Long? What is Round?",
+    "pdf": "books/Mathematics/class1/aejm102.pdf",
+    "pdf_pages": [
+      1,
+      8
+    ],
+    "printed_pages": "10–17",
+    "topics": [
+      "math1-book-02"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 3,
+    "title": "Mango Treat",
+    "pdf": "books/Mathematics/class1/aejm103.pdf",
+    "pdf_pages": [
+      1,
+      15
+    ],
+    "printed_pages": "18–32",
+    "topics": [
+      "math1-book-03"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 4,
+    "title": "Making 10",
+    "pdf": "books/Mathematics/class1/aejm104.pdf",
+    "pdf_pages": [
+      1,
+      15
+    ],
+    "printed_pages": "33–47",
+    "topics": [
+      "math1-book-04"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 5,
+    "title": "How Many?",
+    "pdf": "books/Mathematics/class1/aejm105.pdf",
+    "pdf_pages": [
+      1,
+      16
+    ],
+    "printed_pages": "48–63",
+    "topics": [
+      "math1-book-05"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 6,
+    "title": "Vegetable Farm",
+    "pdf": "books/Mathematics/class1/aejm106.pdf",
+    "pdf_pages": [
+      1,
+      8
+    ],
+    "printed_pages": "64–71",
+    "topics": [
+      "math1-book-06"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 7,
+    "title": "Lina’s Family",
+    "pdf": "books/Mathematics/class1/aejm107.pdf",
+    "pdf_pages": [
+      1,
+      12
+    ],
+    "printed_pages": "72–83",
+    "topics": [
+      "math1-book-07"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 8,
+    "title": "Fun with Numbers",
+    "pdf": "books/Mathematics/class1/aejm108.pdf",
+    "pdf_pages": [
+      1,
+      14
+    ],
+    "printed_pages": "84–97",
+    "topics": [
+      "math1-book-08"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 9,
+    "title": "Utsav",
+    "pdf": "books/Mathematics/class1/aejm109.pdf",
+    "pdf_pages": [
+      1,
+      7
+    ],
+    "printed_pages": "98–104",
+    "topics": [
+      "math1-book-09"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 10,
+    "title": "How do I Spend my Day?",
+    "pdf": "books/Mathematics/class1/aejm110.pdf",
+    "pdf_pages": [
+      1,
+      6
+    ],
+    "printed_pages": "105–110",
+    "topics": [
+      "math1-book-10"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 11,
+    "title": "How Many Times?",
+    "pdf": "books/Mathematics/class1/aejm111.pdf",
+    "pdf_pages": [
+      1,
+      4
+    ],
+    "printed_pages": "111–114",
+    "topics": [
+      "math1-book-11"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 12,
+    "title": "How Much Can We Spend?",
+    "pdf": "books/Mathematics/class1/aejm112.pdf",
+    "pdf_pages": [
+      1,
+      5
+    ],
+    "printed_pages": "115–119",
+    "topics": [
+      "math1-book-12"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  },
+  {
+    "subject": "math",
+    "chapter": 13,
+    "title": "So Many Toys",
+    "pdf": "books/Mathematics/class1/aejm113.pdf",
+    "pdf_pages": [
+      1,
+      11
+    ],
+    "printed_pages": "120–130",
+    "topics": [
+      "math1-book-13"
+    ],
+    "skills": "concrete concepts; recognition; arithmetic where applicable; written reasoning"
+  }
+]

@@ -62,158 +62,103 @@ const open=async page=>{
  await fs.mkdir(output,{recursive:true});
  const profile=await fs.mkdtemp(path.join(root,'target/daily-exercises-ui-'));
  const file=path.join(profile,'Saksham/learner-work/daily-exercises.json');
- let active;
- let worksheet;
- let lessonChoice;
- let correctChoice;
- const sheets=JSON.parse(await fs.readFile(path.join(root,'src/content/worksheets.json'),'utf8'));
+ await fs.mkdir(path.join(profile,'Saksham'),{recursive:true});
+ await fs.writeFile(path.join(profile,'Saksham/progress.json'),JSON.stringify({math_language:'English'}));
+ const reading='lesson/en/en1-read-only-01/0/read';
+ const hindi='lesson/hi/hi1-read-only-01/0/read';
+ const overview=async page=>{const b=button(page,'Back to day · दिन पर लौटें');if(await b.count())await b.click();};
+ const choose=async(page,subject,id)=>{
+  const section=page.locator(`[data-daily-subject="${subject}"]`);
+  if(!await page.locator(`[data-task-id="${id}"]`).isVisible()) await section.locator('summary').click();
+  await page.locator(`[data-task-id="${id}"]`).click();
+ };
+ let basicId,mathId;
  await run(profile,async page=>{
+  assert.equal(await page.getByRole('option',{name:'Class 2',exact:true}).count(),0);
   await open(page);
   assert.equal(await page.locator('[data-daily-subject]').count(),4);
-  await button(page,'Class 2 · 60 days').click();
-  await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
-  assert.equal(await page.locator('[data-day]').count(),60);
-  await page.locator('[data-day="3"]').click();
-  assert.equal(await page.locator('[data-daily-subject="basic"]').getByRole('button',{name:'Start / Resume · शुरू / जारी',exact:true}).isDisabled(),true);
-  await button(page,'Combined · 60 days').click();
-  // Close the retained picker so the existing navigation check can reopen it.
-  if(await page.locator('[data-day="1"]').isVisible()) await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
-  assert.equal(await page.locator('.daily-pane').getByRole('button',{name:/ABA|therapy/i}).count(),0);
-  await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
-  assert.equal(await page.locator('[data-day]').count(),60);
-  for(const day of [31,60,1]) {
-   await page.locator(`[data-day="${day}"]`).click();
-   await page.getByRole('heading',{name:new RegExp(`^Day ${day} ·`)}).waitFor();
+  assert.equal(await button(page,'Combined · 60 days').count(),0);
+  assert.equal(await button(page,'Class 2 · 60 days').count(),0);
+  for(const [label,count] of [['Class 1 · 30 days',30],['Class 1 · 60 days',60]]) {
+   await button(page,label).click();
+   await page.waitForFunction(expected=>document.querySelectorAll('[data-day]').length===expected,count);
+   if(!await page.locator('[data-day="1"]').isVisible())await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
+   assert.equal(await page.locator('[data-day]').count(),count);
+   await page.locator(`[data-day="${count}"]`).click();
+   await page.getByRole('heading',{name:new RegExp(`^Day ${count} ·.*Class 1$`)}).waitFor();
+   await page.locator('[data-day="1"]').click();
   }
-  for(const size of [{width:1280,height:800},{width:1024,height:768},{width:800,height:600}]) {
-   await page.setViewportSize(size);
+  await choose(page,'en',reading);
+  await page.locator('.reading-only').waitFor();
+  assert.ok(await page.locator('.reading-only .learning-text').evaluate(el=>parseFloat(getComputedStyle(el).fontSize)>=28));
+  assert.equal(await page.locator('.reading-only').count(),1);
+  assert.equal(await page.locator('.answers button, canvas').count(),0);
+  await button(page,'Lock exercise').click();await page.waitForFunction(()=>document.querySelector('.reading-only button')?.disabled);assert.ok(await button(page,'Mark done').isDisabled());
+  await button(page,'Unlock exercise').click();
+  await page.waitForFunction(()=>document.querySelector('.reading-only button')?.disabled===false);
+  for(const width of [1280,1024,800]) {
+   await page.setViewportSize({width,height:800});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await page.screenshot({path:path.join(output,'day-1-'+size.width+'.png'),fullPage:true});
+   await page.screenshot({path:path.join(output,`reading-${width}.png`),fullPage:true});
   }
-  const basic=page.locator('[data-daily-subject="basic"]');
-  await basic.getByRole('button',{name:'Start / Resume · शुरू / जारी',exact:true}).click();
-  const canvas=page.locator('#pencil-workspace canvas');
-  await canvas.scrollIntoViewIfNeeded();
-  const box=await canvas.boundingBox();
-  await page.mouse.move(box.x+box.width*.15,box.y+box.height*.4);
-  await page.mouse.down();await page.mouse.move(box.x+box.width*.65,box.y+box.height*.4,{steps:10});await page.mouse.up();
-  let saved=await waitSave(file,p=>Object.values(p.pencil).some(s=>s.length));
-  active=saved.active;
-  await button(page,'Take a break · थोड़ा आराम').click();
-  await waitSave(file,p=>p.paused);
+  await button(page,'Mark done').click();
+  const saved=await waitSave(file,p=>p.completed.includes(reading));
+  const evidence=Object.values(saved.lessons.evidence.attempts).filter(a=>a.exercise_id.includes('en1-read-only-01'));
+  assert.equal(evidence.length,1);assert.equal(evidence[0].correct,null);assert.equal(evidence[0].mode,'Reading');
+  await overview(page);await button(page,'Class 1 · 30 days').click();
+  await page.locator('[data-daily-subject="en"] summary').click();
+  assert.ok((await page.locator(`[data-task-id="${reading}"]`).innerText()).includes('✓'));
+  await choose(page,'hi',hindi);await page.locator('.reading-only').waitFor();
+  assert.equal(await page.locator('.reading-only').getAttribute('lang'),'hi');
+  await button(page,'पूरा किया').click();await waitSave(file,p=>p.completed.includes(hindi));
+  await overview(page);await button(page,'Class 1 · 60 days').click();
+  const section=page.locator('[data-daily-subject="basic"]');
+  await section.getByRole('button',{name:'Start / Resume · शुरू / जारी',exact:true}).click();
+  const canvas=page.locator('#pencil-workspace canvas');await canvas.scrollIntoViewIfNeeded();const box=await canvas.boundingBox();
+  await page.mouse.move(box.x+40,box.y+40);await page.mouse.down();await page.mouse.move(box.x+110,box.y+65,{steps:10});await page.mouse.up();
+  const ink=await waitSave(file,p=>p.active&&p.pencil[p.active]?.length);basicId=ink.active;
+  await button(page,'Take a break · थोड़ा आराम').click();await waitSave(file,p=>p.paused);
  });
  await run(profile,async page=>{
-  await open(page);
-  await page.getByRole('heading',{name:'Take a short break · थोड़ा आराम करें',exact:true}).waitFor();
-  await button(page,'Continue · जारी रखें').click();
-  await page.waitForFunction(()=>document.querySelector('#pencil-workspace canvas'));
-  const saved=await waitSave(file,p=>!p.paused);
-  assert.equal(saved.active,active);assert.ok(saved.pencil[active].length);
-  await button(page,'Class 1 · 30 days').click();
-  await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
-  assert.equal(await page.locator('[data-day]').count(),30);
-  await button(page,'Combined · 60 days').click();
-  await page.waitForFunction(()=>document.querySelector('#pencil-workspace canvas'));
-  await waitSave(file,p=>p.selected_plan==='combined'&&p.active===active);
-  await button(page,'Mark complete · पूरा चिह्नित करें').click();
-  await waitSave(file,p=>p.completed.includes(active));
-  await button(page,'Class 1 · 30 days').click();
-  await page.locator('[data-daily-subject="basic"] summary').click();
-  assert.ok((await page.locator('[data-task-id="'+active+'"]').innerText()).includes('✓'));
-  await button(page,'Combined · 60 days').click();
-  // Return to the overview even when a second Basic activity follows.
-  const combined=await waitSave(file,p=>p.selected_plan==='combined');
-  const back=button(page,'Back to day · दिन पर लौटें');if(combined.active) await back.click();
-  await button(page,'Continue next unfinished day · अगला अधूरा दिन').click();
-  await page.getByRole('heading',{name:/^Day 1 ·/}).waitFor();
-  await page.screenshot({path:path.join(output,'resumed.png'),fullPage:true});
-  await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
-  await page.locator('[data-day="3"]').click();
-  await page.getByRole('heading',{name:/^Day 3 ·/}).waitFor();
-  const english=page.locator('[data-daily-subject="en"]');
-  await english.locator('summary').click();
-  const recall=english.locator('[data-task-id^="recall/en/"]').first();
-  lessonChoice=await recall.getAttribute('data-task-id');
-  await button(page,'Class 1 · 30 days').click();
-  if(!await page.locator('[data-day="3"]').isVisible()) await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
-  await page.locator('[data-day="3"]').click();
-  if(!await page.locator('[data-task-id="'+lessonChoice+'"]').isVisible()) await page.locator('[data-daily-subject="en"] summary').click();
-  await page.locator('[data-task-id="'+lessonChoice+'"]').click();
-  await button(page,'I need a hint').click();
-  assert.equal(await button(page,'Next').isDisabled(),true);
-  const hint=await page.getByRole('status').filter({hasText:'The correct answer is'}).innerText();
-  correctChoice=hint.replace('The correct answer is','').trim();
-  const choices=page.locator('.answers button');
-  for(let i=0;i<await choices.count();i++) {
-   if((await choices.nth(i).innerText()).trim()!==correctChoice) { await choices.nth(i).click(); break; }
-  }
-  assert.equal(await button(page,'Next').isDisabled(),true);
-  await waitSave(file,p=>p.answers[lessonChoice]?.correction_required && !p.completed.includes(lessonChoice));
-  await button(page,'Take a break · थोड़ा आराम').click();
-  await waitSave(file,p=>p.paused);
+  await open(page);await button(page,'Continue · जारी रखें').click();
+  await page.locator('#pencil-workspace canvas').waitFor();
+  await button(page,'Mark complete · पूरा चिह्नित करें').click();await waitSave(file,p=>p.completed.includes(basicId));
+  await overview(page);
+  const math=page.locator('[data-daily-subject="math"]');await math.locator('summary').click();
+  mathId=await math.locator('[data-task-id^="lesson/math/numbers-1-3/"]').first().getAttribute('data-task-id');
+  await page.locator(`[data-task-id="${mathId}"]`).click();
+  await page.locator('.answers').getByRole('button',{name:'2',exact:true}).click();
+  await waitSave(file,p=>p.answers[mathId]?.correction_required);assert.ok(await button(page,'Next').isDisabled());
+  await button(page,'Take a break · थोड़ा आराम').click();await waitSave(file,p=>p.paused);
  });
  await run(profile,async page=>{
-  await open(page);
-  await button(page,'Continue · जारी रखें').click();
-  await button(page,'Next').waitFor();
-  assert.equal(await button(page,'Next').isDisabled(),true);
-  await button(page,correctChoice).click();
-  await waitSave(file,p=>!p.answers[lessonChoice].correction_required);
-  await button(page,'Next').click();
-  await waitSave(file,p=>p.completed.includes(lessonChoice));
-  await button(page,'Combined · 60 days').click();
-  const overview=button(page,'Back to day · दिन पर लौटें');if(await overview.count()) await overview.click();
-  const enSummary=page.locator('[data-daily-subject="en"] summary');
-  if(!await page.locator('[data-task-id="'+lessonChoice+'"]').isVisible()) await enSummary.click();
-  assert.ok((await page.locator('[data-task-id="'+lessonChoice+'"]').innerText()).includes('✓'));
-  const combined=await waitSave(file,p=>p.selected_plan==='combined');
-  const back=button(page,'Back to day · दिन पर लौटें');if(combined.active) await back.click();
-  await page.getByText('Choose a day · दिन चुनें',{exact:true}).click();
-  for(let day=60;day>=31&&!worksheet;day--) {
-   await page.locator(`[data-day="${day}"]`).click();
-   await page.getByRole('heading',{name:new RegExp(`^Day ${day} ·`)}).waitFor();
-   const ids=await page.locator('[data-task-id^="worksheet/"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.taskId));
-   worksheet=ids.map(id=>{
-    const [,sheet,index]=id.split('/');const source=sheets.find(s=>s.id===sheet);
-    return {id,source,task:source.tasks[Number(index)]};
-   }).find(t=>t.task.kind==='choice');
-  }
-  assert.ok(worksheet,'Class 2 includes choice worksheets');
-  const subject=page.locator(`[data-daily-subject="${worksheet.source.subject}"]`);
-  await subject.locator('summary').click();
-  await page.locator(`[data-task-id="${worksheet.id}"]`).click();
-  await page.locator('.worksheet-choices button').nth(worksheet.task.correct).click();
-  await waitSave(file,p=>p.worksheets[worksheet.id]?.taps[0]===worksheet.task.correct);
-  // Simulate a failed write and verify that the learner can retry the same work.
-  const folder=path.dirname(file),held=folder+'-held';
-  await fs.rename(folder,held);await fs.writeFile(folder,'blocked');
-  await button(page,'Take a break · थोड़ा आराम').click();
-  await page.getByRole('alert').filter({hasText:'Work could not be saved.'}).waitFor();
-  await fs.unlink(folder);await fs.rename(held,folder);
-  await button(page,'Retry save · फिर सहेजें').click();
-  await waitSave(file,p=>p.paused&&p.active===worksheet.id);
+  await open(page);await button(page,'Continue · जारी रखें').click();
+  assert.ok(await button(page,'Next').isDisabled());
+  await page.locator('.answers').getByRole('button',{name:'1',exact:true}).click();await button(page,'Next').click();
+  await waitSave(file,p=>p.completed.includes(mathId));
+  await overview(page);await choose(page,'en',reading);await button(page,'Mark done').click();
+  const p=await waitSave(file,p=>p.completed.includes(reading));assert.equal(p.completed.filter(id=>id===reading).length,1);
  });
- await run(profile,async page=>{
-  await open(page);
-  await button(page,'Continue · जारी रखें').click();
-  const lang=worksheet.source.subject==='en'?'Continue':'जारी रखो';
-  await button(page,lang).waitFor({state:'visible'});
-  assert.equal(await button(page,lang).isEnabled(),true);
-  await button(page,lang).click();
-  await waitSave(file,p=>p.completed.includes(worksheet.id));
- });
- // Standalone subject work is untouched by daily-plan completion.
- const files=await fs.readdir(path.dirname(file));
- assert.deepEqual(files,['daily-exercises.json']);
- const normal=await fs.readFile(path.join(profile,'Saksham/progress.json'),'utf8').then(JSON.parse,()=>({finished:[]}));
- assert.equal(normal.finished.length,0);
- const corrupt=await fs.mkdtemp(path.join(root,'target/daily-exercises-corrupt-'));
- const corruptFile=path.join(corrupt,'Saksham/learner-work/daily-exercises.json');
+ // Version 2 Class 2 navigation is archived; Class 1 work and ink survive migration.
+ const old=JSON.parse(await fs.readFile(file,'utf8'));old.version=2;old.selected_plan='class2';old.active='lesson/en/en2-old/0/read';old.completed.push(old.active);
+ const original=JSON.stringify(old);await fs.writeFile(file,original);
+ await run(profile,async page=>{await open(page);await page.locator('.daily-pane').waitFor();});
+ const migrated=JSON.parse(await fs.readFile(file,'utf8'));assert.equal(migrated.version,3);assert.equal(migrated.selected_plan,'combined');
+ assert.ok(migrated.completed.includes(reading));assert.ok(migrated.legacy.completed.includes('lesson/en/en2-old/0/read'));assert.ok(migrated.pencil[basicId].length);
+ assert.equal(await fs.readFile(file.replace(/\.json$/,'.v2.backup.json'),'utf8'),original);
+ const normal=await fs.readFile(path.join(profile,'Saksham/progress.json'),'utf8').then(JSON.parse,()=>({finished:[]}));assert.equal(normal.finished.length,0);
+ const corrupt=await fs.mkdtemp(path.join(root,'target/daily-exercises-corrupt-'));const corruptFile=path.join(corrupt,'Saksham/learner-work/daily-exercises.json');
  await fs.mkdir(path.dirname(corruptFile),{recursive:true});await fs.writeFile(corruptFile,'{broken');
- await run(corrupt,async page=>{
-  await open(page);await page.getByRole('alert').filter({hasText:'Saved practice could not be opened.'}).waitFor();
-  assert.equal(await page.locator('[data-daily-subject]').count(),0);
- });
+ await run(corrupt,async page=>{await open(page);await page.getByRole('alert').filter({hasText:'Saved practice could not be opened.'}).waitFor();});
  assert.equal(await fs.readFile(corruptFile,'utf8'),'{broken');
- console.log('Daily exercises offline, navigation, drawing, restart and corrupt-save checks passed. Screenshots: '+output);
+ const standalone=await fs.mkdtemp(path.join(root,'target/reading-only-standalone-'));
+ for(let attempt=0;attempt<2;attempt++) await run(standalone,async page=>{
+  await page.locator('[data-subject="en"]').click();await button(page,'Read and understand').click();
+  await page.getByRole('button',{name:/^Reading only · 01/}).click();await page.locator('.reading-only').waitFor();
+  assert.equal(await page.locator('.answers button,canvas').count(),0);
+  await button(page,'Mark done').click();await page.getByRole('heading',{name:'Practice complete',exact:true}).waitFor();
+  const saved=await waitSave(path.join(standalone,'Saksham/progress.json'),p=>p.finished.includes('en/en1-read-only-01'));
+  assert.equal(saved.finished.length,1);assert.ok(!saved.reviews['en/en1-read-only-01']);
+ });
+ console.log('Class 1 daily plans, reading, locking, handwriting, restart, correction and migration passed. '+output);
 })().catch(e=>{console.error(e);process.exitCode=1;});

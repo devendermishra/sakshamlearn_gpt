@@ -21,6 +21,7 @@ pub struct State {
     #[serde(default = "default_daily_minutes")]
     pub daily_minutes: u16,
     pub adaptive: Option<crate::planner::Session>,
+    pub legacy_adaptive: Vec<crate::planner::Session>,
     pub activity_drafts: BTreeMap<String,crate::activity::ActivityDraft>,
     pub catalog: CustomCatalog,
     pub appearance: crate::appearance::Appearance,
@@ -46,7 +47,7 @@ pub struct State {
 
 impl Default for State {
     fn default() -> Self { Self {
-        evidence: Default::default(),daily_minutes:15,adaptive:None,activity_drafts:Default::default(),
+        evidence: Default::default(),daily_minutes:15,adaptive:None,legacy_adaptive:Vec::new(),activity_drafts:Default::default(),
         catalog:Default::default(),appearance:Default::default(),math_language:Default::default(),aba_language:None,
         aba_practice:Default::default(),session:None,sessions:Default::default(),finished:Default::default(),
         daily_recall:Default::default(),reviews:Default::default(),samples:Default::default(),history:Default::default(),

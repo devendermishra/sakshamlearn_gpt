@@ -51,6 +51,14 @@ fn main() {
     dioxus::launch(App);
 }
 
+fn app_logo() -> &'static str {
+    static LOGO: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+        use base64::{engine::general_purpose::STANDARD, Engine as _};
+        format!("data:image/png;base64,{}", STANDARD.encode(include_bytes!("../assets/saksham-icon.png")))
+    });
+    &LOGO
+}
+
 #[derive(Clone, Copy, PartialEq)]
 enum Page {
     Subjects,
@@ -80,7 +88,7 @@ fn App() -> Element {
             .map_err(|error| error.to_string())
     });
     let Ok((initial, path)) = storage else {
-        return rsx! { main { h1 { "Saksham" } p { "Saved progress could not be opened. Restart the app to try again." } } };
+        return rsx! { main { h1 { "Saksham · Class 1" } p { "Saved progress could not be opened. Restart the app to try again." } } };
     };
     rsx! { LearningApp { path, initial: StateInput(initial) } }
 }
@@ -101,7 +109,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
     use_context_provider(|| exercise_lock::Controls(exercise_locked));
     let mut page = use_signal(|| Page::Subjects);
     let mut subject_id = use_signal(|| content::BUNDLED[0].id.clone());
-    let mut grade = use_signal(|| 2u8);
+    let mut grade = use_signal(|| 1u8);
     let mut group_id = use_signal(String::new);
     let mut jump = use_signal(|| None::<(String, usize)>);
     let mut active = use_signal(|| None::<(String, bool)>);
@@ -212,7 +220,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         Language::English => Language::Hindi,
     };
     let language_label = other_language.text("हिंदी", "English");
-    let grade_label = language.text("कक्षा", "Class");
+
     let recall_label = language.text("फिर याद करो", "Recall");
     let practice_label = language.text("अभ्यास", "Practice");
     let new_practice_label = language.text("नया अभ्यास", "New practice");
@@ -233,7 +241,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         })
         .collect();
     topics.sort_by_key(|topic| curriculum::order(&subject.id, topic));
-    let grades: std::collections::BTreeSet<_> = topics.iter().map(|topic| topic.grade).collect();
+
     let mut groups = Vec::new();
     for topic in topics.iter().filter(|topic| topic.grade == grade()) {
         let (id, title) = curriculum::chapter(&subject.id, topic);
@@ -286,18 +294,13 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         },
         Page::Subjects => rsx! {
             section { class: "home-cover",
-                p { "कक्षा 1 और 2" }
+                p { "कक्षा 1" }
                 h1 { "अपना विषय चुनो" }
             }
             button { disabled: crate::exercise_lock::locked(), class: "primary daily-home", "data-subject": "daily-exercises",
                 onclick: crate::exercise_lock::guard(move |_| page.set(Page::DailyExercises)), "Daily exercise plans · रोज़ के अभ्यास" }
             button { class: "primary", disabled: crate::exercise_lock::locked(),
                 onclick: crate::exercise_lock::guard(move |_| page.set(Page::Today)), "Today's learning · आज की पढ़ाई" }
-            label { "Daily learning class "
-                select { disabled: crate::exercise_lock::locked(), aria_label: "Daily learning class", value: "{grade()}", onchange: move |e| grade.set(e.value().parse().unwrap_or(2)),
-                    option { value: "1", "Class 1" } option { value: "2", "Class 2" }
-                }
-            }
             div { class: "subject-cards home-subjects",
                 for item in snapshot.catalog.subjects() {
                     {
@@ -357,12 +360,6 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                         span { class: "subject-icon", aria_hidden: "true", "▤" }
                         {language.text("कार्यपत्रक", "Worksheets")}
                     }
-                }
-            }
-            div { class: "cards", aria_label: language.text("कक्षा चुनो", "Choose a class"),
-                for level in grades {
-                    button { disabled: crate::exercise_lock::locked(), key: "{level}", class: if grade() == level { "primary" } else { "" },
-                        aria_pressed: grade() == level, onclick: crate::exercise_lock::guard(move |_| grade.set(level)), "{grade_label} {level}" }
                 }
             }
             if math_selected {
@@ -672,7 +669,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
     drop(snapshot);
 
     rsx! {
-        document::Title { "Saksham" }
+        document::Title { "Saksham · Class 1" }
         style { {include_str!("style.css")} }
         style { {handwriting_font()} }
         style { {appearance::background_styles()} }
@@ -689,7 +686,16 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                 } else if page() != Page::Subjects {
                     button { disabled: crate::exercise_lock::locked(), class: "quiet", onclick: crate::exercise_lock::guard(move |_| page.set(Page::Subject)), "⌂ {subject_name}" }
                 }
-                strong { {language.text("सक्षम", "Saksham")} }
+                div { class: "app-brand", aria_label: language.text("सक्षम · कक्षा 1", "Saksham · Class 1"),
+                    span { class: "app-brand-mark", aria_hidden: "true",
+                        img { src: app_logo(), alt: "", width: "44", height: "44" }
+                        span { class: "app-brand-number", "1" }
+                    }
+                    div { class: "app-brand-name",
+                        strong { {language.text("सक्षम", "Saksham")} }
+                        span { class: "app-class-badge", {language.text("कक्षा 1", "Class 1")} }
+                    }
+                }
                 span { class: "stars", "★ {stars}" }
                 appearance::AppearanceButton { language }
                 if aba_selected || page() == Page::Basic || (math_selected && !matches!(page(), Page::Subjects | Page::Parent(_))) {

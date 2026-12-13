@@ -284,7 +284,7 @@ pub fn Today(
 ) -> Element {
     let mut error = use_signal(String::new);
     let snapshot = data.read();
-    let session = snapshot.adaptive.clone();
+    let session = snapshot.adaptive.clone().filter(|s| s.grade == 1);
     let complete = session.as_ref().is_none_or(Session::complete);
     let display_grade = session
         .as_ref()
@@ -304,7 +304,11 @@ pub fn Today(
             for t in &preview.tasks { p { "{t.label} · {t.reason.label()} · about {t.minutes} min" } }
             button { class: "primary", disabled: preview.tasks.is_empty() || crate::exercise_lock::locked(),
                 onclick: crate::exercise_lock::guard(move |_| {
-                    let mut next = data.peek().clone(); next.adaptive = Some(build(&next,grade,state::day()));
+                    let mut next = data.peek().clone();
+                    if next.adaptive.as_ref().is_some_and(|s| s.grade == 2) {
+                        let old = next.adaptive.take().unwrap(); next.legacy_adaptive.push(old);
+                    }
+                    next.adaptive = Some(build(&next,grade,state::day()));
                     match durable.call(next) { Ok(()) => error.set(String::new()), Err(e) => error.set(e) }
                 }), "Start today's session" }
         } else if let Some(session) = session {

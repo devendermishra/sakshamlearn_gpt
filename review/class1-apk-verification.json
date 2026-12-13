@@ -1,0 +1,20 @@
+{
+  "apk": "D:\\Garage\\sakshamlearn_gpt\\target\\Saksham-Android.apk",
+  "bytes": 12158556,
+  "sha256": "c181b09ed17f5e1b5057385076febadf0b898e81e033377b48c4711aa555679a",
+  "libraries": [
+    "lib/arm64-v8a/libmain.so"
+  ],
+  "content_markers": {
+    "en1-read-only-60": true,
+    "hi1-read-only-60": true,
+    "math1-book-13": true,
+    "Class 1 · 60 days": true,
+    "Saksham · Class 1": true
+  },
+  "launcher_name": "Saksham Class 1",
+  "icon_resource": "0x7f0d0001",
+  "round_icon_resource": "0x7f0d0001",
+  "branding_resources_verified": true,
+  "signer_certificate_sha256": "06ed426346a64889b2343250b39264406380d3193b4a193347d4b539be106a74"
+}

@@ -1,6 +1,10 @@
 # Saksham
 
-Saksham is an offline learning app for an Android tablet in landscape. Choose Class 1 or Class 2 in the learner menu. Mathematics covers forward and backward counting, before/after/between, ascending and descending order, addition and subtraction, equal groups, tables 1–10, and division by repeated subtraction. Use the language button in Mathematics to switch between Hindi and English. Both languages share the same progress, reviews, and handwriting. Open Solve in writing in either Mathematics class to work out problems in calibrated 11 mm squares and compare the handwritten work with a solution. Hindi includes reading, listening and conversation, and writing. Class 1 includes the full workbook barakhadi and separate ऋ-matra practice. Listening and dictation include scripts for an adult to read aloud. Each topic has immediate recall and follow-up reviews. Submitted writing samples are dated in the parent area. Open Manage activities after entering the parent PIN to create subjects, draft or copy activities, preview them, and publish them on the device. The source PDFs remain in `books` and `practice_books`. See `src/content.rs` for subject, topic, exercise, and refresher definitions.
+Saksham is an offline Class 1 learning app for an Android tablet in landscape. It includes English, Hindi, mathematics, Basic pencil control, ABA picture practice, calibrated handwriting, parent authoring, adaptive learning, and shared 30-day and 60-day daily plans. The header displays the Saksham logo with a Class 1 badge. Android uses the name **Saksham Class 1** and a launcher logo badged with **1**, including the round icon. Class 2 navigation is removed; legacy content and saved records remain available internally for compatibility.
+
+The Class 1 lesson catalog now contains **591 English**, **1,818 Hindi**, and **222 mathematics** exercises (previously 191, 524, and 83). Counts exclude recall questions, worksheets and duplicate mathematics translations. There are 60 distinct reading-only cards in each language. Each displays text and an explicit **Mark done / पूरा किया** button, with no question, writing requirement, recording or score. Reading completion is unscored evidence and never establishes mastery.
+
+See [Class 1 textbook coverage](review/CLASS1-COVERAGE.md), the machine-readable [coverage inventory](review/class1-coverage.json), and the immutable [baseline content snapshot](review/class1-baseline.json). New exercises are separate topics; existing topic IDs, exercise ordering and answers remain intact. Source textbooks remain in `books` and practice sources in `practice_books`.
 
 ## Answer choices and controls
 
@@ -34,9 +38,9 @@ Where a tracing sheet includes a separate sample, it stays beside the writing ro
 non-writable ruled cell beneath the sample is removed; existing handwriting in
 the remaining cells keeps its position.
 
-Open **English** and select **Class 1** or **Class 2**. The reading cards use original practice passages and questions based on the units in the two *Mridang* textbooks in `books/English`. Class 1 covers letter sounds, rhymes, familiar words and short sentences. Class 2 adds longer passages, event order, reasons and short written answers. In **Listen and talk**, an adult reads the listening script and takes turns with the learner. Each activity has immediate recall and follow-up reviews. A short break is offered after two exercises when more exercises remain.
+Open **English** for Class 1. The reading cards use original practice passages and questions based on the units in the Class 1 *Mridang* textbook in `books/English`. Class 1 covers letter sounds, rhymes, familiar words and short sentences. In **Listen and talk**, an adult reads the listening script and takes turns with the learner. Each activity has immediate recall and follow-up reviews. A short break is offered after two exercises when more exercises remain.
 
-Open **Writing practice plan** and do one card a day. Class 1 moves from letter formation to labels, word spacing and a sentence. **Trace the alphabet** lets you open any of the 26 capital or small letters directly. Class 2 moves from letter height and spacing to dictation, questions and two-sentence writing. On-screen trace models use the bundled Patrick Hand font on four-line paper. The Class 2 plan points to pages in `practice_books/English-Cursive-Workbook.pdf` for joined handwriting with an adult.
+Open **Writing practice plan** and do one card a day. Class 1 moves from letter formation to labels, word spacing and a sentence. **Trace the alphabet** lets you open any of the 26 capital or small letters directly. On-screen trace models use the bundled Patrick Hand font on four-line paper.
 
 The three picture activities use illustrations from NCERT’s *Mridang*, Class 1 pages 47 and 84 and Class 2 page 8. The app includes these pictures for offline use.
 
@@ -48,7 +52,7 @@ Open **Daily recall** in Hindi, English, or Mathematics after completing a topic
 
 ## Everyday vocabulary
 
-Open **Everyday words** in English or **रोज़ के शब्द** in Hindi for either class. Class 1 covers home and family, school supplies, food, everyday actions, colours and sizes, and polite words. Class 2 covers questions, position, time and sequence, pronouns, and connecting ideas. Each card introduces four words in context and includes tracing, adult-led dictation, and recall. The sets use the themes in the *Mridang* and *Sarangi* textbooks and the vocabulary goals in NCERT’s [National Curriculum Framework for Foundational Stage, competency C-9.7](https://www.ncert.nic.in/pdf/NCF_for_Foundational_Stage_20_October_2022.pdf).
+Open **Everyday words** in English or **रोज़ के शब्द** in Hindi for Class 1. Class 1 covers home and family, school supplies, food, everyday actions, colours and sizes, and polite words. Each card introduces four words in context and includes tracing, adult-led dictation, and recall. The sets use the themes in the *Mridang* and *Sarangi* textbooks and the vocabulary goals in NCERT’s [National Curriculum Framework for Foundational Stage, competency C-9.7](https://www.ncert.nic.in/pdf/NCF_for_Foundational_Stage_20_October_2022.pdf).
 
 ## Build and install
 
@@ -92,7 +96,7 @@ Hindi tracing uses the bundled Kalam handwriting font (Indian Type Foundry, SIL 
 
 ## Rough sheets and worksheets
 
-**Tracing Practice** in either class also offers **Single Hindi letter**, **Single
+**Tracing Practice** in Class 1 also offers **Single Hindi letter**, **Single
 barahkhadi**, **Capital letters A–Z**, and **Small letters a–z**. Choose one letter
 directly. For barahkhadi, choose a consonant and practise its twelve forms one at
 a time with the form picker or Previous/Next. Each model has a tracing row and a
@@ -120,7 +124,7 @@ alphabet/matra review, new practice and rough-work persistence checks, and the
 existing daily-plan, guide-spacing, eraser, lock, and handwriting lifecycle checks.
 The alphabet review is saved to `target/handwriting-review/alphabet-and-matras.png`.
 
-Open Hindi, Mathematics, or English and choose **Rough Sheet** for pen writing or **Worksheets** for guided practice in the selected class. Rough sheets use the calibrated Hindi rules, English four-line guides, or Mathematics grid. **Tracing Practice** offers common words and short sentences in Hindi and English, and numbers, addition facts, and times tables in Mathematics. Each subject has one rough sheet for both classes. The app saves completed strokes, answers, and the current worksheet step on the device. **Take a break** returns to the same worksheet task when the learner chooses **Continue**.
+Open Hindi, Mathematics, or English and choose **Rough Sheet** for pen writing or **Worksheets** for guided practice in the selected class. Rough sheets use the calibrated Hindi rules, English four-line guides, or Mathematics grid. **Tracing Practice** offers common words and short sentences in Hindi and English, and numbers, addition facts, and times tables in Mathematics. Each subject has one rough sheet for Class 1. The app saves completed strokes, answers, and the current worksheet step on the device. **Take a break** returns to the same worksheet task when the learner chooses **Continue**.
 
 Worksheets are bundled for offline use. The six Word packs can be re-imported with:
 
@@ -159,7 +163,7 @@ Open **Basic** from the learner menu, independently of class selection. Its 68 a
 
 In **ABA Learning**, choose **Flashcards** or **Exercises**, or use **Open practice** beside any of the 30 checklist activities. Picture practice includes identification, matching, transport/bird sorting, alternating patterns, yes/no, and adult-led speech and practical tasks. Rounds contain three tasks and offer repeat, continue, or a break. Adults record **Independent**, **With help**, or **Try later**. These records do not tick the daily checklist. Oral-motor activities retain the existing therapist-directed instructions.
 
-The offline image catalog contains 42 realistic pictures generated with the built-in OpenAI imagegen tool, plus 24 original cards from Autism Parenting Magazine's *Speech Practice Flashcards*. Source-page numbers appear in card notes. Original CV/VC labels are preserved as source prompts and are not pronunciation scoring rules. Generated prompts are recorded in `assets/pictures/generation-prompts.json`. Shared pictures support concrete English/Hindi vocabulary in both classes, position words, counting, equal groups, and selected mathematics worksheets. Parent-authored exercises can optionally select a bundled picture; older saved exercises remain compatible.
+The offline image catalog contains 42 realistic pictures generated with the built-in OpenAI imagegen tool, plus 24 original cards from Autism Parenting Magazine's *Speech Practice Flashcards*. Source-page numbers appear in card notes. Original CV/VC labels are preserved as source prompts and are not pronunciation scoring rules. Generated prompts are recorded in `assets/pictures/generation-prompts.json`. Shared pictures support concrete English/Hindi vocabulary in Class 1, position words, counting, equal groups, and selected mathematics worksheets. Parent-authored exercises can optionally select a bundled picture; older saved exercises remain compatible.
 
 Re-import the two source PDFs with Python, Pillow, and pypdfium2 installed:
 
@@ -182,15 +186,15 @@ The UI check uses the bundled Playwright package beside the Node runtime and a f
 
 ## Daily exercise plans
 
-Open **Daily exercise plans · रोज़ के अभ्यास** from the learner home. The combined plan contains English, Hindi, Mathematics and Basic every day. Its days 1–30 cover Class 1 and days 31–60 cover Class 2. Basic covers all 68 pencil-control bands and paths in source order. The plan includes every bundled academic lesson exercise, recall question and worksheet task; ABA and therapy activities are excluded. Academic listening and conversation remain included.
+Open **Daily exercise plans · रोज़ के अभ्यास** and choose **Class 1 · 30 days** or **Class 1 · 60 days**. Both schedules include the exact same Class 1 lesson exercises, recall questions, worksheet tasks, and all 68 Basic activities. ABA and therapy activities remain separate. Every day includes English, Hindi, mathematics and Basic.
 
-Choose **Combined · 60 days**, **Class 1 · 30 days**, or **Class 2 · 60 days**. The Class 1 plan reuses combined days 1–30; the Class 2 plan spreads its academic exercises across 60 days. Each class retains its existing Basic exercises; some Class 2 days have no Basic task. Completion, answers and handwriting are shared across daily plans by exercise ID, while each plan remembers its own day, open exercise and break. Completing an exercise in one plan counts wherever it appears. Ordinary subject practice remains independent. Existing daily saves are upgraded with their combined-plan work and location intact.
+The 60-day plan schedules one reading-only card per language daily; the 30-day plan schedules two. Remaining work follows curriculum order, balances task counts and keeps composition/revision chains together. The shorter plan is intensive; use breaks and the 60-day schedule as appropriate. All days are open.
 
-All days are open. Choose **Continue next unfinished day**, select a subject, and complete its tasks in the pane. Daily counts reflect the full content, so workloads vary. Work, answers, handwriting, breaks and resume location are saved offline in `learner-work/daily-exercises.json`, independently of normal lesson and worksheet progress. Completed tasks can be reviewed or retried without increasing completion counts. A day is complete when all its scheduled tasks are complete; no Basic work is required on days without a Basic task.
+Completion, answers and handwriting are shared across plans by stable exercise ID. Each plan remembers its own day, open exercise and break. Normal subject practice remains independent. Wrong answers remain open for correction; completed work can be revisited without duplicating completion counts.
 
-The versioned manifest and coverage inventory are built deterministically from bundled source IDs in `src/daily_exercises.rs`. **Coverage inventory** in the pane lists the day, subject, goal, source and task count for every scheduled group. Dependent composition/revision steps stay together. Version 1 daily saves migrate automatically to the shared-plan format; other incompatible versions require an explicit migration; incompatible or unreadable saves are reported and left untouched.
+Daily saves use version 3 in `learner-work/daily-exercises.json`. Versions 1 and 2 migrate automatically. The old Class 1 selection maps to 30 days; other selections map to 60 days. Class 1 task bookmarks relocate to the task's new day. Obsolete and Class 2 navigation and completion records remain in the saved `legacy` snapshot; handwriting, drafts and evidence are retained. Before the first migrated write, the app creates a byte-for-byte `daily-exercises.v1.backup.json` or `daily-exercises.v2.backup.json`. Migration writes atomically after validation. Unreadable or unsupported saves remain untouched. A conflicting existing backup is reported without overwriting it.
 
-Run `cargo test --locked`, `cargo build --locked`, `node tests/daily-exercises-ui.cjs`, `node --test tests/english-spacing.cjs`, and `node tests/english-spacing-ui.cjs` to verify coverage, persistence, calibrated paper spacing and the desktop pane. On Android, additionally verify active stylus input, palm rejection, airplane-mode restart and landscape layout using the existing device acceptance checks.
+Run `cargo test --locked`, `cargo build --locked`, `node tests/daily-exercises-ui.cjs`, `node tests/adaptive-learning-ui.cjs`, and the handwriting/offline checks below. The daily UI check covers both plan lengths, English/Hindi reading, lock behavior, drawing, restart, wrong-answer recovery, shared completion, migration and corrupt-save preservation.
 
 ## Optimized Android builds
 
@@ -203,7 +207,7 @@ Daily exercise plans require a correct choice or checked arithmetic answer befor
 
 ## Adaptive Learning V1
 
-**Today's learning** offers a separate, resumable session for the selected Class 1 or 2 across English, Hindi, and mathematics. The existing 60-day plans and individual lessons remain available. Parents can set an estimated 5–30 minute budget (15 by default) behind the parent PIN. Activity durations are planning estimates, not measured ability or a promised session length.
+**Today's learning** offers a separate, resumable session for Class 1 across English, Hindi, and mathematics. The existing 60-day plans and individual lessons remain available. Parents can set an estimated 5–30 minute budget (15 by default) behind the parent PIN. Activity durations are planning estimates, not measured ability or a promised session length.
 
 The planner selects overdue competency checks, prerequisite practice, then at most two new units. It reserves up to 20% of the budget for new work that fits, orders reviews by oldest due date, rotates new-work subject priority by India learning date, and keeps composition/revision chains together. Recommendations never lock lessons. Unscored skills can be introduced without claiming mastery. An unfinished queue stays available after restarting; a new queue starts only when requested.
 
@@ -225,7 +229,5 @@ Checks begin after one day. Independent review success doubles the interval to a
 Older saves gain empty evidence fields. Completion and stars are preserved and never converted into correct answers. Completed topics receive baseline recall checks using legacy due dates where available, otherwise due now; the planner spreads those checks across its budget. New daily-recall rounds store competency provenance; already saved rounds without provenance can finish without guessed evidence. The 60-day plan keeps its existing work files and a submission journal, committing canonical evidence before acknowledging separate task completion. Replays use the same durable submission IDs. Failed canonical saves leave the activity available for retry; existing save-error handling covers separate work-file failures.
 
 Run `cargo test --locked`, `cargo build --locked`, and `node tests/adaptive-learning-ui.cjs`. Adaptive tests cover migration, identity across translations, conservative mastery, ongoing schedules, duplicate replay, failed saves, budgeted backlog simulations, deterministic planning, and session persistence. Android acceptance still requires stylus/palm rejection, focus locking, airplane-mode restart, layout, and storage-failure checks on a tablet. Encrypted backup and richer tracing validation remain future work.
-
-Daily multiplication tables show one fact at a time with five large answer buttons. Tapping checks the whole number immediately; a wrong choice stays editable and blocks Next. Choices keep the same order after restarting. Written-table checking uses the same buttons. Standalone multiplication tables retain the three-column number pad, Backspace, and separate Check/Next buttons. Wrong answers remain editable; facts advance only after an explicit Next. This also replaces comma-separated entry when checking written tables. The exercise draft retains the current fact, partial answers, checked facts, errors and written-check mode across breaks/restarts. Final completion respects the exercise lock. Run `node tests/handwriting-validation.cjs table-keypad-ui.cjs table-ui.cjs` for desktop coverage.
 
 Single-letter English tracing and independent writing rows keep the letter's permitted bands white and shade the unused bands grey: middle for short letters, upper and middle for tall letters/capitals, middle and lower for descenders, and all three where dots/tails need them (j and Q). The rules stay visible, strokes remain unrestricted, and the shading is excluded from tracing masks and saved ink. Run `node tests/handwriting-validation.cjs english-alphabet-row-ui.cjs english-spacing-ui.cjs` to check all 52 letters at two widths, both lesson/practice routes, calibrated lines and saved handwriting.

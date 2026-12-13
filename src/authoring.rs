@@ -28,6 +28,7 @@ fn blank_question() -> Question {
 fn form(kind: &Kind) -> &'static str {
     match kind {
         Kind::Choice(_) => "choice",
+        Kind::ReadOnly(..) => "read-only",
         Kind::Read(..) => "read",
         Kind::Listen(..) => "listen",
         Kind::Trace { .. } => "trace",
@@ -95,6 +96,7 @@ mod tests {
 
 fn empty_form(form: &str, paper: Paper) -> Kind {
     match form {
+        "read-only" => Kind::ReadOnly(String::new()),
         "read" => Kind::Read(String::new(), blank_question()),
         "listen" => Kind::Listen(String::new(), blank_question()),
         "trace" => Kind::Trace {
@@ -203,7 +205,7 @@ pub fn Authoring(
                             }
                         },
                             option { value: "1", "Class 1" }
-                            option { value: "2", "Class 2" }
+
                         }
                     }
                     h3 { "Exercises" }
@@ -316,7 +318,7 @@ pub fn Authoring(
                 }
                 if !authored.is_empty() {
                     h2 { "Published activities" }
-                    for topic in authored {
+                    for topic in authored.iter().filter(|topic| topic.grade == 1) {
                         {
                             let topic = topic.clone();
                             rsx! { button { key: "{topic.id}", onclick: move |_| { error.set(String::new()); notice.set(String::new()); draft.set(Some(topic.clone())); },
@@ -330,7 +332,7 @@ pub fn Authoring(
                         details {
                             summary { "Copy a bundled activity" }
                             div { class: "cards",
-                                for topic in &item.topics {
+                                for topic in item.topics.iter().filter(|topic| topic.grade == 1) {
                                     {
                                         let topic = topic.clone();
                                         rsx! { button { key: "{topic.id}", onclick: move |_| {
@@ -369,6 +371,9 @@ fn ExerciseFields(
         Kind::Choice(question) => {
             rsx! { QuestionFields { question, on_change: move |question| on_change.call(Kind::Choice(question)) } }
         }
+        Kind::ReadOnly(text) => rsx! { label { "Reading text"
+            textarea { value: "{text}", oninput: move |e| on_change.call(Kind::ReadOnly(e.value())) }
+        } },
         Kind::Read(text, question) | Kind::Listen(text, question) => {
             let question_for_text = question.clone();
             let text_for_question = text.clone();
@@ -427,6 +432,7 @@ fn ExerciseFields(
                 label { "Exercise type"
                     select { value: "{form}", onchange: move |event| on_change.call(empty_form(&event.value(), default_paper)),
                         option { value: "choice", "Multiple choice" }
+                        option { value: "read-only", "Reading only" }
                         option { value: "read", "Read and answer" }
                         option { value: "listen", "Listen and answer" }
                         option { value: "trace", "Trace and write" }

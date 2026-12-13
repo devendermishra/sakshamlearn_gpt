@@ -52,7 +52,7 @@ async function waitSave(file,predicate) {
   await button(page,'Take a break').click();await button(page,'Continue').click();await disabled(button(page,'Independent'));
   await unlock(page);await button(page,'Flashcards').click();await lock(page);await disabled(button(page,'Exercises'));await disabled(page.locator('.aba-practice select'));
   await unlock(page);await button(page,'‹ Subjects').click();
-  await button(page,'गणित').click();await button(page,'English').click();await button(page,'Class 1').click();
+  await button(page,'गणित').click();await button(page,'English').click();
   await page.getByRole('button',{name:/Rough Sheet/}).click();await lock(page);await disabled(page.locator('header > button').first());await ink(page,'#rough-ink canvas');await unlock(page);await page.locator('header > button').first().click();
   await page.getByRole('button',{name:/Tracing Practice/}).click();await button(page,'Numbers').click();await lock(page);
   await disabled(page.locator('.tracing-practice select'));await disabled(button(page,'Next'));await disabled(button(page,'‹ All tracing practice'));
@@ -79,7 +79,7 @@ async function waitSave(file,predicate) {
   await button(page,'Daily exercise plans · रोज़ के अभ्यास').click();
   await page.locator('[data-daily-subject="basic"]').getByRole('button',{name:'Start / Resume · शुरू / जारी',exact:true}).click();await lock(page);
   await disabled(button(page,'Back to day · दिन पर लौटें'));await disabled(button(page,'Mark complete · पूरा चिह्नित करें'));
-  for(const label of ['Combined · 60 days','Class 1 · 30 days','Class 2 · 60 days']) await disabled(button(page,label));
+  for(const label of ['Class 1 · 60 days','Class 1 · 30 days']) await disabled(button(page,label));
   await button(page,'Take a break · थोड़ा आराम').click();await button(page,'Continue · जारी रखें').click();await disabled(button(page,'Mark complete · पूरा चिह्नित करें'));
   await unlock(page);await button(page,'Back to day · दिन पर लौटें').click();
   await page.locator('[data-daily-subject="math"]').getByRole('button',{name:'Start / Resume · शुरू / जारी',exact:true}).click();await lock(page);

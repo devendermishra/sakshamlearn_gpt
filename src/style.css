@@ -66,6 +66,12 @@ button.primary { background: var(--accent, #255e50); color: #fff; border-color: 
 button.quiet { border-color: transparent; background: transparent; }
 header { display: flex; align-items: center; gap: .65rem; padding: .65rem max(1rem, env(safe-area-inset-right)); border-bottom: 1px solid var(--accent-border); background: #fff; }
 header strong { color: var(--accent-ink); font-size: 1.4rem; }
+.app-brand { display:flex; align-items:center; gap:.6rem; flex-shrink:0; }
+.app-brand-mark { position:relative; display:block; width:44px; height:44px; }
+.app-brand-mark img { display:block; width:44px; height:44px; border-radius:10px; }
+.app-brand-number { position:absolute; right:-4px; bottom:-3px; display:grid; place-items:center; width:23px; height:23px; border:2px solid #fff8e8; border-radius:50%; background:#ffbe32; color:#004c43; font:800 17px/1 system-ui,sans-serif; }
+.app-brand-name { display:flex; flex-direction:column; align-items:flex-start; gap:.1rem; }
+.app-class-badge { color:#004c43; background:#fff0bd; border:1px solid #e2ba54; border-radius:6px; padding:1px 7px; font-size:.75rem; font-weight:700; line-height:1.5; white-space:nowrap; }
 header .stars { margin-left: auto; padding: .4rem .7rem; border-radius: 1rem; background: #fff3d5; color: #715216; font-weight: 700; }
 main { max-width: 64rem; margin: 0 auto; padding: 1rem 1.4rem 2rem; }
 h1, h2, p { margin: .35rem 0 .75rem; }

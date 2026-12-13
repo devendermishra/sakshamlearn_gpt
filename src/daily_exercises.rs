@@ -18,7 +18,7 @@ use std::{
     sync::LazyLock,
 };
 
-const VERSION: u32 = 2;
+const VERSION: u32 = 3;
 const SUBJECTS: [&str; 4] = ["en", "hi", "math", "basic"];
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize)]
@@ -156,141 +156,64 @@ fn lesson_units(subject: &str, grade: u8) -> Vec<Vec<Task>> {
     units
 }
 
-fn build_manifest() -> Manifest {
-    let mut days: Vec<_> = (1..=60)
-        .map(|number| Day {
-            number,
-            tasks: vec![],
-        })
-        .collect();
-    for grade in [1, 2] {
-        for subject in ["en", "hi", "math"] {
-            let units = lesson_units(subject, grade);
-            assert!(units.len() >= 30, "each class needs 30 practice units");
-            let mut remaining: usize = units.iter().map(Vec::len).sum();
-            let mut position = 0;
-            for day in 0..30 {
-                let days_left = 30 - day;
-                let target = remaining.div_ceil(days_left);
-                let mut count = 0;
-                while position < units.len()
-                    && (count == 0 || count < target)
-                    && units.len() - position >= days_left
-                {
-                    let unit = &units[position];
-                    days[(grade as usize - 1) * 30 + day]
-                        .tasks
-                        .extend(unit.iter().cloned());
-                    count += unit.len();
-                    position += 1;
-                }
-                remaining -= count;
-            }
-            assert_eq!(position, units.len());
-        }
-    }
-    for (index, sheet) in basic::SHEETS.iter().enumerate() {
-        let day = index * 60 / basic::SHEETS.len();
-        days[day].tasks.push(Task {
-            id: format!("basic/{}/{}", sheet.page, sheet.row),
-            subject: "basic".into(),
-            grade: if day < 30 { 1 } else { 2 },
-            goal: "Pencil control · पेंसिल नियंत्रण".into(),
-            source_label: format!("Basic · Page {} · Band {}", sheet.page, sheet.row),
-            source: Source::Basic { index },
-        });
-    }
-    Manifest {
-        id: PlanId::Combined,
-        version: VERSION,
-        days,
-    }
-}
-
-static PLAN: LazyLock<Manifest> = LazyLock::new(build_manifest);
-
+// Legacy enum spellings remain readable; only Combined (60) and Class1 (30) are offered.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-enum PlanId {
-    #[default]
-    Combined,
-    Class1,
-    Class2,
-}
+enum PlanId { #[default] Combined, Class1, Class2 }
 impl PlanId {
     fn label(self) -> &'static str {
-        match self {
-            Self::Combined => "Combined · 60 days",
-            Self::Class1 => "Class 1 · 30 days",
-            Self::Class2 => "Class 2 · 60 days",
-        }
+        match self { Self::Class1 => "Class 1 · 30 days", _ => "Class 1 · 60 days" }
     }
     fn manifest(self) -> &'static Manifest {
-        match self {
-            Self::Combined => &PLAN,
-            Self::Class1 => &CLASS1,
-            Self::Class2 => &CLASS2,
-        }
+        match self { Self::Class1 => &CLASS1, _ => &PLAN }
     }
 }
-fn class_manifest(id: PlanId) -> Manifest {
-    if id == PlanId::Class1 {
-        return Manifest {
-            id,
-            version: VERSION,
-            days: PLAN.days[..30].to_vec(),
-        };
+fn is_reading(task: &Task) -> bool {
+    match &task.source {
+        Source::Lesson { topic: id, index, recall: false } =>
+            matches!(topic(&task.subject, id, Language::Hindi).exercises[*index].kind, Kind::ReadOnly(_)),
+        _ => false,
     }
-    let mut days: Vec<_> = (1..=60)
-        .map(|number| Day {
-            number,
-            tasks: vec![],
-        })
-        .collect();
+}
+fn make_manifest(id: PlanId, length: usize) -> Manifest {
+    let mut days: Vec<_> = (1..=length).map(|number| Day { number, tasks: vec![] }).collect();
     for subject in ["en", "hi", "math"] {
-        let units = lesson_units(subject, 2);
+        let (reading, units): (Vec<_>, Vec<_>) = lesson_units(subject, 1).into_iter()
+            .partition(|unit| is_reading(&unit[0]));
+        if subject != "math" { assert_eq!(reading.len(), 60); }
+        for (index, unit) in reading.iter().enumerate() {
+            days[index * length / reading.len()].tasks.extend(unit.iter().cloned());
+        }
+        // Balance task counts, while retaining each dependent unit intact.
         let mut remaining: usize = units.iter().map(Vec::len).sum();
         let mut position = 0;
-        if units.len() < 60 {
-            for (i, unit) in units.iter().enumerate() {
-                days[i * 60 / units.len()]
-                    .tasks
-                    .extend(unit.iter().cloned());
-            }
-            continue;
-        }
-        for (day, slot) in days.iter_mut().enumerate() {
-            let days_left = 60 - day;
-            let target = remaining.div_ceil(days_left);
+        for (index, day) in days.iter_mut().enumerate() {
+            let left = length - index;
+            let target = remaining.div_ceil(left);
             let mut count = 0;
-            while position < units.len()
-                && (count == 0 || count < target)
-                && units.len() - position >= days_left
-            {
+            while position < units.len() && (count < target || left == 1)
+                && (left == 1 || units.len() - position >= left) {
                 count += units[position].len();
-                slot.tasks.extend(units[position].iter().cloned());
+                day.tasks.extend(units[position].iter().cloned());
                 position += 1;
             }
             remaining -= count;
         }
         assert_eq!(position, units.len());
     }
-    let basic: Vec<_> = PLAN.days[30..]
-        .iter()
-        .flat_map(|d| &d.tasks)
-        .filter(|t| t.subject == "basic")
-        .collect();
-    for (i, task) in basic.iter().enumerate() {
-        days[i * 60 / basic.len()].tasks.push((*task).clone());
+    for (index, sheet) in basic::SHEETS.iter().enumerate() {
+        days[index * length / basic::SHEETS.len()].tasks.push(Task {
+            id: format!("basic/{}/{}", sheet.page, sheet.row), subject: "basic".into(), grade: 1,
+            goal: "Pencil control · पेंसिल नियंत्रण".into(),
+            source_label: format!("Basic · Page {} · Band {}", sheet.page, sheet.row),
+            source: Source::Basic { index },
+        });
     }
-    Manifest {
-        id,
-        version: VERSION,
-        days,
-    }
+    Manifest { id, version: VERSION, days }
 }
-static CLASS1: LazyLock<Manifest> = LazyLock::new(|| class_manifest(PlanId::Class1));
-static CLASS2: LazyLock<Manifest> = LazyLock::new(|| class_manifest(PlanId::Class2));
+fn build_manifest() -> Manifest { make_manifest(PlanId::Combined, 60) }
+static PLAN: LazyLock<Manifest> = LazyLock::new(build_manifest);
+static CLASS1: LazyLock<Manifest> = LazyLock::new(|| make_manifest(PlanId::Class1, 30));
 
 #[derive(Clone, Serialize, Deserialize)]
 struct Location {
@@ -304,6 +227,8 @@ struct Progress {
     #[serde(skip)]
     render_revision: u64,
     version: u32,
+    #[serde(default)]
+    legacy: Option<serde_json::Value>,
     #[serde(default)]
     selected_plan: PlanId,
     #[serde(default)]
@@ -339,6 +264,7 @@ impl Default for Progress {
         Self {
             render_revision: 0,
             version: VERSION,
+            legacy: None,
             selected_plan: PlanId::Combined,
             locations: BTreeMap::new(),
             day: 1,
@@ -542,16 +468,29 @@ impl Progress {
 
 fn load(path: &Path) -> Result<Progress, String> {
     let mut progress = state::load_local::<Progress>(path).map_err(|e| e.to_string())?;
-    // V1 source IDs and work remain unchanged; navigation belonged to Combined.
-    if progress.version == 1 {
+    let old_version = progress.version;
+    let migrating = matches!(old_version, 1 | 2);
+    let original = if migrating { Some(std::fs::read(path).map_err(|e| e.to_string())?) } else { None };
+    if migrating {
+        progress.legacy = Some(serde_json::from_slice(original.as_ref().unwrap()).map_err(|e| e.to_string())?);
         progress.version = VERSION;
-        progress.selected_plan = PlanId::Combined;
+        progress.selected_plan = if old_version == 2 && progress.selected_plan == PlanId::Class1 {
+            PlanId::Class1
+        } else { PlanId::Combined };
+        let ids: BTreeSet<_> = PLAN.days.iter().flat_map(|d| &d.tasks).map(|t| t.id.clone()).collect();
+        progress.completed.retain(|id| ids.contains(id));
+        progress.retrying.retain(|id| ids.contains(id));
+        progress.corrections.retain(|id| ids.contains(id));
         progress.locations.clear();
+        if let Some(day) = progress.active.as_ref().and_then(|id| progress.plan().days.iter()
+            .find(|day| day.tasks.iter().any(|t| &t.id == id)).map(|day| day.number)) {
+            progress.day = day;
+        } else {
+            progress.active = None; progress.paused = false; progress.day = progress.next_day();
+        }
     }
-    if progress.version != VERSION {
-        return Err(
-            "This saved plan uses a different version. Its work has been preserved.".into(),
-        );
+    if progress.version != VERSION || progress.selected_plan == PlanId::Class2 {
+        return Err("Unsupported saved plan version. Its work has been preserved.".into());
     }
     if !(1..=progress.plan().days.len()).contains(&progress.day) {
         return Err("Saved day is invalid. Its work has been preserved.".into());
@@ -612,6 +551,20 @@ fn load(path: &Path) -> Result<Progress, String> {
         }
     }
     progress.resume_correction();
+    if let Some(bytes) = original {
+        use std::io::Write;
+        let backup = path.with_extension(format!("v{old_version}.backup.json"));
+        match std::fs::OpenOptions::new().write(true).create_new(true).open(&backup) {
+            Ok(mut file) => { file.write_all(&bytes).and_then(|_| file.sync_all()).map_err(|e| e.to_string())?; }
+            Err(e) if e.kind() == std::io::ErrorKind::AlreadyExists => {
+                if std::fs::read(&backup).map_err(|e| e.to_string())? != bytes {
+                    return Err("An earlier migration backup exists. Preserve it and rename it before retrying.".into());
+                }
+            }
+            Err(e) => return Err(e.to_string()),
+        }
+        state::write_local(path, &progress).map_err(|e| e.to_string())?;
+    }
     Ok(progress)
 }
 
@@ -656,17 +609,7 @@ pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperS
     let current = progress.read();
     let plan = current.plan();
     let day = &plan.days[current.day - 1];
-    let grade = match current.selected_plan {
-        PlanId::Combined => {
-            if day.number <= 30 {
-                1
-            } else {
-                2
-            }
-        }
-        PlanId::Class1 => 1,
-        PlanId::Class2 => 2,
-    };
+    let grade = 1;
     let active = current
         .active
         .as_ref()
@@ -677,7 +620,7 @@ pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperS
         section { class: "daily-pane", "data-plan-version": "{VERSION}",
             h1 { "Daily exercise plans · रोज़ के अभ्यास" }
             nav { class: "actions", aria_label: "Choose a lesson plan",
-                for id in [PlanId::Combined, PlanId::Class1, PlanId::Class2] {
+                for id in [PlanId::Class1, PlanId::Combined] {
                     button { disabled: crate::exercise_lock::locked(), aria_pressed: current.selected_plan == id,
                         onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.switch_plan(id); persist.call(n); }),
                         "{id.label()}"
@@ -918,265 +861,87 @@ mod tests {
     use super::*;
 
     #[test]
-    fn class_plan_coverage_order_and_dependencies() {
-        for (id, grade, length) in [(PlanId::Class1, 1, 30), (PlanId::Class2, 2, 60)] {
+    fn class1_plan_coverage_reading_and_dependencies() {
+        let expected: BTreeSet<_> = ["en", "hi", "math"].into_iter()
+            .flat_map(|s| lesson_units(s, 1).into_iter().flatten().map(|t| t.id)).collect();
+        let mut sets = Vec::new();
+        for id in [PlanId::Class1, PlanId::Combined] {
             let plan = id.manifest();
-            assert_eq!(plan.days.len(), length);
-            let expected: BTreeSet<_> = PLAN
-                .days
-                .iter()
-                .flat_map(|d| &d.tasks)
-                .filter(|t| t.grade == grade)
-                .map(|t| t.id.clone())
-                .collect();
-            let tasks: Vec<_> = plan.days.iter().flat_map(|d| &d.tasks).collect();
-            let actual: BTreeSet<_> = tasks.iter().map(|t| t.id.clone()).collect();
-            assert_eq!(actual, expected);
-            assert_eq!(tasks.len(), actual.len());
-            for subject in SUBJECTS {
-                let source: Vec<_> = PLAN
-                    .days
-                    .iter()
-                    .flat_map(|d| &d.tasks)
-                    .filter(|t| t.grade == grade && t.subject == subject)
-                    .map(|t| &t.id)
-                    .collect();
-                let scheduled: Vec<_> = tasks
-                    .iter()
-                    .filter(|t| t.subject == subject)
-                    .map(|t| &t.id)
-                    .collect();
-                assert_eq!(source, scheduled);
-            }
-            for (i, day) in plan.days.iter().enumerate() {
-                assert_eq!(day.number, i + 1);
-                assert!(!day.tasks.is_empty());
+            let mut ids = BTreeSet::new();
+            let mut basic = Vec::new();
+            for day in &plan.days {
+                for subject in SUBJECTS { assert!(day.tasks.iter().any(|t| t.subject == subject)); }
+                for subject in ["en", "hi"] {
+                    assert_eq!(day.tasks.iter().filter(|t| t.subject == subject && is_reading(t)).count(), 60 / plan.days.len());
+                }
                 for task in &day.tasks {
-                    assert_eq!(task.grade, grade);
-                    if let Source::Lesson {
-                        topic: id,
-                        index,
-                        recall: false,
-                    } = &task.source
-                    {
-                        if matches!(
-                            topic(&task.subject, id, Language::English).exercises[*index].kind,
-                            Kind::Revise(..)
-                        ) {
-                            assert!(day.tasks.iter().any(|t| matches!(&t.source,
-                                Source::Lesson { topic: before, index: i, recall: false } if before == id && i+1 == *index)));
+                    assert_eq!(task.grade, 1); assert!(ids.insert(task.id.clone()));
+                    match &task.source {
+                        Source::Basic { index } => basic.push(*index),
+                        Source::Lesson { topic: id, index, recall: false } if
+                            matches!(topic(&task.subject, id, Language::Hindi).exercises[*index].kind, Kind::Revise(..)) => {
+                            assert!(day.tasks.iter().any(|t| matches!(&t.source, Source::Lesson { topic: before, index: i, recall: false } if before == id && i+1 == *index)));
                         }
+                        _ => {}
                     }
                 }
             }
-            assert_eq!(
-                serde_json::to_string(plan).unwrap(),
-                serde_json::to_string(&class_manifest(id)).unwrap()
-            );
+            assert_eq!(basic, (0..68).collect::<Vec<_>>());
+            assert_eq!(ids.iter().filter(|id| !id.starts_with("basic/")).cloned().collect::<BTreeSet<_>>(), expected);
+            sets.push(ids);
+            assert_eq!(serde_json::to_string(plan).unwrap(), serde_json::to_string(&make_manifest(id, plan.days.len())).unwrap());
         }
-        assert_eq!(
-            serde_json::to_string(&CLASS1.days).unwrap(),
-            serde_json::to_string(&PLAN.days[..30]).unwrap()
-        );
-        assert!(CLASS2
-            .days
-            .iter()
-            .any(|d| !d.tasks.iter().any(|t| t.subject == "basic")));
+        assert_eq!(sets[0], sets[1]);
     }
 
     #[test]
-    fn shared_completion_locations_and_drafts_survive_restart() {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("daily-exercises.json");
-        for (id, combined_day) in [(PlanId::Class1, 1), (PlanId::Class2, 31)] {
-            let mut p = Progress {
-                day: combined_day,
-                ..Progress::default()
-            };
-            let task = PLAN.days[combined_day - 1].tasks[0].clone();
-            p.active = Some(task.id.clone());
-            let strokes = vec![vec![[0.2, 0.3], [0.4, 0.5]]];
-            p.pencil.insert(task.id.clone(), strokes.clone());
-            p.advance(&task);
-            let combined_active = p.active.clone();
-            p.switch_plan(id);
-            assert!(p.completed.contains(&task.id));
-            assert_eq!(p.pencil[&task.id], strokes);
-            let other = p.plan().days[0]
-                .tasks
-                .iter()
-                .find(|t| t.id != task.id)
-                .unwrap()
-                .clone();
-            p.active = Some(other.id.clone());
-            p.paused = true;
-            state::save_local(&path, &p).unwrap();
-            p = load(&path).unwrap();
-            assert_eq!(p.selected_plan, id);
-            assert_eq!(p.active.as_ref(), Some(&other.id));
-            assert!(p.paused);
-            p.advance(&other);
-            p.switch_plan(PlanId::Combined);
-            assert_eq!(p.day, combined_day);
-            assert_eq!(p.active, combined_active);
-            assert!(p.completed.contains(&other.id));
-            assert_eq!(p.completed.len(), 2);
-            p.retry(&task);
-            p.advance(&task);
-            assert_eq!(p.completed.len(), 2);
-            p.switch_plan(PlanId::Class2);
-            let day = CLASS2
-                .days
-                .iter()
-                .find(|d| !d.tasks.iter().any(|t| t.subject == "basic"))
-                .unwrap();
-            p.day = day.number;
-            for t in &day.tasks {
-                p.advance(t);
-            }
-            assert!(p.day_complete(day));
-        }
+    fn shared_locations_completion_and_reading_survive_restart() {
+        let dir = tempfile::tempdir().unwrap(); let path = dir.path().join("daily.json");
+        let mut p = Progress::default();
+        let task = PLAN.days[0].tasks.iter().find(|t| is_reading(t)).unwrap();
+        assert!(p.lesson_input(task, Input::ReadDone, Language::English));
+        assert!(p.completed.contains(&task.id));
+        p.switch_plan(PlanId::Class1); assert!(p.completed.contains(&task.id));
+        p.day = 2; p.paused = true;
+        state::save_local(&path, &p).unwrap();
+        let mut p = load(&path).unwrap(); assert_eq!(p.day, 2); assert!(p.paused);
+        p.switch_plan(PlanId::Combined); assert!(p.completed.contains(&task.id));
+        assert_eq!(p.day,1); assert!(!p.paused);
+        p.retry(task); p.lesson_input(task, Input::ReadDone, Language::English);
+        assert_eq!(p.completed.len(), 1);
+        assert!(p.lessons.evidence.attempts.values().all(|a| a.correct.is_none()));
     }
 
     #[test]
-    fn legacy_migration_and_invalid_bookmark_preservation() {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("daily-exercises.json");
-        let task = &PLAN.days[35].tasks[0];
-        let mut p = Progress {
-            day: 36,
-            active: Some(task.id.clone()),
-            paused: true,
-            ..Progress::default()
-        };
-        p.completed.insert(task.id.clone());
-        p.worksheets
-            .insert(task.id.clone(), worksheets::Draft::default());
-        let mut legacy = serde_json::to_value(&p).unwrap();
-        legacy["version"] = 1.into();
-        legacy.as_object_mut().unwrap().remove("selected_plan");
-        legacy.as_object_mut().unwrap().remove("locations");
-        let bytes = serde_json::to_vec(&legacy).unwrap();
-        std::fs::write(&path, &bytes).unwrap();
-        let mut loaded = load(&path).unwrap();
-        assert_eq!(loaded.version, VERSION);
-        assert_eq!(loaded.selected_plan, PlanId::Combined);
-        assert_eq!(loaded.day, 36);
-        assert!(loaded.paused);
-        assert_eq!(loaded.active, p.active);
-        assert_eq!(loaded.completed, p.completed);
-        assert!(loaded.worksheets.contains_key(&task.id));
-        assert_eq!(std::fs::read(&path).unwrap(), bytes);
-        loaded.locations.insert(
-            PlanId::Class1,
-            Location {
-                day: 31,
-                active: None,
-                paused: false,
-            },
-        );
-        state::save_local(&path, &loaded).unwrap();
-        let invalid = std::fs::read(&path).unwrap();
-        assert!(load(&path).is_err());
-        assert_eq!(std::fs::read(&path).unwrap(), invalid);
+    fn legacy_migration_preserves_original_and_archives_class2() {
+        for version in [1, 2] { for selected in [PlanId::Combined, PlanId::Class1, PlanId::Class2] {
+            let dir = tempfile::tempdir().unwrap(); let path = dir.path().join("daily.json");
+            let task = &PLAN.days[17].tasks[0];
+            let mut p = Progress::default(); p.version = version; p.selected_plan = selected;
+            p.active = Some(task.id.clone()); p.day = 1; p.paused = true;
+            p.completed.insert(task.id.clone()); p.completed.insert("lesson/en/en2-old/0/read".into());
+            p.pencil.insert("legacy-ink".into(), vec![vec![[0.1, 0.2]]]);
+            state::save_local(&path, &p).unwrap(); let bytes = std::fs::read(&path).unwrap();
+            let q = load(&path).unwrap();
+            assert_eq!(q.version, VERSION); assert_eq!(q.selected_plan, if version == 2 && selected == PlanId::Class1 { PlanId::Class1 } else { PlanId::Combined });
+            assert_eq!(q.active, p.active); assert!(q.paused); assert!(q.completed.contains(&task.id));
+            assert!(!q.completed.contains("lesson/en/en2-old/0/read")); assert_eq!(q.pencil, p.pencil);
+            assert!(q.legacy.as_ref().unwrap()["completed"].as_array().unwrap().len() == 2);
+            assert_eq!(std::fs::read(path.with_extension(format!("v{version}.backup.json"))).unwrap(), bytes);
+            assert_eq!(load(&path).unwrap().active, q.active);
+        } }
     }
 
     #[test]
-    fn complete_subject_only_coverage_and_stable_ids() {
-        assert_eq!(PLAN.version, VERSION);
-        assert_eq!(PLAN.days.len(), 60);
-        let mut ids = BTreeSet::new();
-        let mut lessons = BTreeSet::new();
-        let mut sheets = BTreeSet::new();
-        let mut pencil = Vec::new();
-        let mut last_lesson: BTreeMap<(String, u8), (usize, usize)> = BTreeMap::new();
-        for day in &PLAN.days {
-            for subject in SUBJECTS {
-                assert!(
-                    day.tasks.iter().any(|t| t.subject == subject),
-                    "day {} missing {subject}",
-                    day.number
-                );
-            }
-            let basic_count = day.tasks.iter().filter(|t| t.subject == "basic").count();
-            assert!((1..=2).contains(&basic_count));
-            for task in &day.tasks {
-                assert!(ids.insert(task.id.clone()), "duplicate {}", task.id);
-                assert!(SUBJECTS.contains(&task.subject.as_str()));
-                assert_eq!(task.grade, if day.number <= 30 { 1 } else { 2 });
-                match &task.source {
-                    Source::Lesson {
-                        topic: id,
-                        index,
-                        recall,
-                    } => {
-                        let topic = topic(&task.subject, id, Language::Hindi);
-                        let list = content::BUNDLED
-                            .iter()
-                            .find(|s| s.id == task.subject)
-                            .unwrap();
-                        let mut topics: Vec<_> = list
-                            .topics
-                            .iter()
-                            .filter(|t| t.grade == task.grade)
-                            .collect();
-                        topics.sort_by_key(|t| curriculum::order(&task.subject, t));
-                        let order = topics.iter().position(|t| t.id == *id).unwrap();
-                        let step = if *recall {
-                            topic.exercises.len() + index
-                        } else {
-                            *index
-                        };
-                        let previous =
-                            last_lesson.insert((task.subject.clone(), task.grade), (order, step));
-                        if let Some(previous) = previous {
-                            assert!(previous < (order, step));
-                        }
-                        if *recall {
-                            assert!(topic.recall[*index].valid());
-                        } else if matches!(topic.exercises[*index].kind, Kind::Revise(..)) {
-                            assert!(day.tasks.iter().any(|t|matches!(&t.source,Source::Lesson{topic:other,index:before,recall:false} if other==id && *before+1==*index)));
-                        }
-                        assert!(lessons.insert((
-                            task.subject.clone(),
-                            id.clone(),
-                            *recall,
-                            *index
-                        )));
-                    }
-                    Source::Worksheet { sheet, index } => {
-                        let s = worksheets::SHEETS.iter().find(|s| &s.id == sheet).unwrap();
-                        assert!(*index < s.tasks.len());
-                        assert_eq!(s.subject, task.subject);
-                        assert!(sheets.insert((sheet.clone(), *index)));
-                    }
-                    Source::Basic { index } => pencil.push(*index),
-                }
-            }
-        }
-        for s in content::BUNDLED.iter() {
-            for t in &s.topics {
-                for index in 0..t.exercises.len() {
-                    assert!(lessons.remove(&(s.id.clone(), t.id.clone(), false, index)));
-                }
-                for index in 0..t.recall.len() {
-                    assert!(lessons.remove(&(s.id.clone(), t.id.clone(), true, index)));
-                }
-            }
-        }
-        assert!(lessons.is_empty());
-        for s in worksheets::SHEETS.iter() {
-            for index in 0..s.tasks.len() {
-                assert!(sheets.remove(&(s.id.clone(), index)));
-            }
-        }
-        assert!(sheets.is_empty());
-        assert_eq!(basic::SHEETS.len(), 68);
-        assert_eq!(pencil, (0..68).collect::<Vec<_>>());
-        assert_eq!(
-            serde_json::to_string(&*PLAN).unwrap(),
-            serde_json::to_string(&build_manifest()).unwrap()
-        );
+    fn failed_migration_or_unsupported_version_never_replaces_original() {
+        let dir=tempfile::tempdir().unwrap(); let path=dir.path().join("daily.json");
+        let mut p=Progress::default(); p.version=2;
+        state::save_local(&path,&p).unwrap(); let original=std::fs::read(&path).unwrap();
+        std::fs::write(path.with_extension("v2.backup.json"),b"older backup").unwrap();
+        assert!(load(&path).is_err()); assert_eq!(std::fs::read(&path).unwrap(),original);
+        p.version=99; state::save_local(&path,&p).unwrap(); let original=std::fs::read(&path).unwrap();
+        assert!(load(&path).is_err()); assert_eq!(std::fs::read(&path).unwrap(),original);
+        assert!(!path.with_extension("v99.backup.json").exists());
     }
 
     #[test]

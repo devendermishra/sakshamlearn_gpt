@@ -66,7 +66,7 @@ const back=async page=>page.locator('header > button').first().click();
   assert.ok(Math.abs(stats.height-16*96/25.4)<1,'calibrated English guide height');
  }
  await run(profile,async page=>{
-  await page.locator('[data-subject="en"]').click();await button(page,'Class 1').click();
+  await page.locator('[data-subject="en"]').click();
   await page.getByRole('button',{name:/Tracing Practice/}).click();await button(page,'Capital letters A–Z').click();
   await page.locator('.tracing-practice select').selectOption({label:'M'});
   for(const size of [{width:1280,height:800},{width:800,height:600}]) {
@@ -89,7 +89,7 @@ const back=async page=>page.locator('header > button').first().click();
   await fullRow(page,'#trace-ink');
   await page.screenshot({path:path.join(output,'alphabet-lesson-full-row.png'),fullPage:true});
   await back(page);await back(page);await back(page);
-  await page.locator('[data-subject="hi"]').click();await button(page,'कक्षा 1').click();await button(page,'स्वर').click();
+  await page.locator('[data-subject="hi"]').click();await button(page,'स्वर').click();
   await page.locator('.letter-picker').getByRole('button',{name:'अ',exact:true}).click();
   await page.locator('#trace-ink .ink-example canvas').waitFor();
   const layout=await page.locator('#trace-ink').evaluate(el=>{
@@ -105,7 +105,7 @@ const back=async page=>page.locator('header > button').first().click();
   await page.screenshot({path:path.join(output,'sample-without-unused-cell.png'),fullPage:true});
  });
  await run(profile,async page=>{
-  await page.locator('[data-subject="en"]').click();await button(page,'Class 1').click();
+  await page.locator('[data-subject="en"]').click();
   await page.getByRole('button',{name:/Tracing Practice/}).click();await button(page,'Capital letters A–Z').click();
   await page.locator('.tracing-practice select').selectOption({label:'M'});await fullRow(page,'#practice-trace-ink');
   assert.equal((JSON.parse(await fs.readFile(file,'utf8')))[1].length,2);

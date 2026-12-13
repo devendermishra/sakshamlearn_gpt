@@ -1,0 +1,2648 @@
+[
+  {
+    "id": "math1-book-01",
+    "title": "Finding the Furry Cat!",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "concept-1",
+        "kind": {
+          "Choice": {
+            "prompt": "A cat is below a table. Where is it?",
+            "options": [
+              "Under the table",
+              "On the table",
+              "Inside a bag",
+              "Above the tree"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "concept-2",
+        "kind": {
+          "Choice": {
+            "prompt": "A ball is inside a box. Where is it?",
+            "options": [
+              "Outside",
+              "Above",
+              "Behind",
+              "Inside"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "concept-3",
+        "kind": {
+          "Choice": {
+            "prompt": "A bag has 2 books and 5 pencils. Which are more?",
+            "options": [
+              "Both equal",
+              "Neither",
+              "Pencils",
+              "Books"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "concept-4",
+        "kind": {
+          "Choice": {
+            "prompt": "Ria stands between Ali and Mina. Who is in the middle?",
+            "options": [
+              "Nobody",
+              "Ria",
+              "Ali",
+              "Mina"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Write your answer: A cat is below a table. Where is it?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Write your answer: A ball is inside a box. Where is it?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Write your answer: A bag has 2 books and 5 pencils. Which are more?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Write your answer: Ria stands between Ali and Mina. Who is in the middle?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-1",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: A bag has 2 books and 5 pencils. Which are more?",
+            2,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-2",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: Ria stands between Ali and Mina. Who is in the middle?",
+            2,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "A cat is below a table. Where is it?",
+        "options": [
+          "Under the table",
+          "On the table",
+          "Inside a bag",
+          "Above the tree"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "A ball is inside a box. Where is it?",
+        "options": [
+          "Outside",
+          "Above",
+          "Behind",
+          "Inside"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "A bag has 2 books and 5 pencils. Which are more?",
+        "options": [
+          "Both equal",
+          "Neither",
+          "Pencils",
+          "Books"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Ria stands between Ali and Mina. Who is in the middle?",
+        "options": [
+          "Nobody",
+          "Ria",
+          "Ali",
+          "Mina"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-02",
+    "title": "What is Long? What is Round?",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "concept-1",
+        "kind": {
+          "Choice": {
+            "prompt": "Which object can roll in every direction?",
+            "options": [
+              "A ball",
+              "A book",
+              "A brick",
+              "A box"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "concept-2",
+        "kind": {
+          "Choice": {
+            "prompt": "How many sides does a triangle have?",
+            "options": [
+              "2",
+              "4",
+              "5",
+              "3"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "concept-3",
+        "kind": {
+          "Choice": {
+            "prompt": "Which shape has no corners?",
+            "options": [
+              "Triangle",
+              "Rectangle",
+              "Circle",
+              "Square"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "concept-4",
+        "kind": {
+          "Choice": {
+            "prompt": "How many corners does a square have?",
+            "options": [
+              "3",
+              "4",
+              "1",
+              "2"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Write your answer: Which object can roll in every direction?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Write your answer: How many sides does a triangle have?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Write your answer: Which shape has no corners?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Write your answer: How many corners does a square have?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-1",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: Which shape has no corners?",
+            2,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-2",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: How many corners does a square have?",
+            2,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Which object can roll in every direction?",
+        "options": [
+          "A ball",
+          "A book",
+          "A brick",
+          "A box"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "How many sides does a triangle have?",
+        "options": [
+          "2",
+          "4",
+          "5",
+          "3"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Which shape has no corners?",
+        "options": [
+          "Triangle",
+          "Rectangle",
+          "Circle",
+          "Square"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "How many corners does a square have?",
+        "options": [
+          "3",
+          "4",
+          "1",
+          "2"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-03",
+    "title": "Mango Treat",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "practice-01",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "4"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-02",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ",
+            "options": [
+              "3",
+              "4",
+              "5",
+              "2"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-03",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ● ",
+            "options": [
+              "5",
+              "6",
+              "3",
+              "4"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-04",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ● ● ",
+            "options": [
+              "7",
+              "4",
+              "5",
+              "6"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-05",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ● ● ● ",
+            "options": [
+              "5",
+              "6",
+              "7",
+              "8"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-06",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ● ● ● ● ",
+            "options": [
+              "7",
+              "8",
+              "9",
+              "6"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-07",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ● ● ● ● ● ",
+            "options": [
+              "9",
+              "10",
+              "7",
+              "8"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-08",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ● ● ● ● ● ● ",
+            "options": [
+              "11",
+              "8",
+              "9",
+              "10"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-09",
+        "kind": {
+          "Choice": {
+            "prompt": "Count: ● ● ● ● ● ● ● ● ● ",
+            "options": [
+              "9",
+              "10",
+              "11",
+              "12"
+            ],
+            "answer": 0
+          }
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Count: ● ",
+        "options": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Count: ● ● ",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "2"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Count: ● ● ● ",
+        "options": [
+          "5",
+          "6",
+          "3",
+          "4"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Count: ● ● ● ● ",
+        "options": [
+          "7",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-04",
+    "title": "Making 10",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "practice-01",
+        "kind": {
+          "Choice": {
+            "prompt": "0 + __ = 10",
+            "options": [
+              "10",
+              "11",
+              "12",
+              "13"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-02",
+        "kind": {
+          "Choice": {
+            "prompt": "1 + __ = 10",
+            "options": [
+              "10",
+              "11",
+              "12",
+              "9"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-03",
+        "kind": {
+          "Choice": {
+            "prompt": "2 + __ = 10",
+            "options": [
+              "10",
+              "11",
+              "8",
+              "9"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-04",
+        "kind": {
+          "Choice": {
+            "prompt": "3 + __ = 10",
+            "options": [
+              "10",
+              "7",
+              "8",
+              "9"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-05",
+        "kind": {
+          "Choice": {
+            "prompt": "4 + __ = 10",
+            "options": [
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-06",
+        "kind": {
+          "Choice": {
+            "prompt": "5 + __ = 10",
+            "options": [
+              "6",
+              "7",
+              "8",
+              "5"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-07",
+        "kind": {
+          "Choice": {
+            "prompt": "6 + __ = 10",
+            "options": [
+              "6",
+              "7",
+              "4",
+              "5"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-08",
+        "kind": {
+          "Choice": {
+            "prompt": "7 + __ = 10",
+            "options": [
+              "6",
+              "3",
+              "4",
+              "5"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-09",
+        "kind": {
+          "Choice": {
+            "prompt": "8 + __ = 10",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "5"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-10",
+        "kind": {
+          "Choice": {
+            "prompt": "9 + __ = 10",
+            "options": [
+              "2",
+              "3",
+              "4",
+              "1"
+            ],
+            "answer": 3
+          }
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "0 + __ = 10",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "13"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "1 + __ = 10",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "9"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "2 + __ = 10",
+        "options": [
+          "10",
+          "11",
+          "8",
+          "9"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "3 + __ = 10",
+        "options": [
+          "10",
+          "7",
+          "8",
+          "9"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-05",
+    "title": "How Many?",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "practice-01",
+        "kind": {
+          "Choice": {
+            "prompt": "3 + 1 = ?",
+            "options": [
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-02",
+        "kind": {
+          "Choice": {
+            "prompt": "4 − 2 = ?",
+            "options": [
+              "3",
+              "4",
+              "5",
+              "2"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-03",
+        "kind": {
+          "Choice": {
+            "prompt": "5 + 3 = ?",
+            "options": [
+              "10",
+              "11",
+              "8",
+              "9"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-04",
+        "kind": {
+          "Choice": {
+            "prompt": "6 − 1 = ?",
+            "options": [
+              "8",
+              "5",
+              "6",
+              "7"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-05",
+        "kind": {
+          "Choice": {
+            "prompt": "7 + 2 = ?",
+            "options": [
+              "9",
+              "10",
+              "11",
+              "12"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-06",
+        "kind": {
+          "Choice": {
+            "prompt": "3 − 3 = ?",
+            "options": [
+              "1",
+              "2",
+              "3",
+              "0"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-07",
+        "kind": {
+          "Choice": {
+            "prompt": "4 + 1 = ?",
+            "options": [
+              "7",
+              "8",
+              "5",
+              "6"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-08",
+        "kind": {
+          "Choice": {
+            "prompt": "5 − 2 = ?",
+            "options": [
+              "6",
+              "3",
+              "4",
+              "5"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-09",
+        "kind": {
+          "Choice": {
+            "prompt": "6 + 3 = ?",
+            "options": [
+              "9",
+              "10",
+              "11",
+              "12"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-10",
+        "kind": {
+          "Choice": {
+            "prompt": "7 − 1 = ?",
+            "options": [
+              "7",
+              "8",
+              "9",
+              "6"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-11",
+        "kind": {
+          "Choice": {
+            "prompt": "3 + 2 = ?",
+            "options": [
+              "7",
+              "8",
+              "5",
+              "6"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-12",
+        "kind": {
+          "Choice": {
+            "prompt": "4 − 3 = ?",
+            "options": [
+              "4",
+              "1",
+              "2",
+              "3"
+            ],
+            "answer": 1
+          }
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "3 + 1 = ?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "4 − 2 = ?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "2"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "5 + 3 = ?",
+        "options": [
+          "10",
+          "11",
+          "8",
+          "9"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "6 − 1 = ?",
+        "options": [
+          "8",
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-06",
+    "title": "Vegetable Farm",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "practice-01",
+        "kind": {
+          "Choice": {
+            "prompt": "10 + 1 = ?",
+            "options": [
+              "11",
+              "12",
+              "13",
+              "14"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-02",
+        "kind": {
+          "Choice": {
+            "prompt": "11 − 2 = ?",
+            "options": [
+              "10",
+              "11",
+              "12",
+              "9"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-03",
+        "kind": {
+          "Choice": {
+            "prompt": "12 + 3 = ?",
+            "options": [
+              "17",
+              "18",
+              "15",
+              "16"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-04",
+        "kind": {
+          "Choice": {
+            "prompt": "13 − 4 = ?",
+            "options": [
+              "12",
+              "9",
+              "10",
+              "11"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-05",
+        "kind": {
+          "Choice": {
+            "prompt": "14 + 1 = ?",
+            "options": [
+              "15",
+              "16",
+              "17",
+              "18"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-06",
+        "kind": {
+          "Choice": {
+            "prompt": "15 − 2 = ?",
+            "options": [
+              "14",
+              "15",
+              "16",
+              "13"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-07",
+        "kind": {
+          "Choice": {
+            "prompt": "16 + 3 = ?",
+            "options": [
+              "21",
+              "22",
+              "19",
+              "20"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-08",
+        "kind": {
+          "Choice": {
+            "prompt": "10 − 4 = ?",
+            "options": [
+              "9",
+              "6",
+              "7",
+              "8"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-09",
+        "kind": {
+          "Choice": {
+            "prompt": "11 + 1 = ?",
+            "options": [
+              "12",
+              "13",
+              "14",
+              "15"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-10",
+        "kind": {
+          "Choice": {
+            "prompt": "12 − 2 = ?",
+            "options": [
+              "11",
+              "12",
+              "13",
+              "10"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-11",
+        "kind": {
+          "Choice": {
+            "prompt": "13 + 3 = ?",
+            "options": [
+              "18",
+              "19",
+              "16",
+              "17"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-12",
+        "kind": {
+          "Choice": {
+            "prompt": "14 − 4 = ?",
+            "options": [
+              "13",
+              "10",
+              "11",
+              "12"
+            ],
+            "answer": 1
+          }
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "10 + 1 = ?",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "11 − 2 = ?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "9"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "12 + 3 = ?",
+        "options": [
+          "17",
+          "18",
+          "15",
+          "16"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "13 − 4 = ?",
+        "options": [
+          "12",
+          "9",
+          "10",
+          "11"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-07",
+    "title": "Lina’s Family",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "concept-1",
+        "kind": {
+          "Choice": {
+            "prompt": "A pencil is 5 blocks long and a spoon is 3 blocks long. Which is longer?",
+            "options": [
+              "Pencil",
+              "Spoon",
+              "Both equal",
+              "Cannot tell"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "concept-2",
+        "kind": {
+          "Choice": {
+            "prompt": "A jug holds 4 cups and a bottle holds 2 cups. Which holds more?",
+            "options": [
+              "Bottle",
+              "Both equal",
+              "Neither",
+              "Jug"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "concept-3",
+        "kind": {
+          "Choice": {
+            "prompt": "A bag weighs 6 blocks and a toy weighs 2 blocks. Which is heavier?",
+            "options": [
+              "Both equal",
+              "Neither",
+              "Bag",
+              "Toy"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "concept-4",
+        "kind": {
+          "Choice": {
+            "prompt": "Which is the shortest: 2, 4, 6 or 8 handspans?",
+            "options": [
+              "8",
+              "2",
+              "4",
+              "6"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Write your answer: A pencil is 5 blocks long and a spoon is 3 blocks long. Which is longer?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Write your answer: A jug holds 4 cups and a bottle holds 2 cups. Which holds more?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Write your answer: A bag weighs 6 blocks and a toy weighs 2 blocks. Which is heavier?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Write your answer: Which is the shortest: 2, 4, 6 or 8 handspans?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-1",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: A bag weighs 6 blocks and a toy weighs 2 blocks. Which is heavier?",
+            2,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-2",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: Which is the shortest: 2, 4, 6 or 8 handspans?",
+            2,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "A pencil is 5 blocks long and a spoon is 3 blocks long. Which is longer?",
+        "options": [
+          "Pencil",
+          "Spoon",
+          "Both equal",
+          "Cannot tell"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "A jug holds 4 cups and a bottle holds 2 cups. Which holds more?",
+        "options": [
+          "Bottle",
+          "Both equal",
+          "Neither",
+          "Jug"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "A bag weighs 6 blocks and a toy weighs 2 blocks. Which is heavier?",
+        "options": [
+          "Both equal",
+          "Neither",
+          "Bag",
+          "Toy"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Which is the shortest: 2, 4, 6 or 8 handspans?",
+        "options": [
+          "8",
+          "2",
+          "4",
+          "6"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-08",
+    "title": "Fun with Numbers",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "practice-01",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 21?",
+            "options": [
+              "22",
+              "23",
+              "24",
+              "25"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-02",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 27?",
+            "options": [
+              "29",
+              "30",
+              "31",
+              "28"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-03",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 33?",
+            "options": [
+              "36",
+              "37",
+              "34",
+              "35"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-04",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 39?",
+            "options": [
+              "43",
+              "40",
+              "41",
+              "42"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-05",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 45?",
+            "options": [
+              "46",
+              "47",
+              "48",
+              "49"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-06",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 51?",
+            "options": [
+              "53",
+              "54",
+              "55",
+              "52"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-07",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 57?",
+            "options": [
+              "60",
+              "61",
+              "58",
+              "59"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-08",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 63?",
+            "options": [
+              "67",
+              "64",
+              "65",
+              "66"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-09",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 69?",
+            "options": [
+              "70",
+              "71",
+              "72",
+              "73"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-10",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 75?",
+            "options": [
+              "77",
+              "78",
+              "79",
+              "76"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-11",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 81?",
+            "options": [
+              "84",
+              "85",
+              "82",
+              "83"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-12",
+        "kind": {
+          "Choice": {
+            "prompt": "What comes after 87?",
+            "options": [
+              "91",
+              "88",
+              "89",
+              "90"
+            ],
+            "answer": 1
+          }
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What comes after 21?",
+        "options": [
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What comes after 27?",
+        "options": [
+          "29",
+          "30",
+          "31",
+          "28"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What comes after 33?",
+        "options": [
+          "36",
+          "37",
+          "34",
+          "35"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "What comes after 39?",
+        "options": [
+          "43",
+          "40",
+          "41",
+          "42"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-09",
+    "title": "Utsav",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "concept-1",
+        "kind": {
+          "Choice": {
+            "prompt": "Red, blue, red, blue, __. What comes next?",
+            "options": [
+              "Red",
+              "Blue",
+              "Green",
+              "Yellow"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "concept-2",
+        "kind": {
+          "Choice": {
+            "prompt": "2, 4, 6, __. What comes next?",
+            "options": [
+              "5",
+              "7",
+              "9",
+              "8"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "concept-3",
+        "kind": {
+          "Choice": {
+            "prompt": "Circle, square, triangle, circle, square, __.",
+            "options": [
+              "Square",
+              "Rectangle",
+              "Triangle",
+              "Circle"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "concept-4",
+        "kind": {
+          "Choice": {
+            "prompt": "Clap, tap, tap, clap, tap, __.",
+            "options": [
+              "Stop",
+              "Tap",
+              "Clap",
+              "Jump"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Write your answer: Red, blue, red, blue, __. What comes next?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Write your answer: 2, 4, 6, __. What comes next?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Write your answer: Circle, square, triangle, circle, square, __.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Write your answer: Clap, tap, tap, clap, tap, __.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-1",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: Circle, square, triangle, circle, square, __.",
+            2,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-2",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: Clap, tap, tap, clap, tap, __.",
+            2,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Red, blue, red, blue, __. What comes next?",
+        "options": [
+          "Red",
+          "Blue",
+          "Green",
+          "Yellow"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "2, 4, 6, __. What comes next?",
+        "options": [
+          "5",
+          "7",
+          "9",
+          "8"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Circle, square, triangle, circle, square, __.",
+        "options": [
+          "Square",
+          "Rectangle",
+          "Triangle",
+          "Circle"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Clap, tap, tap, clap, tap, __.",
+        "options": [
+          "Stop",
+          "Tap",
+          "Clap",
+          "Jump"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-10",
+    "title": "How do I Spend my Day?",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "concept-1",
+        "kind": {
+          "Choice": {
+            "prompt": "Which meal do we usually eat in the morning?",
+            "options": [
+              "Breakfast",
+              "Lunch",
+              "Dinner",
+              "Midnight snack"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "concept-2",
+        "kind": {
+          "Choice": {
+            "prompt": "Monday is followed by which day?",
+            "options": [
+              "Sunday",
+              "Friday",
+              "Saturday",
+              "Tuesday"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "concept-3",
+        "kind": {
+          "Choice": {
+            "prompt": "Which takes longer: blinking or sleeping all night?",
+            "options": [
+              "Both equal",
+              "Neither",
+              "Sleeping all night",
+              "Blinking"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "concept-4",
+        "kind": {
+          "Choice": {
+            "prompt": "What should come before eating food?",
+            "options": [
+              "Pack leftovers",
+              "Wash hands",
+              "Wash the plate after eating",
+              "Go to sleep"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Write your answer: Which meal do we usually eat in the morning?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Write your answer: Monday is followed by which day?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Write your answer: Which takes longer: blinking or sleeping all night?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Write your answer: What should come before eating food?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-1",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: Which takes longer: blinking or sleeping all night?",
+            2,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-2",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: What should come before eating food?",
+            2,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Which meal do we usually eat in the morning?",
+        "options": [
+          "Breakfast",
+          "Lunch",
+          "Dinner",
+          "Midnight snack"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Monday is followed by which day?",
+        "options": [
+          "Sunday",
+          "Friday",
+          "Saturday",
+          "Tuesday"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Which takes longer: blinking or sleeping all night?",
+        "options": [
+          "Both equal",
+          "Neither",
+          "Sleeping all night",
+          "Blinking"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "What should come before eating food?",
+        "options": [
+          "Pack leftovers",
+          "Wash hands",
+          "Wash the plate after eating",
+          "Go to sleep"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-11",
+    "title": "How Many Times?",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "practice-01",
+        "kind": {
+          "Choice": {
+            "prompt": "2 groups of 2 balls. How many balls?",
+            "options": [
+              "4",
+              "5",
+              "6",
+              "7"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-02",
+        "kind": {
+          "Choice": {
+            "prompt": "3 groups of 3 balls. How many balls?",
+            "options": [
+              "10",
+              "11",
+              "12",
+              "9"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-03",
+        "kind": {
+          "Choice": {
+            "prompt": "4 groups of 4 balls. How many balls?",
+            "options": [
+              "18",
+              "19",
+              "16",
+              "17"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-04",
+        "kind": {
+          "Choice": {
+            "prompt": "5 groups of 2 balls. How many balls?",
+            "options": [
+              "13",
+              "10",
+              "11",
+              "12"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-05",
+        "kind": {
+          "Choice": {
+            "prompt": "2 groups of 3 balls. How many balls?",
+            "options": [
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-06",
+        "kind": {
+          "Choice": {
+            "prompt": "3 groups of 4 balls. How many balls?",
+            "options": [
+              "13",
+              "14",
+              "15",
+              "12"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-07",
+        "kind": {
+          "Choice": {
+            "prompt": "4 groups of 2 balls. How many balls?",
+            "options": [
+              "10",
+              "11",
+              "8",
+              "9"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-08",
+        "kind": {
+          "Choice": {
+            "prompt": "5 groups of 3 balls. How many balls?",
+            "options": [
+              "18",
+              "15",
+              "16",
+              "17"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-09",
+        "kind": {
+          "Choice": {
+            "prompt": "2 groups of 4 balls. How many balls?",
+            "options": [
+              "8",
+              "9",
+              "10",
+              "11"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-10",
+        "kind": {
+          "Choice": {
+            "prompt": "3 groups of 2 balls. How many balls?",
+            "options": [
+              "7",
+              "8",
+              "9",
+              "6"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-11",
+        "kind": {
+          "Choice": {
+            "prompt": "4 groups of 3 balls. How many balls?",
+            "options": [
+              "14",
+              "15",
+              "12",
+              "13"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-12",
+        "kind": {
+          "Choice": {
+            "prompt": "5 groups of 4 balls. How many balls?",
+            "options": [
+              "23",
+              "20",
+              "21",
+              "22"
+            ],
+            "answer": 1
+          }
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "2 groups of 2 balls. How many balls?",
+        "options": [
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "3 groups of 3 balls. How many balls?",
+        "options": [
+          "10",
+          "11",
+          "12",
+          "9"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "4 groups of 4 balls. How many balls?",
+        "options": [
+          "18",
+          "19",
+          "16",
+          "17"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "5 groups of 2 balls. How many balls?",
+        "options": [
+          "13",
+          "10",
+          "11",
+          "12"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-12",
+    "title": "How Much Can We Spend?",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "practice-01",
+        "kind": {
+          "Choice": {
+            "prompt": "₹1 and ₹2. How many rupees altogether?",
+            "options": [
+              "3",
+              "4",
+              "5",
+              "6"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-02",
+        "kind": {
+          "Choice": {
+            "prompt": "₹2 and ₹5. How many rupees altogether?",
+            "options": [
+              "8",
+              "9",
+              "10",
+              "7"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-03",
+        "kind": {
+          "Choice": {
+            "prompt": "₹5 and ₹10. How many rupees altogether?",
+            "options": [
+              "17",
+              "18",
+              "15",
+              "16"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-04",
+        "kind": {
+          "Choice": {
+            "prompt": "₹10 and ₹2. How many rupees altogether?",
+            "options": [
+              "15",
+              "12",
+              "13",
+              "14"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-05",
+        "kind": {
+          "Choice": {
+            "prompt": "₹1 and ₹5. How many rupees altogether?",
+            "options": [
+              "6",
+              "7",
+              "8",
+              "9"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-06",
+        "kind": {
+          "Choice": {
+            "prompt": "₹2 and ₹10. How many rupees altogether?",
+            "options": [
+              "13",
+              "14",
+              "15",
+              "12"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-07",
+        "kind": {
+          "Choice": {
+            "prompt": "₹5 and ₹2. How many rupees altogether?",
+            "options": [
+              "9",
+              "10",
+              "7",
+              "8"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-08",
+        "kind": {
+          "Choice": {
+            "prompt": "₹10 and ₹5. How many rupees altogether?",
+            "options": [
+              "18",
+              "15",
+              "16",
+              "17"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practice-09",
+        "kind": {
+          "Choice": {
+            "prompt": "₹1 and ₹10. How many rupees altogether?",
+            "options": [
+              "11",
+              "12",
+              "13",
+              "14"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "practice-10",
+        "kind": {
+          "Choice": {
+            "prompt": "₹2 and ₹2. How many rupees altogether?",
+            "options": [
+              "5",
+              "6",
+              "7",
+              "4"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practice-11",
+        "kind": {
+          "Choice": {
+            "prompt": "₹5 and ₹5. How many rupees altogether?",
+            "options": [
+              "12",
+              "13",
+              "10",
+              "11"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "practice-12",
+        "kind": {
+          "Choice": {
+            "prompt": "₹10 and ₹10. How many rupees altogether?",
+            "options": [
+              "23",
+              "20",
+              "21",
+              "22"
+            ],
+            "answer": 1
+          }
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "₹1 and ₹2. How many rupees altogether?",
+        "options": [
+          "3",
+          "4",
+          "5",
+          "6"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "₹2 and ₹5. How many rupees altogether?",
+        "options": [
+          "8",
+          "9",
+          "10",
+          "7"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "₹5 and ₹10. How many rupees altogether?",
+        "options": [
+          "17",
+          "18",
+          "15",
+          "16"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "₹10 and ₹2. How many rupees altogether?",
+        "options": [
+          "15",
+          "12",
+          "13",
+          "14"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "math1-book-13",
+    "title": "So Many Toys",
+    "grade": 1,
+    "group": {
+      "id": "book-math",
+      "title": "Textbook practice",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "concept-1",
+        "kind": {
+          "Choice": {
+            "prompt": "There are 3 dolls and 5 cars. Which group has fewer toys?",
+            "options": [
+              "Dolls",
+              "Cars",
+              "Both equal",
+              "Neither"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "concept-2",
+        "kind": {
+          "Choice": {
+            "prompt": "A chart shows 4 red balls and 2 blue balls. How many balls in all?",
+            "options": [
+              "2",
+              "4",
+              "8",
+              "6"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "concept-3",
+        "kind": {
+          "Choice": {
+            "prompt": "There are 2 bears, 5 cars and 3 dolls. Which toy is most numerous?",
+            "options": [
+              "Dolls",
+              "All equal",
+              "Cars",
+              "Bears"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "concept-4",
+        "kind": {
+          "Choice": {
+            "prompt": "4 children choose mango and 3 choose banana. How many children chose a fruit?",
+            "options": [
+              "8",
+              "7",
+              "1",
+              "4"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Write your answer: There are 3 dolls and 5 cars. Which group has fewer toys?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Write your answer: A chart shows 4 red balls and 2 blue balls. How many balls in all?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Write your answer: There are 2 bears, 5 cars and 3 dolls. Which toy is most numerous?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Write your answer: 4 children choose mango and 3 choose banana. How many children chose a fruit?",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-1",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: There are 2 bears, 5 cars and 3 dolls. Which toy is most numerous?",
+            2,
+            null
+          ]
+        }
+      },
+      {
+        "id": "explain-2",
+        "kind": {
+          "Compose": [
+            "Draw or write how you know: 4 children choose mango and 3 choose banana. How many children chose a fruit?",
+            2,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "There are 3 dolls and 5 cars. Which group has fewer toys?",
+        "options": [
+          "Dolls",
+          "Cars",
+          "Both equal",
+          "Neither"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "A chart shows 4 red balls and 2 blue balls. How many balls in all?",
+        "options": [
+          "2",
+          "4",
+          "8",
+          "6"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "There are 2 bears, 5 cars and 3 dolls. Which toy is most numerous?",
+        "options": [
+          "Dolls",
+          "All equal",
+          "Cars",
+          "Bears"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "4 children choose mango and 3 choose banana. How many children chose a fruit?",
+        "options": [
+          "8",
+          "7",
+          "1",
+          "4"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  }
+]

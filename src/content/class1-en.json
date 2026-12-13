@@ -1,0 +1,7363 @@
+[
+  {
+    "id": "en1-book-01",
+    "title": "Two Little Hands · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "I clap my hands.",
+            {
+              "prompt": "What do I clap?",
+              "options": [
+                "My hands",
+                "My feet",
+                "My nose",
+                "My ears"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "I clap my hands.\nWhat do I clap?",
+            "options": [
+              "My feet",
+              "My nose",
+              "My ears",
+              "My hands"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: I clap my hands.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "My feet tap on the floor.",
+            {
+              "prompt": "Where do my feet tap?",
+              "options": [
+                "In the sky",
+                "On a cloud",
+                "In a nest",
+                "On the floor"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "My feet tap on the floor.\nWhere do my feet tap?",
+            "options": [
+              "On a cloud",
+              "In a nest",
+              "On the floor",
+              "In the sky"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: My feet tap on the floor.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "I see a red ball with my eyes.",
+            {
+              "prompt": "What colour is the ball?",
+              "options": [
+                "Green",
+                "White",
+                "Red",
+                "Blue"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "I see a red ball with my eyes.\nWhat colour is the ball?",
+            "options": [
+              "White",
+              "Red",
+              "Blue",
+              "Green"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: I see a red ball with my eyes.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "I hear a bell with my ears.",
+            {
+              "prompt": "What do I hear?",
+              "options": [
+                "A car",
+                "A bell",
+                "A drum",
+                "A dog"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "I hear a bell with my ears.\nWhat do I hear?",
+            "options": [
+              "A bell",
+              "A drum",
+              "A dog",
+              "A car"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: I hear a bell with my ears.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What do I clap?",
+        "options": [
+          "My hands",
+          "My feet",
+          "My nose",
+          "My ears"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Where do my feet tap?",
+        "options": [
+          "In the sky",
+          "On a cloud",
+          "In a nest",
+          "On the floor"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What colour is the ball?",
+        "options": [
+          "Green",
+          "White",
+          "Red",
+          "Blue"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "What do I hear?",
+        "options": [
+          "A car",
+          "A bell",
+          "A drum",
+          "A dog"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-02",
+    "title": "Greetings · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "I say good morning to my teacher.",
+            {
+              "prompt": "Who do I greet in the morning?",
+              "options": [
+                "My teacher",
+                "A monkey",
+                "A lion",
+                "A fish"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "I say good morning to my teacher.\nWho do I greet in the morning?",
+            "options": [
+              "A monkey",
+              "A lion",
+              "A fish",
+              "My teacher"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: I say good morning to my teacher.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "My friend waves and says hello.",
+            {
+              "prompt": "What does my friend say?",
+              "options": [
+                "Good night",
+                "Stop",
+                "Go away",
+                "Hello"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "My friend waves and says hello.\nWhat does my friend say?",
+            "options": [
+              "Stop",
+              "Go away",
+              "Hello",
+              "Good night"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: My friend waves and says hello.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "We say thank you when someone helps us.",
+            {
+              "prompt": "What can I say after getting help?",
+              "options": [
+                "Go away",
+                "I am a tree",
+                "Thank you",
+                "Good night"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "We say thank you when someone helps us.\nWhat can I say after getting help?",
+            "options": [
+              "I am a tree",
+              "Thank you",
+              "Good night",
+              "Go away"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: We say thank you when someone helps us.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "At bedtime I say good night.",
+            {
+              "prompt": "When do I say good night?",
+              "options": [
+                "At playtime",
+                "At bedtime",
+                "At breakfast",
+                "At lunch"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "At bedtime I say good night.\nWhen do I say good night?",
+            "options": [
+              "At bedtime",
+              "At breakfast",
+              "At lunch",
+              "At playtime"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: At bedtime I say good night.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Who do I greet in the morning?",
+        "options": [
+          "My teacher",
+          "A monkey",
+          "A lion",
+          "A fish"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What does my friend say?",
+        "options": [
+          "Good night",
+          "Stop",
+          "Go away",
+          "Hello"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What can I say after getting help?",
+        "options": [
+          "Go away",
+          "I am a tree",
+          "Thank you",
+          "Good night"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "When do I say good night?",
+        "options": [
+          "At playtime",
+          "At bedtime",
+          "At breakfast",
+          "At lunch"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-03",
+    "title": "Picture Time · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "A bird sits on a branch.",
+            {
+              "prompt": "Where does the bird sit?",
+              "options": [
+                "On a branch",
+                "In a cup",
+                "In a bag",
+                "Under a bed"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "A bird sits on a branch.\nWhere does the bird sit?",
+            "options": [
+              "In a cup",
+              "In a bag",
+              "Under a bed",
+              "On a branch"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: A bird sits on a branch.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "A monkey climbs a tree.",
+            {
+              "prompt": "What does the monkey climb?",
+              "options": [
+                "A plate",
+                "A spoon",
+                "A leaf",
+                "A tree"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "A monkey climbs a tree.\nWhat does the monkey climb?",
+            "options": [
+              "A spoon",
+              "A leaf",
+              "A tree",
+              "A plate"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: A monkey climbs a tree.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "A fish swims in the pond.",
+            {
+              "prompt": "Where does the fish swim?",
+              "options": [
+                "In the sky",
+                "On the roof",
+                "In the pond",
+                "On the road"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "A fish swims in the pond.\nWhere does the fish swim?",
+            "options": [
+              "On the roof",
+              "In the pond",
+              "On the road",
+              "In the sky"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: A fish swims in the pond.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "A snake rests near a rock.",
+            {
+              "prompt": "What is near the snake?",
+              "options": [
+                "A shoe",
+                "A rock",
+                "A bed",
+                "A pencil"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "A snake rests near a rock.\nWhat is near the snake?",
+            "options": [
+              "A rock",
+              "A bed",
+              "A pencil",
+              "A shoe"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: A snake rests near a rock.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Where does the bird sit?",
+        "options": [
+          "On a branch",
+          "In a cup",
+          "In a bag",
+          "Under a bed"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What does the monkey climb?",
+        "options": [
+          "A plate",
+          "A spoon",
+          "A leaf",
+          "A tree"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "Where does the fish swim?",
+        "options": [
+          "In the sky",
+          "On the roof",
+          "In the pond",
+          "On the road"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "What is near the snake?",
+        "options": [
+          "A shoe",
+          "A rock",
+          "A bed",
+          "A pencil"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-04",
+    "title": "The Cap-seller and the Monkeys · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "A cap-seller carries caps in a basket.",
+            {
+              "prompt": "What does the seller carry?",
+              "options": [
+                "Caps",
+                "Cups",
+                "Kites",
+                "Shoes"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "A cap-seller carries caps in a basket.\nWhat does the seller carry?",
+            "options": [
+              "Cups",
+              "Kites",
+              "Shoes",
+              "Caps"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: A cap-seller carries caps in a basket.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "He rests under a shady tree.",
+            {
+              "prompt": "Where does the man rest?",
+              "options": [
+                "In a boat",
+                "On a bus",
+                "Under a table",
+                "Under a tree"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "He rests under a shady tree.\nWhere does the man rest?",
+            "options": [
+              "On a bus",
+              "Under a table",
+              "Under a tree",
+              "In a boat"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: He rests under a shady tree.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "A monkey picks up a blue cap.",
+            {
+              "prompt": "What colour is the cap?",
+              "options": [
+                "Yellow",
+                "Black",
+                "Blue",
+                "Pink"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "A monkey picks up a blue cap.\nWhat colour is the cap?",
+            "options": [
+              "Black",
+              "Blue",
+              "Pink",
+              "Yellow"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: A monkey picks up a blue cap.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "The man puts the cap back in his basket.",
+            {
+              "prompt": "Where does the man put the cap?",
+              "options": [
+                "In a nest",
+                "In his basket",
+                "In the pond",
+                "On the moon"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "The man puts the cap back in his basket.\nWhere does the man put the cap?",
+            "options": [
+              "In his basket",
+              "In the pond",
+              "On the moon",
+              "In a nest"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: The man puts the cap back in his basket.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What does the seller carry?",
+        "options": [
+          "Caps",
+          "Cups",
+          "Kites",
+          "Shoes"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Where does the man rest?",
+        "options": [
+          "In a boat",
+          "On a bus",
+          "Under a table",
+          "Under a tree"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What colour is the cap?",
+        "options": [
+          "Yellow",
+          "Black",
+          "Blue",
+          "Pink"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Where does the man put the cap?",
+        "options": [
+          "In a nest",
+          "In his basket",
+          "In the pond",
+          "On the moon"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-05",
+    "title": "A Farm · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "A cow eats green grass.",
+            {
+              "prompt": "What does the cow eat?",
+              "options": [
+                "Grass",
+                "Stones",
+                "Caps",
+                "Paper"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "A cow eats green grass.\nWhat does the cow eat?",
+            "options": [
+              "Stones",
+              "Caps",
+              "Paper",
+              "Grass"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: A cow eats green grass.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "A hen walks beside the shed.",
+            {
+              "prompt": "What walks beside the shed?",
+              "options": [
+                "A fish",
+                "A whale",
+                "A shark",
+                "A hen"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "A hen walks beside the shed.\nWhat walks beside the shed?",
+            "options": [
+              "A whale",
+              "A shark",
+              "A hen",
+              "A fish"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: A hen walks beside the shed.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "A goat eats leaves from a bush.",
+            {
+              "prompt": "What does the goat eat?",
+              "options": [
+                "Shoes",
+                "Chalk",
+                "Leaves",
+                "Books"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "A goat eats leaves from a bush.\nWhat does the goat eat?",
+            "options": [
+              "Chalk",
+              "Leaves",
+              "Books",
+              "Shoes"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: A goat eats leaves from a bush.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "The farmer gives water to the animals.",
+            {
+              "prompt": "Who gives water to the animals?",
+              "options": [
+                "A chair",
+                "The farmer",
+                "The moon",
+                "A stone"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "The farmer gives water to the animals.\nWho gives water to the animals?",
+            "options": [
+              "The farmer",
+              "The moon",
+              "A stone",
+              "A chair"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: The farmer gives water to the animals.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What does the cow eat?",
+        "options": [
+          "Grass",
+          "Stones",
+          "Caps",
+          "Paper"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What walks beside the shed?",
+        "options": [
+          "A fish",
+          "A whale",
+          "A shark",
+          "A hen"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What does the goat eat?",
+        "options": [
+          "Shoes",
+          "Chalk",
+          "Leaves",
+          "Books"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Who gives water to the animals?",
+        "options": [
+          "A chair",
+          "The farmer",
+          "The moon",
+          "A stone"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-06",
+    "title": "Fun with Pictures · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "A mango is in the basket.",
+            {
+              "prompt": "What is in the basket?",
+              "options": [
+                "A mango",
+                "A cap",
+                "A shoe",
+                "A book"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "A mango is in the basket.\nWhat is in the basket?",
+            "options": [
+              "A cap",
+              "A shoe",
+              "A book",
+              "A mango"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: A mango is in the basket.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "I wash a carrot with clean water.",
+            {
+              "prompt": "What do I wash?",
+              "options": [
+                "A chair",
+                "A cap",
+                "A pencil",
+                "A carrot"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "I wash a carrot with clean water.\nWhat do I wash?",
+            "options": [
+              "A cap",
+              "A pencil",
+              "A carrot",
+              "A chair"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: I wash a carrot with clean water.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "The watermelon has black seeds.",
+            {
+              "prompt": "What colour are the seeds?",
+              "options": [
+                "Pink",
+                "Blue",
+                "Black",
+                "Purple"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "The watermelon has black seeds.\nWhat colour are the seeds?",
+            "options": [
+              "Blue",
+              "Black",
+              "Purple",
+              "Pink"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: The watermelon has black seeds.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "A green pea rolls onto the plate.",
+            {
+              "prompt": "Where does the pea roll?",
+              "options": [
+                "Into the sky",
+                "Onto the plate",
+                "Into a shoe",
+                "Under a bus"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "A green pea rolls onto the plate.\nWhere does the pea roll?",
+            "options": [
+              "Onto the plate",
+              "Into a shoe",
+              "Under a bus",
+              "Into the sky"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: A green pea rolls onto the plate.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What is in the basket?",
+        "options": [
+          "A mango",
+          "A cap",
+          "A shoe",
+          "A book"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What do I wash?",
+        "options": [
+          "A chair",
+          "A cap",
+          "A pencil",
+          "A carrot"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What colour are the seeds?",
+        "options": [
+          "Pink",
+          "Blue",
+          "Black",
+          "Purple"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Where does the pea roll?",
+        "options": [
+          "Into the sky",
+          "Onto the plate",
+          "Into a shoe",
+          "Under a bus"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-07",
+    "title": "The Food We Eat · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "Mina brings rice for lunch.",
+            {
+              "prompt": "What does Mina bring?",
+              "options": [
+                "Rice",
+                "Grass",
+                "Chalk",
+                "Sand"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "Mina brings rice for lunch.\nWhat does Mina bring?",
+            "options": [
+              "Grass",
+              "Chalk",
+              "Sand",
+              "Rice"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: Mina brings rice for lunch.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "Ali has a roti in his lunch box.",
+            {
+              "prompt": "Who has a roti?",
+              "options": [
+                "Mina",
+                "Ravi",
+                "Tara",
+                "Ali"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "Ali has a roti in his lunch box.\nWho has a roti?",
+            "options": [
+              "Ravi",
+              "Tara",
+              "Ali",
+              "Mina"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: Ali has a roti in his lunch box.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "The friends sit together to eat.",
+            {
+              "prompt": "What do the friends do together?",
+              "options": [
+                "Swim",
+                "Sleep",
+                "Eat",
+                "Fly"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "The friends sit together to eat.\nWhat do the friends do together?",
+            "options": [
+              "Sleep",
+              "Eat",
+              "Fly",
+              "Swim"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: The friends sit together to eat.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "They wash their hands before lunch.",
+            {
+              "prompt": "What do they wash before lunch?",
+              "options": [
+                "Their shoes",
+                "Their hands",
+                "Their books",
+                "Their bags"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "They wash their hands before lunch.\nWhat do they wash before lunch?",
+            "options": [
+              "Their hands",
+              "Their books",
+              "Their bags",
+              "Their shoes"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: They wash their hands before lunch.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What does Mina bring?",
+        "options": [
+          "Rice",
+          "Grass",
+          "Chalk",
+          "Sand"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "Who has a roti?",
+        "options": [
+          "Mina",
+          "Ravi",
+          "Tara",
+          "Ali"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What do the friends do together?",
+        "options": [
+          "Swim",
+          "Sleep",
+          "Eat",
+          "Fly"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "What do they wash before lunch?",
+        "options": [
+          "Their shoes",
+          "Their hands",
+          "Their books",
+          "Their bags"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-08",
+    "title": "The Four Seasons · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "In summer I drink water often.",
+            {
+              "prompt": "What do I drink in summer?",
+              "options": [
+                "Water",
+                "Sand",
+                "Paint",
+                "Oil"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "In summer I drink water often.\nWhat do I drink in summer?",
+            "options": [
+              "Sand",
+              "Paint",
+              "Oil",
+              "Water"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: In summer I drink water often.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "Rain falls from dark clouds.",
+            {
+              "prompt": "What falls from the clouds?",
+              "options": [
+                "Books",
+                "Stones",
+                "Rice",
+                "Rain"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "Rain falls from dark clouds.\nWhat falls from the clouds?",
+            "options": [
+              "Stones",
+              "Rice",
+              "Rain",
+              "Books"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: Rain falls from dark clouds.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "In winter I wear a warm coat.",
+            {
+              "prompt": "What do I wear in winter?",
+              "options": [
+                "A paper bag",
+                "A leaf",
+                "A warm coat",
+                "A wet towel"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "In winter I wear a warm coat.\nWhat do I wear in winter?",
+            "options": [
+              "A leaf",
+              "A warm coat",
+              "A wet towel",
+              "A paper bag"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: In winter I wear a warm coat.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "In spring flowers open in the garden.",
+            {
+              "prompt": "Where do flowers open?",
+              "options": [
+                "Under a bed",
+                "In the garden",
+                "In a shoe",
+                "In a box"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "In spring flowers open in the garden.\nWhere do flowers open?",
+            "options": [
+              "In the garden",
+              "In a shoe",
+              "In a box",
+              "Under a bed"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: In spring flowers open in the garden.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What do I drink in summer?",
+        "options": [
+          "Water",
+          "Sand",
+          "Paint",
+          "Oil"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What falls from the clouds?",
+        "options": [
+          "Books",
+          "Stones",
+          "Rice",
+          "Rain"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What do I wear in winter?",
+        "options": [
+          "A paper bag",
+          "A leaf",
+          "A warm coat",
+          "A wet towel"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Where do flowers open?",
+        "options": [
+          "Under a bed",
+          "In the garden",
+          "In a shoe",
+          "In a box"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-book-09",
+    "title": "Anandi’s Rainbow · More practice",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "understand-1",
+        "kind": {
+          "Read": [
+            "A rainbow shines after the rain.",
+            {
+              "prompt": "What shines after the rain?",
+              "options": [
+                "A rainbow",
+                "A shoe",
+                "A bag",
+                "A spoon"
+              ],
+              "answer": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-1",
+        "kind": {
+          "Choice": {
+            "prompt": "A rainbow shines after the rain.\nWhat shines after the rain?",
+            "options": [
+              "A shoe",
+              "A bag",
+              "A spoon",
+              "A rainbow"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "write-1",
+        "kind": {
+          "Compose": [
+            "Read and copy: A rainbow shines after the rain.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-2",
+        "kind": {
+          "Read": [
+            "Anandi takes her paints to the garden.",
+            {
+              "prompt": "What does Anandi take?",
+              "options": [
+                "Her lunch",
+                "Her shoes",
+                "Her pillow",
+                "Her paints"
+              ],
+              "answer": 3
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-2",
+        "kind": {
+          "Choice": {
+            "prompt": "Anandi takes her paints to the garden.\nWhat does Anandi take?",
+            "options": [
+              "Her shoes",
+              "Her pillow",
+              "Her paints",
+              "Her lunch"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "write-2",
+        "kind": {
+          "Compose": [
+            "Read and copy: Anandi takes her paints to the garden.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-3",
+        "kind": {
+          "Read": [
+            "She paints a violet flower.",
+            {
+              "prompt": "What colour is the flower?",
+              "options": [
+                "White",
+                "Brown",
+                "Violet",
+                "Black"
+              ],
+              "answer": 2
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-3",
+        "kind": {
+          "Choice": {
+            "prompt": "She paints a violet flower.\nWhat colour is the flower?",
+            "options": [
+              "Brown",
+              "Violet",
+              "Black",
+              "White"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "write-3",
+        "kind": {
+          "Compose": [
+            "Read and copy: She paints a violet flower.",
+            1,
+            null
+          ]
+        }
+      },
+      {
+        "id": "understand-4",
+        "kind": {
+          "Read": [
+            "Her cat sits quietly beside her.",
+            {
+              "prompt": "Who sits beside Anandi?",
+              "options": [
+                "A monkey",
+                "Her cat",
+                "A lion",
+                "A farmer"
+              ],
+              "answer": 1
+            }
+          ]
+        }
+      },
+      {
+        "id": "recall-context-4",
+        "kind": {
+          "Choice": {
+            "prompt": "Her cat sits quietly beside her.\nWho sits beside Anandi?",
+            "options": [
+              "Her cat",
+              "A lion",
+              "A farmer",
+              "A monkey"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "write-4",
+        "kind": {
+          "Compose": [
+            "Read and copy: Her cat sits quietly beside her.",
+            1,
+            null
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "What shines after the rain?",
+        "options": [
+          "A rainbow",
+          "A shoe",
+          "A bag",
+          "A spoon"
+        ],
+        "answer": 0
+      },
+      {
+        "prompt": "What does Anandi take?",
+        "options": [
+          "Her lunch",
+          "Her shoes",
+          "Her pillow",
+          "Her paints"
+        ],
+        "answer": 3
+      },
+      {
+        "prompt": "What colour is the flower?",
+        "options": [
+          "White",
+          "Brown",
+          "Violet",
+          "Black"
+        ],
+        "answer": 2
+      },
+      {
+        "prompt": "Who sits beside Anandi?",
+        "options": [
+          "A monkey",
+          "Her cat",
+          "A lion",
+          "A farmer"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-01",
+    "title": "Reading only · 01",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "hands · feet · eyes · ears"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-02",
+    "title": "Reading only · 02",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I clap my hands."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-03",
+    "title": "Reading only · 03",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "My feet tap on the floor."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-04",
+    "title": "Reading only · 04",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I see a red ball with my eyes."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-05",
+    "title": "Reading only · 05",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I clap my hands. My feet tap on the floor."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-06",
+    "title": "Reading only · 06",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I see a red ball with my eyes. I hear a bell with my ears."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-07",
+    "title": "Reading only · 07",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I clap my hands. My feet tap on the floor. I see a red ball with my eyes. I hear a bell with my ears."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-08",
+    "title": "Reading only · 08",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "morning · hello · help · night"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-09",
+    "title": "Reading only · 09",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I say good morning to my teacher."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-10",
+    "title": "Reading only · 10",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "My friend waves and says hello."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-11",
+    "title": "Reading only · 11",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "We say thank you when someone helps us."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-12",
+    "title": "Reading only · 12",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I say good morning to my teacher. My friend waves and says hello."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-13",
+    "title": "Reading only · 13",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "We say thank you when someone helps us. At bedtime I say good night."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-14",
+    "title": "Reading only · 14",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I say good morning to my teacher. My friend waves and says hello. We say thank you when someone helps us. At bedtime I say good night."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-15",
+    "title": "Reading only · 15",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "bird · monkey · fish · snake"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-16",
+    "title": "Reading only · 16",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A bird sits on a branch."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-17",
+    "title": "Reading only · 17",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A monkey climbs a tree."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-18",
+    "title": "Reading only · 18",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A fish swims in the pond."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-19",
+    "title": "Reading only · 19",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A bird sits on a branch. A monkey climbs a tree."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-20",
+    "title": "Reading only · 20",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A fish swims in the pond. A snake rests near a rock."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-21",
+    "title": "Reading only · 21",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A bird sits on a branch. A monkey climbs a tree. A fish swims in the pond. A snake rests near a rock."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-22",
+    "title": "Reading only · 22",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "cap · basket · tree · man"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-23",
+    "title": "Reading only · 23",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A cap-seller carries caps in a basket."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-24",
+    "title": "Reading only · 24",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "He rests under a shady tree."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-25",
+    "title": "Reading only · 25",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A monkey picks up a blue cap."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-26",
+    "title": "Reading only · 26",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A cap-seller carries caps in a basket. He rests under a shady tree."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-27",
+    "title": "Reading only · 27",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A monkey picks up a blue cap. The man puts the cap back in his basket."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-28",
+    "title": "Reading only · 28",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A cap-seller carries caps in a basket. He rests under a shady tree. A monkey picks up a blue cap. The man puts the cap back in his basket."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-29",
+    "title": "Reading only · 29",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "cow · hen · goat · farmer"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-30",
+    "title": "Reading only · 30",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A cow eats green grass."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-31",
+    "title": "Reading only · 31",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A hen walks beside the shed."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-32",
+    "title": "Reading only · 32",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A goat eats leaves from a bush."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-33",
+    "title": "Reading only · 33",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A cow eats green grass. A hen walks beside the shed."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-34",
+    "title": "Reading only · 34",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A goat eats leaves from a bush. The farmer gives water to the animals."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-35",
+    "title": "Reading only · 35",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A cow eats green grass. A hen walks beside the shed. A goat eats leaves from a bush. The farmer gives water to the animals."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-36",
+    "title": "Reading only · 36",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "mango · carrot · seeds · pea"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-37",
+    "title": "Reading only · 37",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A mango is in the basket."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-38",
+    "title": "Reading only · 38",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "I wash a carrot with clean water."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-39",
+    "title": "Reading only · 39",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "The watermelon has black seeds."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-40",
+    "title": "Reading only · 40",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A mango is in the basket. I wash a carrot with clean water."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-41",
+    "title": "Reading only · 41",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "The watermelon has black seeds. A green pea rolls onto the plate."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-42",
+    "title": "Reading only · 42",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A mango is in the basket. I wash a carrot with clean water. The watermelon has black seeds. A green pea rolls onto the plate."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-43",
+    "title": "Reading only · 43",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "rice · roti · friends · lunch"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-44",
+    "title": "Reading only · 44",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "Mina brings rice for lunch."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-45",
+    "title": "Reading only · 45",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "Ali has a roti in his lunch box."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-46",
+    "title": "Reading only · 46",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "Mina brings rice for lunch. Ali has a roti in his lunch box."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-47",
+    "title": "Reading only · 47",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "The friends sit together to eat. They wash their hands before lunch."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-48",
+    "title": "Reading only · 48",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "Mina brings rice for lunch. Ali has a roti in his lunch box. The friends sit together to eat. They wash their hands before lunch."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-49",
+    "title": "Reading only · 49",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "summer · rain · winter · spring"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-50",
+    "title": "Reading only · 50",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "In summer I drink water often."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-51",
+    "title": "Reading only · 51",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "Rain falls from dark clouds."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-52",
+    "title": "Reading only · 52",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "In summer I drink water often. Rain falls from dark clouds."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-53",
+    "title": "Reading only · 53",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "In winter I wear a warm coat. In spring flowers open in the garden."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-54",
+    "title": "Reading only · 54",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "In summer I drink water often. Rain falls from dark clouds. In winter I wear a warm coat. In spring flowers open in the garden."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-55",
+    "title": "Reading only · 55",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "rainbow · paints · flower · cat"
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-56",
+    "title": "Reading only · 56",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A rainbow shines after the rain."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-57",
+    "title": "Reading only · 57",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "Anandi takes her paints to the garden."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-58",
+    "title": "Reading only · 58",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A rainbow shines after the rain. Anandi takes her paints to the garden."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-59",
+    "title": "Reading only · 59",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "She paints a violet flower. Her cat sits quietly beside her."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-read-only-60",
+    "title": "Reading only · 60",
+    "grade": 1,
+    "group": {
+      "id": "reading",
+      "title": "Read and understand",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "read",
+        "kind": {
+          "ReadOnly": "A rainbow shines after the rain. Anandi takes her paints to the garden. She paints a violet flower. Her cat sits quietly beside her."
+        }
+      }
+    ],
+    "recall": [],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-02",
+    "title": "Read and remember · Read and write I, see and a",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "trace-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: see",
+            "options": [
+              "see",
+              "my",
+              "can",
+              "fan"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "trace-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "see"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: see",
+        "options": [
+          "see",
+          "my",
+          "can",
+          "fan"
+        ],
+        "answer": 0
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-03",
+    "title": "Read and remember · Read and write my, is and the",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "trace-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: my",
+            "options": [
+              "can",
+              "fan",
+              "pan",
+              "my"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "trace-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "my"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: my",
+        "options": [
+          "can",
+          "fan",
+          "pan",
+          "my"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-04",
+    "title": "Read and remember · Write can, fan and pan",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "can-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: can",
+            "options": [
+              "pan",
+              "cap",
+              "can",
+              "fan"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "can-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "can"
+          ]
+        }
+      },
+      {
+        "id": "fan-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: fan",
+            "options": [
+              "map",
+              "fan",
+              "pan",
+              "cap"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "fan-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "fan"
+          ]
+        }
+      },
+      {
+        "id": "pan-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: pan",
+            "options": [
+              "pan",
+              "cap",
+              "map",
+              "tap"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "pan-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "pan"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: can",
+        "options": [
+          "pan",
+          "cap",
+          "can",
+          "fan"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-05",
+    "title": "Read and remember · Write cap, map and tap",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "cap-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: cap",
+            "options": [
+              "map",
+              "tap",
+              "l",
+              "cap"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "cap-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "cap"
+          ]
+        }
+      },
+      {
+        "id": "map-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: map",
+            "options": [
+              "l",
+              "i",
+              "map",
+              "tap"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "map-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "map"
+          ]
+        }
+      },
+      {
+        "id": "tap-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: tap",
+            "options": [
+              "o",
+              "tap",
+              "l",
+              "i"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "tap-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "tap"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: cap",
+        "options": [
+          "map",
+          "tap",
+          "l",
+          "cap"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-19",
+    "title": "Read and remember · Day 1 · Tall and small letters",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "model-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: l",
+            "options": [
+              "l",
+              "i",
+              "o",
+              "p"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "model-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "l"
+          ]
+        }
+      },
+      {
+        "id": "practise-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: i",
+            "options": [
+              "o",
+              "p",
+              "red",
+              "i"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "practise-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "i"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: l",
+        "options": [
+          "l",
+          "i",
+          "o",
+          "p"
+        ],
+        "answer": 0
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-20",
+    "title": "Read and remember · Day 2 · Round letters and tails",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "model-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: o",
+            "options": [
+              "red",
+              "A",
+              "o",
+              "p"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "model-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "o"
+          ]
+        }
+      },
+      {
+        "id": "practise-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: p",
+            "options": [
+              "a",
+              "p",
+              "red",
+              "A"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "practise-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "p"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: o",
+        "options": [
+          "red",
+          "A",
+          "o",
+          "p"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-21",
+    "title": "Read and remember · Day 3 · Label an object",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "model-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: cap",
+            "options": [
+              "map",
+              "tap",
+              "l",
+              "cap"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "model-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "cap"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: cap",
+        "options": [
+          "map",
+          "tap",
+          "l",
+          "cap"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-22",
+    "title": "Read and remember · Day 4 · Leave a word space",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "model-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: red",
+            "options": [
+              "red",
+              "A",
+              "a",
+              "B"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "model-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "red"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: red",
+        "options": [
+          "red",
+          "A",
+          "a",
+          "B"
+        ],
+        "answer": 0
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-24",
+    "title": "Read and remember · A a and B b",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: A",
+            "options": [
+              "a",
+              "B",
+              "b",
+              "A"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "A"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: a",
+            "options": [
+              "b",
+              "C",
+              "a",
+              "B"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "a"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: B",
+            "options": [
+              "c",
+              "B",
+              "b",
+              "C"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "B"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: b",
+            "options": [
+              "b",
+              "C",
+              "c",
+              "D"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "b"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: A",
+        "options": [
+          "a",
+          "B",
+          "b",
+          "A"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-25",
+    "title": "Read and remember · C c and D d",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: C",
+            "options": [
+              "c",
+              "D",
+              "d",
+              "C"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "C"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: c",
+            "options": [
+              "d",
+              "E",
+              "c",
+              "D"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "c"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: D",
+            "options": [
+              "e",
+              "D",
+              "d",
+              "E"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "D"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: d",
+            "options": [
+              "d",
+              "E",
+              "e",
+              "F"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "d"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: C",
+        "options": [
+          "c",
+          "D",
+          "d",
+          "C"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-26",
+    "title": "Read and remember · E e and F f",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: E",
+            "options": [
+              "e",
+              "F",
+              "f",
+              "E"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "E"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: e",
+            "options": [
+              "f",
+              "G",
+              "e",
+              "F"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "e"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: F",
+            "options": [
+              "g",
+              "F",
+              "f",
+              "G"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "F"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: f",
+            "options": [
+              "f",
+              "G",
+              "g",
+              "H"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "f"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: E",
+        "options": [
+          "e",
+          "F",
+          "f",
+          "E"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-27",
+    "title": "Read and remember · G g and H h",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: G",
+            "options": [
+              "g",
+              "H",
+              "h",
+              "G"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "G"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: g",
+            "options": [
+              "h",
+              "I",
+              "g",
+              "H"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "g"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: H",
+            "options": [
+              "J",
+              "H",
+              "h",
+              "I"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "H"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: h",
+            "options": [
+              "h",
+              "I",
+              "J",
+              "j"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "h"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: G",
+        "options": [
+          "g",
+          "H",
+          "h",
+          "G"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-28",
+    "title": "Read and remember · I i and J j",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: I",
+            "options": [
+              "J",
+              "j",
+              "K",
+              "I"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "I"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: i",
+            "options": [
+              "o",
+              "p",
+              "red",
+              "i"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "i"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: J",
+            "options": [
+              "K",
+              "k",
+              "J",
+              "j"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "J"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: j",
+            "options": [
+              "L",
+              "j",
+              "K",
+              "k"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "j"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: I",
+        "options": [
+          "J",
+          "j",
+          "K",
+          "I"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-29",
+    "title": "Read and remember · K k and L l",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: K",
+            "options": [
+              "K",
+              "k",
+              "L",
+              "M"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "K"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: k",
+            "options": [
+              "L",
+              "M",
+              "m",
+              "k"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "k"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: L",
+            "options": [
+              "m",
+              "N",
+              "L",
+              "M"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "L"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: l",
+            "options": [
+              "l",
+              "i",
+              "o",
+              "p"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "l"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: K",
+        "options": [
+          "K",
+          "k",
+          "L",
+          "M"
+        ],
+        "answer": 0
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-30",
+    "title": "Read and remember · M m and N n",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: M",
+            "options": [
+              "n",
+              "M",
+              "m",
+              "N"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "M"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: m",
+            "options": [
+              "m",
+              "N",
+              "n",
+              "O"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "m"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: N",
+            "options": [
+              "n",
+              "O",
+              "P",
+              "N"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "N"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: n",
+            "options": [
+              "P",
+              "Q",
+              "n",
+              "O"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "n"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: M",
+        "options": [
+          "n",
+          "M",
+          "m",
+          "N"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-31",
+    "title": "Read and remember · O o and P p",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: O",
+            "options": [
+              "q",
+              "O",
+              "P",
+              "Q"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "O"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: o",
+            "options": [
+              "red",
+              "A",
+              "o",
+              "p"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "o"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: P",
+            "options": [
+              "P",
+              "Q",
+              "q",
+              "R"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "P"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: p",
+            "options": [
+              "a",
+              "p",
+              "red",
+              "A"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "p"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: O",
+        "options": [
+          "q",
+          "O",
+          "P",
+          "Q"
+        ],
+        "answer": 1
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-32",
+    "title": "Read and remember · Q q and R r",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: Q",
+            "options": [
+              "q",
+              "R",
+              "r",
+              "Q"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "Q"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: q",
+            "options": [
+              "r",
+              "S",
+              "q",
+              "R"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "q"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: R",
+            "options": [
+              "s",
+              "R",
+              "r",
+              "S"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "R"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: r",
+            "options": [
+              "r",
+              "S",
+              "s",
+              "T"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "r"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: Q",
+        "options": [
+          "q",
+          "R",
+          "r",
+          "Q"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-33",
+    "title": "Read and remember · S s and T t",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: S",
+            "options": [
+              "s",
+              "T",
+              "t",
+              "S"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "S"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: s",
+            "options": [
+              "t",
+              "U",
+              "s",
+              "T"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "s"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: T",
+            "options": [
+              "u",
+              "T",
+              "t",
+              "U"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "T"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: t",
+            "options": [
+              "t",
+              "U",
+              "u",
+              "V"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "t"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: S",
+        "options": [
+          "s",
+          "T",
+          "t",
+          "S"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-34",
+    "title": "Read and remember · U u and V v",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: U",
+            "options": [
+              "u",
+              "V",
+              "v",
+              "U"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "U"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: u",
+            "options": [
+              "v",
+              "W",
+              "u",
+              "V"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "u"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: V",
+            "options": [
+              "w",
+              "V",
+              "v",
+              "W"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "V"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: v",
+            "options": [
+              "v",
+              "W",
+              "w",
+              "X"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "v"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: U",
+        "options": [
+          "u",
+          "V",
+          "v",
+          "U"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-35",
+    "title": "Read and remember · W w and X x",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: W",
+            "options": [
+              "w",
+              "X",
+              "x",
+              "W"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "W"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: w",
+            "options": [
+              "x",
+              "Y",
+              "w",
+              "X"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "w"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: X",
+            "options": [
+              "y",
+              "X",
+              "x",
+              "Y"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "X"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: x",
+            "options": [
+              "x",
+              "Y",
+              "y",
+              "Z"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "x"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: W",
+        "options": [
+          "w",
+          "X",
+          "x",
+          "W"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-36",
+    "title": "Read and remember · Y y and Z z",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: Y",
+            "options": [
+              "y",
+              "Z",
+              "z",
+              "Y"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "Y"
+          ]
+        }
+      },
+      {
+        "id": "first-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: y",
+            "options": [
+              "z",
+              "home",
+              "y",
+              "Z"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "y"
+          ]
+        }
+      },
+      {
+        "id": "second-capital-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: Z",
+            "options": [
+              "mother",
+              "Z",
+              "z",
+              "home"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-capital-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "Z"
+          ]
+        }
+      },
+      {
+        "id": "second-small-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: z",
+            "options": [
+              "z",
+              "home",
+              "mother",
+              "father"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-small-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "z"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: Y",
+        "options": [
+          "y",
+          "Z",
+          "z",
+          "Y"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-37",
+    "title": "Read and remember · Write a and b",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: a",
+            "options": [
+              "b",
+              "C",
+              "a",
+              "B"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "a"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: b",
+            "options": [
+              "b",
+              "C",
+              "c",
+              "D"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "b"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: a",
+        "options": [
+          "b",
+          "C",
+          "a",
+          "B"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-38",
+    "title": "Read and remember · Write c and d",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: c",
+            "options": [
+              "d",
+              "E",
+              "c",
+              "D"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "c"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: d",
+            "options": [
+              "d",
+              "E",
+              "e",
+              "F"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "d"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: c",
+        "options": [
+          "d",
+          "E",
+          "c",
+          "D"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-39",
+    "title": "Read and remember · Write e and f",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: e",
+            "options": [
+              "f",
+              "G",
+              "e",
+              "F"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "e"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: f",
+            "options": [
+              "f",
+              "G",
+              "g",
+              "H"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "f"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: e",
+        "options": [
+          "f",
+          "G",
+          "e",
+          "F"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-40",
+    "title": "Read and remember · Write g and h",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: g",
+            "options": [
+              "h",
+              "I",
+              "g",
+              "H"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "g"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: h",
+            "options": [
+              "h",
+              "I",
+              "J",
+              "j"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "h"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: g",
+        "options": [
+          "h",
+          "I",
+          "g",
+          "H"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-41",
+    "title": "Read and remember · Write i and j",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: i",
+            "options": [
+              "o",
+              "p",
+              "red",
+              "i"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "i"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: j",
+            "options": [
+              "L",
+              "j",
+              "K",
+              "k"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "j"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: i",
+        "options": [
+          "o",
+          "p",
+          "red",
+          "i"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-42",
+    "title": "Read and remember · Write k and l",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: k",
+            "options": [
+              "L",
+              "M",
+              "m",
+              "k"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "k"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: l",
+            "options": [
+              "l",
+              "i",
+              "o",
+              "p"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "l"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: k",
+        "options": [
+          "L",
+          "M",
+          "m",
+          "k"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-43",
+    "title": "Read and remember · Write m and n",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: m",
+            "options": [
+              "m",
+              "N",
+              "n",
+              "O"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "m"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: n",
+            "options": [
+              "P",
+              "Q",
+              "n",
+              "O"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "n"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: m",
+        "options": [
+          "m",
+          "N",
+          "n",
+          "O"
+        ],
+        "answer": 0
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-44",
+    "title": "Read and remember · Write o and p",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: o",
+            "options": [
+              "red",
+              "A",
+              "o",
+              "p"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "o"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: p",
+            "options": [
+              "a",
+              "p",
+              "red",
+              "A"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "p"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: o",
+        "options": [
+          "red",
+          "A",
+          "o",
+          "p"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-45",
+    "title": "Read and remember · Write q and r",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: q",
+            "options": [
+              "r",
+              "S",
+              "q",
+              "R"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "q"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: r",
+            "options": [
+              "r",
+              "S",
+              "s",
+              "T"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "r"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: q",
+        "options": [
+          "r",
+          "S",
+          "q",
+          "R"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-46",
+    "title": "Read and remember · Write s and t",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: s",
+            "options": [
+              "t",
+              "U",
+              "s",
+              "T"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "s"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: t",
+            "options": [
+              "t",
+              "U",
+              "u",
+              "V"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "t"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: s",
+        "options": [
+          "t",
+          "U",
+          "s",
+          "T"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-47",
+    "title": "Read and remember · Write u and v",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: u",
+            "options": [
+              "v",
+              "W",
+              "u",
+              "V"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "u"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: v",
+            "options": [
+              "v",
+              "W",
+              "w",
+              "X"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "v"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: u",
+        "options": [
+          "v",
+          "W",
+          "u",
+          "V"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-48",
+    "title": "Read and remember · Write w and x",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: w",
+            "options": [
+              "x",
+              "Y",
+              "w",
+              "X"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "w"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: x",
+            "options": [
+              "x",
+              "Y",
+              "y",
+              "Z"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "x"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: w",
+        "options": [
+          "x",
+          "Y",
+          "w",
+          "X"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-49",
+    "title": "Read and remember · Write y and z",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "first-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: y",
+            "options": [
+              "z",
+              "home",
+              "y",
+              "Z"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "first-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "y"
+          ]
+        }
+      },
+      {
+        "id": "second-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: z",
+            "options": [
+              "z",
+              "home",
+              "mother",
+              "father"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "second-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "z"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: y",
+        "options": [
+          "z",
+          "home",
+          "y",
+          "Z"
+        ],
+        "answer": 2
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-50",
+    "title": "Read and remember · Home and family",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "word-1-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: home",
+            "options": [
+              "mother",
+              "father",
+              "room",
+              "home"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "word-1-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "home"
+          ]
+        }
+      },
+      {
+        "id": "word-2-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: mother",
+            "options": [
+              "room",
+              "school",
+              "mother",
+              "father"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "word-2-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "mother"
+          ]
+        }
+      },
+      {
+        "id": "word-3-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: father",
+            "options": [
+              "bag",
+              "father",
+              "room",
+              "school"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "word-3-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "father"
+          ]
+        }
+      },
+      {
+        "id": "word-4-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: room",
+            "options": [
+              "room",
+              "school",
+              "bag",
+              "book"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "word-4-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "room"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: home",
+        "options": [
+          "mother",
+          "father",
+          "room",
+          "home"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-51",
+    "title": "Read and remember · School and supplies",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "word-1-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: school",
+            "options": [
+              "bag",
+              "book",
+              "pen",
+              "school"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "word-1-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "school"
+          ]
+        }
+      },
+      {
+        "id": "word-2-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: bag",
+            "options": [
+              "pen",
+              "water",
+              "bag",
+              "book"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "word-2-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "bag"
+          ]
+        }
+      },
+      {
+        "id": "word-3-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: book",
+            "options": [
+              "milk",
+              "book",
+              "pen",
+              "water"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "word-3-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "book"
+          ]
+        }
+      },
+      {
+        "id": "word-4-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: pen",
+            "options": [
+              "pen",
+              "water",
+              "milk",
+              "rice"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "word-4-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "pen"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: school",
+        "options": [
+          "bag",
+          "book",
+          "pen",
+          "school"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-52",
+    "title": "Read and remember · Food and drink",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "word-1-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: water",
+            "options": [
+              "milk",
+              "rice",
+              "apple",
+              "water"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "word-1-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "water"
+          ]
+        }
+      },
+      {
+        "id": "word-2-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: milk",
+            "options": [
+              "apple",
+              "eat",
+              "milk",
+              "rice"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "word-2-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "milk"
+          ]
+        }
+      },
+      {
+        "id": "word-3-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: rice",
+            "options": [
+              "drink",
+              "rice",
+              "apple",
+              "eat"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "word-3-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "rice"
+          ]
+        }
+      },
+      {
+        "id": "word-4-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: apple",
+            "options": [
+              "apple",
+              "eat",
+              "drink",
+              "read"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "word-4-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "apple"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: water",
+        "options": [
+          "milk",
+          "rice",
+          "apple",
+          "water"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-53",
+    "title": "Read and remember · Everyday actions",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "word-1-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: eat",
+            "options": [
+              "drink",
+              "read",
+              "play",
+              "eat"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "word-1-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "eat"
+          ]
+        }
+      },
+      {
+        "id": "word-2-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: drink",
+            "options": [
+              "play",
+              "blue",
+              "drink",
+              "read"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "word-2-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "drink"
+          ]
+        }
+      },
+      {
+        "id": "word-3-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: read",
+            "options": [
+              "big",
+              "read",
+              "play",
+              "blue"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "word-3-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "read"
+          ]
+        }
+      },
+      {
+        "id": "word-4-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: play",
+            "options": [
+              "play",
+              "blue",
+              "big",
+              "small"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "word-4-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "play"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: eat",
+        "options": [
+          "drink",
+          "read",
+          "play",
+          "eat"
+        ],
+        "answer": 3
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-54",
+    "title": "Read and remember · Colours and sizes",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "word-1-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: red",
+            "options": [
+              "red",
+              "A",
+              "a",
+              "B"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "word-1-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "red"
+          ]
+        }
+      },
+      {
+        "id": "word-2-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: blue",
+            "options": [
+              "big",
+              "small",
+              "hello",
+              "blue"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "word-2-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "blue"
+          ]
+        }
+      },
+      {
+        "id": "word-3-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: big",
+            "options": [
+              "hello",
+              "please",
+              "big",
+              "small"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "word-3-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "big"
+          ]
+        }
+      },
+      {
+        "id": "word-4-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: small",
+            "options": [
+              "thanks",
+              "small",
+              "hello",
+              "please"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "word-4-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "small"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: red",
+        "options": [
+          "red",
+          "A",
+          "a",
+          "B"
+        ],
+        "answer": 0
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  },
+  {
+    "id": "en1-extra-forms-55",
+    "title": "Read and remember · Polite words",
+    "grade": 1,
+    "group": {
+      "id": "word-sounds",
+      "title": "Sounds and words",
+      "guidance": "",
+      "separate_page": false
+    },
+    "exercises": [
+      {
+        "id": "word-1-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: hello",
+            "options": [
+              "hello",
+              "please",
+              "thanks",
+              "sorry"
+            ],
+            "answer": 0
+          }
+        }
+      },
+      {
+        "id": "word-1-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "hello"
+          ]
+        }
+      },
+      {
+        "id": "word-2-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: please",
+            "options": [
+              "thanks",
+              "sorry",
+              "see",
+              "please"
+            ],
+            "answer": 3
+          }
+        }
+      },
+      {
+        "id": "word-2-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "please"
+          ]
+        }
+      },
+      {
+        "id": "word-3-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: thanks",
+            "options": [
+              "see",
+              "my",
+              "thanks",
+              "sorry"
+            ],
+            "answer": 2
+          }
+        }
+      },
+      {
+        "id": "word-3-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "thanks"
+          ]
+        }
+      },
+      {
+        "id": "word-4-recognise",
+        "kind": {
+          "Choice": {
+            "prompt": "Find the same written form: sorry",
+            "options": [
+              "can",
+              "sorry",
+              "see",
+              "my"
+            ],
+            "answer": 1
+          }
+        }
+      },
+      {
+        "id": "word-4-dictation",
+        "kind": {
+          "Compose": [
+            "Ask an adult to say the letter or word. Write what you hear.",
+            1,
+            "sorry"
+          ]
+        }
+      }
+    ],
+    "recall": [
+      {
+        "prompt": "Find the same written form: hello",
+        "options": [
+          "hello",
+          "please",
+          "thanks",
+          "sorry"
+        ],
+        "answer": 0
+      }
+    ],
+    "break_every": 3,
+    "revision": 0
+  }
+]

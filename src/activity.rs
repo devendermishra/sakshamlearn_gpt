@@ -767,6 +767,16 @@ pub fn Activity(
                 Choice { passage: "", question, language, on_done }
             }
         }
+        Kind::ReadOnly(text) => rsx! {
+            section { class: "reading-only", lang: language.code(),
+                h2 { {language.text("केवल पढ़ने का अभ्यास", "Reading practice")} }
+                p { class: "learning-text", style: "white-space: pre-line; line-height: 1.8; font-size: clamp(28px, 3vw, 36px); font-family: 'Noto Sans Devanagari', sans-serif", "{text}" }
+                button { class: "primary", disabled: crate::exercise_lock::locked(),
+                    onclick: move |_| on_input.call(Input::ReadDone),
+                    {language.text("पूरा किया", "Mark done")}
+                }
+            }
+        },
         Kind::Read(script, question) => {
             rsx! { PassageActivity { script, question, language, on_done } }
         }

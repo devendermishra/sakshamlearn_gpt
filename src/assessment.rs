@@ -22,6 +22,7 @@ pub enum Mode {
     Selection,
     NumericEntry,
     Speech,
+    Reading,
 }
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
@@ -136,6 +137,7 @@ pub fn mapping(subject: &str, topic: &Topic, index: usize, recall: bool) -> Opti
     } else {
         let exercise = topic.exercises.get(index)?;
         match &exercise.kind {
+            Kind::ReadOnly(_) => (format!("{base}/reading/{}", exercise.id), 1, "Reading practice"),
             Kind::Trace { .. } => (
                 format!("{base}/formation/{}", exercise.id),
                 2,
@@ -241,7 +243,10 @@ pub fn attempt(
     use crate::progress::Input;
     let m = mapping(subject, topic, index, recall)?;
     let kind = (!recall).then(|| &topic.exercises[index].kind);
+    if matches!(kind, Some(Kind::ReadOnly(_))) != matches!(input, Input::ReadDone) { return None; }
     let (mut correct, mode) = match input {
+        Input::ReadDone if matches!(kind, Some(Kind::ReadOnly(_))) => (None, Mode::Reading),
+        Input::Answer(_) if matches!(kind, Some(Kind::ReadOnly(_))) => return None,
         Input::Answer(missed) => (Some(!*missed), Mode::Selection),
         Input::SubmitSolution { correct, .. } => (Some(*correct), Mode::NumericEntry),
         Input::Submit(_) => (
@@ -391,6 +396,7 @@ impl Mode {
             Self::Selection => "Selection",
             Self::NumericEntry => "Entered arithmetic answer",
             Self::Speech => "Conversation",
+            Self::Reading => "Reading practice (unscored)",
         }
     }
 }

@@ -51,7 +51,7 @@ async function feedback(page,kind) {
  const progress=path.join(profile,'Saksham/progress.json');
  await fs.writeFile(progress,JSON.stringify({math_language:'English',finished:['math/numbers-1-3']}));
  await run(profile,async page=>{
-  await page.locator('[data-subject="math"]').click();await button(page,'Class 1').click();
+  await page.locator('[data-subject="math"]').click();
   await page.getByRole('button',{name:/Rough Sheet/}).click();
   for(const [label,name] of [['Pen','pen'],['Eraser','eraser'],['Undo last stroke','undo'],['Clear writing','clear']]) {
     const control=button(page,label);await icon(control,name);
@@ -77,7 +77,7 @@ async function feedback(page,kind) {
   await page.screenshot({path:path.join(output,'wrong-selection.png'),fullPage:true});
  });
  await run(profile,async page=>{
-  await page.locator('[data-subject="math"]').click();await button(page,'Class 1').click();
+  await page.locator('[data-subject="math"]').click();
   await page.getByRole('button',{name:/^Count and write · 1–3/}).last().click();await feedback(page,'wrong');
   await page.locator('.answers').getByRole('button',{name:'1',exact:true}).click();await feedback(page,'correct');
   assert.equal(await page.locator('.answers button').count(),4);
@@ -85,7 +85,7 @@ async function feedback(page,kind) {
   assert.equal(await page.locator('.answer-correct').evaluate(el=>getComputedStyle(el).opacity),'1');
   await page.screenshot({path:path.join(output,'correct-selection.png'),fullPage:true});
   await back(page);await back(page);
-  await page.locator('[data-subject="en"]').click();await button(page,'Class 1').click();
+  await page.locator('[data-subject="en"]').click();
   await page.getByRole('button',{name:/Worksheets/}).click();await page.locator('.worksheet-list button').first().click();
   await page.waitForFunction(()=>document.querySelectorAll('.worksheet-choices button').length===4);
   await page.locator('.worksheet-choices button').nth(1).click();await feedback(page,'wrong');
@@ -122,12 +122,12 @@ async function feedback(page,kind) {
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.authoring label')).filter(el=>/^Choice \d+$/.test(el.firstChild?.textContent.trim()||'')).length===4);
  });
  const sheets=JSON.parse(await fs.readFile(path.join(root,'src/content/worksheets.json'),'utf8'));
- const legacy=sheets.find(s=>s.subject==='en'&&s.tasks.some(t=>t.kind==='choice'&&t.options.length>4&&t.correct>=4));
+ const legacy=sheets.find(s=>s.grade===1&&s.subject==='en'&&s.tasks.some(t=>t.kind==='choice'&&t.options.length>4&&t.correct>=4));
  const position=legacy.tasks.findIndex(t=>t.kind==='choice'&&t.options.length>4&&t.correct>=4),task=legacy.tasks[position];
  const legacyFile=path.join(profile,'Saksham/learner-work','worksheet-'+legacy.id+'.json');
  await fs.writeFile(legacyFile,JSON.stringify({position,drafts:{[position]:{taps:[3]}}}));
  await run(profile,async page=>{
-  await page.locator('[data-subject="en"]').click();await button(page,'Class '+legacy.grade).click();
+  await page.locator('[data-subject="en"]').click();
   await page.getByRole('button',{name:/Worksheets/}).click();
   await page.locator('.worksheet-list button').filter({hasText:legacy.title}).first().click();await feedback(page,'wrong');
   const labels=()=>page.locator('.worksheet-choices button').evaluateAll(nodes=>nodes.map(n=>n.textContent.replace(/^[✓✕]\s*/,'').trim()));

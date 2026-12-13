@@ -6,6 +6,7 @@ use crate::{
 pub enum Input {
     Assessed(Box<Input>, crate::assessment::Context),
     Answer(bool),
+    ReadDone,
     Draft(Ink),
     Helper(HelperDraft),
     Submit(Ink),
@@ -147,6 +148,9 @@ impl Step<'_> {
         date: &str,
     ) -> Option<Outcome> {
         let (input, context) = input.unpack();
+        if matches!(self.exercise(), Some(Kind::ReadOnly(_))) != matches!(input, Input::ReadDone) {
+            return None;
+        }
         let id = self.session_key();
         let current = state.sessions.get_mut(&id)?;
         if current.step != self.index {
@@ -182,7 +186,7 @@ impl Step<'_> {
             );
         let writing_input = match input {
             Input::Assessed(..) => unreachable!("unpacked input"),
-            Input::Answer(_) | Input::Helper(_) => None,
+            Input::ReadDone | Input::Answer(_) | Input::Helper(_) => None,
             Input::Draft(ink) => Some((ink, false, None)),
             Input::Submit(ink) => Some((ink, true, None)),
             Input::SubmitSolution { ink, correct } => Some((ink, true, Some(correct))),
@@ -197,6 +201,7 @@ impl Step<'_> {
             self.index + 1 < self.recall(state).len()
         } else {
             self.exercise().is_some()
+                && (self.index + 1 < self.topic.exercises.len() || !self.topic.recall.is_empty())
         };
         if more {
             let current = state.sessions.get_mut(&id)?;
@@ -221,6 +226,7 @@ impl Step<'_> {
             state.review(&key, today, missed);
         } else if !generated {
             state.finish(&key, today);
+            if self.topic.recall.is_empty() { state.reviews.remove(&key); }
         }
         state.sessions.remove(&id);
         Some(Outcome::Done(awarded))

@@ -71,7 +71,8 @@ fn english_mathematics_preserves_content_structure_and_progress_keys() {
     };
     let check_question = |hindi: &Question, english: &Question| {
         check_english(&english.prompt);
-        assert_eq!(hindi.options, english.options);
+        assert_eq!(hindi.options.len(), english.options.len());
+        if hindi.options.iter().all(|o| o.parse::<u16>().is_ok()) { assert_eq!(hindi.options, english.options); }
         assert_eq!(hindi.answer, english.answer);
     };
     for hindi in &bundled("math").topics {
@@ -88,6 +89,9 @@ fn english_mathematics_preserves_content_structure_and_progress_keys() {
         for (original, translated) in hindi.exercises.iter().zip(&english.exercises) {
             assert_eq!(original.id, translated.id);
             match (&original.kind, &translated.kind) {
+                (Kind::Compose(_, lines, _), Kind::Compose(prompt, translated_lines, _)) => {
+                    assert_eq!(lines, translated_lines); check_english(prompt);
+                }
                 (Kind::Table { size, writing }, Kind::Table { size: translated_size, writing: translated_writing }) => {
                     assert_eq!(size, translated_size);
                     assert_eq!(writing, translated_writing);
@@ -558,7 +562,8 @@ fn everyday_words_cover_both_languages_and_classes() {
 fn english_has_writing_plans_and_distinct_recall_for_both_classes() {
     let topics = &bundled("en").topics;
     for (grade, reading_count) in [(1, 11), (2, 14)] {
-        let class: Vec<_> = topics.iter().filter(|topic| topic.grade == grade).collect();
+        // Exact historical counts apply to the untouched legacy catalog.
+        let class: Vec<_> = topics.iter().filter(|topic| topic.grade == grade && !topic.id.starts_with("en1-book-") && !topic.id.starts_with("en1-read-only-") && !topic.id.starts_with("en1-extra-forms-")).collect();
         for (group, count) in [
             ("reading", reading_count),
             ("word-sounds", if grade == 1 { 2 } else { 1 }),
@@ -719,7 +724,8 @@ fn legacy_hindi_save_preserves_settings_progress_and_writing() {
     assert!(state.catalog.additions.is_empty());
     assert_eq!(state.sessions["hi/neema/practice"].step, 2);
     assert!(state.finished.contains("hi/neema"));
-    assert_eq!(state.due_review_count(101), 1);
+    assert_eq!(state.due_review_count(101), 0);
+    assert_eq!(state.reviews["hi/neema"].due, 101); // Archived Class 2 work remains intact.
     assert_eq!(state.history["hi/neema/answer"][0].paper, Paper::Hindi);
     assert_eq!(state.scale, Some(4.2));
     assert!(state.pin.unwrap().matches("1324"));
@@ -742,6 +748,8 @@ fn authored_content_publishes_atomically_and_revisions_keep_prior_progress() {
     copy.title.clear();
     assert!(catalog.publish(&subject, copy.clone()).is_err());
     copy.title = "A reading activity".into();
+    assert!(catalog.publish(&subject, copy.clone()).is_err()); // Class 2 copies cannot publish.
+    copy.grade = 1;
     catalog.publish(&subject, copy).unwrap();
     assert!(state::save_catalog(dir.path(), &original, catalog.clone()).is_err());
     assert!(original.catalog.subjects.is_empty());

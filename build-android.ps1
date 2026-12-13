@@ -46,7 +46,19 @@ try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/network_security_config.xml') -Destination (Join-Path $main 'res/xml/network_security_config.xml') -Force
     $manifest = Join-Path $main "AndroidManifest.xml"
     [xml]$xml = Get-Content -LiteralPath $manifest -Raw
-    [void]$xml.manifest.application.SetAttribute("icon", "http://schemas.android.com/apk/res/android", "@mipmap/saksham_launcher")
+    [void]$xml.manifest.application.SetAttribute("icon", "http://schemas.android.com/apk/res/android", "@mipmap/saksham_class1")
+    [void]$xml.manifest.application.SetAttribute("roundIcon", "http://schemas.android.com/apk/res/android", "@mipmap/saksham_class1")
+    $stringsPath = Join-Path $main 'res/values/strings.xml'
+    [xml]$strings = Get-Content -LiteralPath $stringsPath -Raw
+    $appName = $strings.SelectSingleNode('/resources/string[@name="app_name"]')
+    if (!$appName) { throw 'Android app_name resource is missing.' }
+    $appName.InnerText = 'Saksham Class 1'
+    $strings.Save($stringsPath)
+    foreach ($resourceDirectory in @('res/drawable', 'res/mipmap-anydpi')) {
+        [void][System.IO.Directory]::CreateDirectory((Join-Path $main $resourceDirectory))
+    }
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/saksham_class1_badge.xml') -Destination (Join-Path $main 'res/drawable/saksham_class1_badge.xml') -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/saksham_class1.xml') -Destination (Join-Path $main 'res/mipmap-anydpi/saksham_class1.xml') -Force
     # AppCompat's transitive startup components include an emoji font fetcher
     # and deferred profile installation. This offline app uses bundled fonts.
     foreach ($component in @(
@@ -123,6 +135,7 @@ try {
     if ($previousCertificate -and $certificate -ne $previousCertificate) { throw 'Signing certificate differs from the previous APK; update would fail.' }
     $badging = & $aapt dump badging $apk
     if ($LASTEXITCODE -ne 0 -or (!$DebugBuild -and ($badging -match 'application-debuggable'))) { throw 'Final APK is invalid or debuggable.' }
+    if (!($badging -match "application-label:'Saksham Class 1'")) { throw 'Final APK is missing the Class 1 launcher name.' }
     $manifestDump = & $aapt dump xmltree $apk AndroidManifest.xml
     if ($LASTEXITCODE -ne 0 -or ($manifestDump -match 'E: (service|receiver|provider)\b') -or
         ($manifestDump -match 'android.permission.(WAKE_LOCK|RECEIVE_BOOT_COMPLETED|FOREGROUND_SERVICE|SCHEDULE_EXACT_ALARM)')) {

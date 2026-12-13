@@ -70,7 +70,7 @@ const back=async page=>page.locator('header > button').first().click();
   await button(page,'‹ All tracing practice').click();
   await button(page,'Small letters a–z').click();await picker.selectOption({label:'l'});
   assert.equal(await picker.locator('option').count(),26);
-  await back(page);await button(page,'Class 1').click();
+  await back(page);
   await page.getByRole('button',{name:/Tracing Practice/}).click();await button(page,'Capital letters A–Z').click();
   await picker.waitFor();
   assert.equal(await picker.locator('option').count(),26);
