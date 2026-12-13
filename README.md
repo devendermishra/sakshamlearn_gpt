@@ -1,5 +1,53 @@
 # Saksham
 
+## Reading, paragraph handwriting, and observations
+
+English and Hindi each offer **Reading only** with 18 Class 2 cards and six
+**Class 1 foundations** cards. Read the text and choose **Mark read**. There are
+no questions or automatic scores. Completion and the last opened card are stored
+in `learner-work/reading-only-en.json` and `reading-only-hi.json`, separately from
+mastery, recall, and daily plans.
+
+**Sentence and paragraph handwriting** links to existing sentence tracing and
+writing exercises, preserving their saved work. **Copy a paragraph** has two
+Class 1 and four Class 2 models per language. Copy the model onto calibrated
+English or Hindi guides. Paragraph ink uses separate
+`learner-work/paragraph-{language}-{class}-{model}.json` files and the usual
+autosave, pen controls, and save-retry behaviour.
+
+Under ABA, **Behaviour observations** requires the parent PIN (or offers PIN
+setup). Record one occurrence at a time: Hand flapping, Other stimming, or a
+custom behaviour, with India date/time, optional duration in seconds, context,
+adult response, and notes. Edit or confirm deletion from history. Date and
+behaviour filters apply to history; counts show the selected day (today when
+blank) and the seven days ending on it. Counts represent recorded occurrences,
+not hourly rates or a diagnosis. Records remain on the device in
+`learner-work/aba-observations.json`. Leaving the tab or backgrounding the app
+relocks it and discards unsaved form changes. Unreadable files are not replaced;
+save failures keep entered data available for retry. The PIN is an app access
+control; observation files are not separately encrypted.
+
+Android opens fullscreen, hiding status and navigation bars. Swipe from an edge
+to show system controls temporarily. Fullscreen is restored on resume and focus.
+Fullscreen initialization waits for Dioxus to install its content and for the
+decor view to attach. It never asks an uninitialized Android `PhoneWindow` for
+its insets controller during `onCreate`; that getter can throw on Android 11/12.
+If the attached view has no controller or rejects the request, immersive flags
+provide the fallback. Queued fullscreen work and keyboard listeners are removed
+when the activity is destroyed.
+On a tablet, verify launch, resume, keyboard dismissal, transient-bar swipes,
+stylus input, and airplane-mode restart. Run `cargo test --locked`,
+`./tests/patch-android.ps1`, and `node tests/literacy-observations-ui.cjs` after a
+desktop build for the automated checks. Device-only fullscreen and stylus checks
+must still be performed on Android.
+
+With `JAVA_HOME` set and the Android Gradle dependencies cached, run
+`./tests/android-startup.ps1` for executable Kotlin lifecycle regression checks.
+It compiles the actual activity against deterministic Android/Wry doubles,
+including Android 11/12's null-decor getter, deferred content, attachment, API
+24–35 branches, controller fallback, keyboard/resume, and destroy cleanup.
+These checks do not replace a real Android launch test.
+
 Saksham is an offline learning app for an Android tablet in landscape. Choose Class 1 or Class 2 in the learner menu. Mathematics covers forward and backward counting, before/after/between, ascending and descending order, addition and subtraction, equal groups, tables 1–10, and division by repeated subtraction. Use the language button in Mathematics to switch between Hindi and English. Both languages share the same progress, reviews, and handwriting. Open Solve in writing in either Mathematics class to work out problems in calibrated 11 mm squares and compare the handwritten work with a solution. Hindi includes reading, listening and conversation, and writing. Class 1 includes the full workbook barakhadi and separate ऋ-matra practice. Listening and dictation include scripts for an adult to read aloud. Each topic has immediate recall and follow-up reviews. Submitted writing samples are dated in the parent area. Open Manage activities after entering the parent PIN to create subjects, draft or copy activities, preview them, and publish them on the device. The source PDFs remain in `books` and `practice_books`. See `src/content.rs` for subject, topic, exercise, and refresher definitions.
 
 ## Answer choices and controls

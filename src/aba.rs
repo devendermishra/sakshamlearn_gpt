@@ -1,5 +1,6 @@
 mod home_plans;
 mod practice;
+mod observations;
 
 use crate::{
     language::Language,
@@ -15,6 +16,7 @@ pub fn AbaLearning(
     data: Signal<State>,
     commit: Callback<State>,
     directory: std::path::PathBuf,
+    save_pin: Callback<crate::state::Pin, Result<(), String>>,
 ) -> Element {
     let mut tab = use_signal(|| 0u8);
     let mut selected = use_signal(|| practice::last_activity(&directory));
@@ -40,8 +42,11 @@ pub fn AbaLearning(
                     aria_pressed: tab() == 1, onclick: crate::exercise_lock::guard(move |_| tab.set(1)), {checklist_title(language)} }
                 button { disabled: crate::exercise_lock::locked(), class: if tab() == 2 { "primary" } else { "" }, aria_pressed: tab() == 2, onclick: crate::exercise_lock::guard(move |_| tab.set(2)), {language.text("चित्र कार्ड", "Flashcards")} }
                 button { disabled: crate::exercise_lock::locked(), class: if tab() == 3 { "primary" } else { "" }, aria_pressed: tab() == 3, onclick: crate::exercise_lock::guard(move |_| tab.set(3)), {language.text("अभ्यास", "Exercises")} }
+                button { disabled: crate::exercise_lock::locked(), class: if tab() == 4 { "primary" } else { "" }, aria_pressed: tab() == 4, onclick: crate::exercise_lock::guard(move |_| tab.set(4)), {language.text("व्यवहार अवलोकन", "Behaviour observations")} }
             }
-            if tab() == 1 {
+            if tab() == 4 {
+                observations::Observations { data, save_pin, directory: directory.clone(), language }
+            } else if tab() == 1 {
                 Checklist { date, language, data, commit, on_practice: move |id| { selected.set(id); tab.set(3); } }
             } else if tab() == 2 || tab() == 3 {
                 practice::Practice { directory, language, selected: selected(), flashcards: tab() == 2, on_select: move |id| selected.set(id) }

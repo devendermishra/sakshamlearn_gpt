@@ -192,8 +192,9 @@ pub fn TracingPractice(
     directory: PathBuf,
     language: Language,
     scale: PaperScale,
+    #[props(default)] sentences_only: bool,
 ) -> Element {
-    let mut set = use_signal(|| None::<Set>);
+    let mut set = use_signal(|| if sentences_only { Some(Set::Sentences) } else { None::<Set> });
     let mut position = use_signal(|| 0usize);
     let math = subject == "math";
     let paper = if math {

@@ -27,6 +27,7 @@ mod writing;
 mod worksheets;
 mod rough_sheet;
 mod tracing_practice;
+mod literacy;
 
 use content::{CustomCatalog, Kind, PracticeSkill, Topic};
 use dioxus::prelude::*;
@@ -64,6 +65,8 @@ enum Page {
     DailyRecall,
     RoughSheet,
     TracingPractice,
+    ReadingOnly,
+    Handwriting,
     Worksheets,
     Generated,
     Session,
@@ -335,7 +338,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
             }
         },
         Page::Aba => rsx! {
-            aba::AbaLearning { language, name: aba_name, data, commit, directory: local_folder.clone() }
+            aba::AbaLearning { language, name: aba_name, data, commit, save_pin, directory: local_folder.clone() }
         },
         Page::Basic => rsx! { basic::Basic { directory: local_folder.clone(), language } },
         Page::Subject => rsx! {
@@ -345,6 +348,14 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
             }
             if matches!(selected.as_str(), "hi" | "math" | "en") {
                 div { class: "subject-cards subject-tools",
+                    if matches!(selected.as_str(), "hi" | "en") {
+                        button { disabled: crate::exercise_lock::locked(), class: "subject-card", onclick: crate::exercise_lock::guard(move |_| page.set(Page::ReadingOnly)),
+                            {language.text("केवल पढ़ना", "Reading only")}
+                        }
+                        button { disabled: crate::exercise_lock::locked(), class: "subject-card", onclick: crate::exercise_lock::guard(move |_| page.set(Page::Handwriting)),
+                            {language.text("वाक्य और अनुच्छेद की लिखाई", "Sentence and paragraph handwriting")}
+                        }
+                    }
                     button { disabled: crate::exercise_lock::locked(), class: "subject-card", onclick: crate::exercise_lock::guard(move |_| page.set(Page::RoughSheet)),
                         span { class: "subject-icon", aria_hidden: "true", "✎" }
                         {language.text("रफ़ कॉपी", "Rough Sheet")}
@@ -663,6 +674,14 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
             worksheets::Worksheets { key: "{selected}-{grade}", directory: local_folder.clone(),
                 subject: selected.clone(), grade: grade(), language,
                 scale: PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale) }
+        },
+        Page::ReadingOnly => rsx! {
+            literacy::ReadingOnly { key: "{selected}", subject: selected.clone(), language, directory: local_folder.clone() }
+        },
+        Page::Handwriting => rsx! {
+            literacy::Handwriting { key: "{selected}", subject: selected.clone(), language, grade: grade(), directory: local_folder.clone(),
+                scale: PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale),
+                on_writing: move |level| { grade.set(level); group_id.set("writing".into()); page.set(Page::Group); } }
         },
         Page::Parent(_) => rsx! { parent::Parent { data, publish, save_calibration, save_pin, focus_controls, durable } },
     };

@@ -683,3 +683,14 @@ main:has(.basic-pattern-mode) { max-width:none; padding:.75rem 1rem 1rem; }
 .table-fact-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
 .table-fact-actions button { margin: 0; min-height: 3rem; }
 .table-fact-actions button[hidden] { display: none; }
+/* Independent literacy practice and adult observation forms. */
+.literacy-library { max-width: 1100px; margin-inline: auto; }
+.reading-text { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.8; }
+.literacy-library select { max-width: 100%; }
+.literacy-library > label, .observation-log .actions > label { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.literacy-library select, .observation-log select, .observation-log input { font: inherit; min-height: 44px; padding: .5rem; max-width: 100%; }
+.observation-form { display: grid; gap: 1rem; max-width: 780px; }
+.observation-form label { display: grid; gap: .35rem; }
+.observation-form input, .observation-form select, .observation-form textarea { font: inherit; padding: .6rem; min-width: 0; max-width: 100%; }
+.observation-form textarea { min-height: 4rem; }
+[data-observation-private][hidden] { display: none !important; }
