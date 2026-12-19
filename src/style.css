@@ -67,7 +67,7 @@ button.quiet { border-color: transparent; background: transparent; }
 header { display: flex; align-items: center; gap: .65rem; padding: .65rem max(1rem, env(safe-area-inset-right)); border-bottom: 1px solid var(--accent-border); background: #fff; }
 header strong { color: var(--accent-ink); font-size: 1.4rem; }
 header .stars { margin-left: auto; padding: .4rem .7rem; border-radius: 1rem; background: #fff3d5; color: #715216; font-weight: 700; }
-main { max-width: 64rem; margin: 0 auto; padding: 1rem 1.4rem 2rem; }
+main { max-width: 64rem; margin: 0 auto; padding: .6rem 1.4rem 2rem; }
 h1, h2, p { margin: .35rem 0 .75rem; }
 h1 { font-size: clamp(1.65rem, 4vw, 2.25rem); }
 h2 { font-size: 1.4rem; }
@@ -694,3 +694,18 @@ main:has(.basic-pattern-mode) { max-width:none; padding:.75rem 1rem 1rem; }
 .observation-form input, .observation-form select, .observation-form textarea { font: inherit; padding: .6rem; min-width: 0; max-width: 100%; }
 .observation-form textarea { min-height: 4rem; }
 [data-observation-private][hidden] { display: none !important; }
+
+/* Centre calibrated paper without shrinking it or hiding its left edge when
+   the viewport is narrower than the writing surface. */
+.ink-scroll > .ink-trace-layout { width: max-content; margin-inline: auto; }
+.ink-available-width .ink-scroll > .ink-trace-layout,
+.ink-full-sheet .ink-scroll > .ink-trace-layout { width: 100%; }
+.ink-scroll > .table-writing-grid { margin-inline: auto; }
+.ink-sentence .ink-scroll > .ink-trace-layout { width: min(100%, var(--sentence-width)); }
+.embedded-rough .ink-full-sheet .ink-trace-layout { width: calc(10 * var(--cell)); }
+.embedded-rough .ink-full-sheet.ink-square .ink-grid { width: calc(10 * var(--cell)); }
+
+.ink-scroll.notebook-stack { margin-inline: auto; }
+
+.ink-full-sheet .ink-grid { margin-inline: auto; }
+.ink-available-width.ink-sentence .ink-scroll > .ink-trace-layout { width: 100%; }
