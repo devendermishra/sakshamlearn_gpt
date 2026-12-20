@@ -10,6 +10,8 @@ use crate::{
 use dioxus::prelude::*;
 #[component]
 pub fn Parent(
+    on_files:EventHandler<()>,
+    on_observations:EventHandler<()>,
     data: Signal<State>,
     durable: Callback<State,Result<(),String>>,
     save_pin: Callback<Pin, Result<(), String>>,
@@ -73,6 +75,8 @@ pub fn Parent(
                 }
             } else {
                 button { class: "primary", onclick: move |_| manage.set(true), "Manage activities" }
+                button {disabled:crate::exercise_lock::locked(),onclick:crate::exercise_lock::guard(move |_|on_files.call(())),"Saksham learning files"}
+                button {disabled:crate::exercise_lock::locked(),onclick:crate::exercise_lock::guard(move |_|on_observations.call(())),"Behaviour observations"}
                 FocusButton { controls: focus_controls, has_pin: true, language: Language::English }
                 Calibration { scale, measured, on_save: save_calibration }
                 MasteryDashboard { data, durable }
@@ -99,7 +103,7 @@ pub fn Parent(
                 if let Some(id) = selected() {
                     if let Some(sample) = samples.get(&id) {
                         InkPad { key: "{id}", id: "review-ink", model: sample.model.clone(),
-                            initial: sample.ink.clone(), scale, lines: sample.lines, paper: sample.paper, readonly: true,
+                            initial: sample.ink.clone(), scale, lines: sample.lines, paper: sample.paper, geometry:sample.paper_spec, readonly: true,
                             language: if sample.paper == crate::content::Paper::English { crate::language::Language::English } else { crate::language::Language::Hindi } }
                         if let Some(solution) = &sample.solution {
                             p { strong { "Solution " } "{solution}" }

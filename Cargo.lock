@@ -3700,10 +3700,14 @@ name = "saksham"
 version = "0.1.0"
 dependencies = [
  "base64",
+ "crc32fast",
  "dioxus",
+ "flate2",
+ "image",
  "jni 0.21.1",
  "ndk-context",
  "rand 0.8.7",
+ "rfd",
  "serde",
  "serde_json",
  "sha2",

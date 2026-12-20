@@ -1,151 +1,69 @@
 #[path = "literacy_content.rs"]
-mod content;
-
-use crate::{language::Language, state::{self, Ink}, writing::{InkPad, PaperScale}};
+pub(crate) mod content;
+use crate::{language::Language,state::{self,Ink},writing::{InkPad,PaperScale},saksham::ReadingCard};
 use dioxus::prelude::*;
-use serde::{Deserialize, Serialize};
-use std::{collections::BTreeSet, path::PathBuf};
-use content::{Card, PARAGRAPHS, READING};
-
-fn column(subject: &str) -> usize { usize::from(subject == "en") }
-
-#[derive(Clone, Default, Serialize, Deserialize)]
-#[serde(default)]
-struct ReadingProgress {
-    last: Option<String>,
-    completed: BTreeSet<String>,
-}
-
+use serde::{Serialize,Deserialize};
+use std::{collections::BTreeSet,path::PathBuf};
+#[cfg(test)] use content::{READING,PARAGRAPHS};
+fn column(subject:&str)->usize{usize::from(subject=="en")}
+#[derive(Clone,Default,Serialize,Deserialize)] #[serde(default)]
+struct ReadingProgress{last:Option<String>,completed:BTreeSet<String>}
 #[component]
-pub fn ReadingOnly(subject: String, language: Language, directory: PathBuf) -> Element {
-    let path = directory.join(format!("reading-only-{subject}.json"));
-    let (mut progress, loaded) = crate::persistence::use_loaded(|| state::load_local::<ReadingProgress>(&path).map_err(|e|e.to_string()));
-    let mut current = use_signal(|| progress.peek().last.as_ref().and_then(|id| READING.iter().position(|c|c.id == id)).unwrap_or(6));
-    let mut error = use_signal(String::new);
-    let save = use_callback(move |(index, done): (usize, bool)| {
-        let mut next = progress.peek().clone();
-        next.last = Some(READING[index].id.into());
-        if done { next.completed.insert(READING[index].id.into()); }
-        match state::save_local(&path, &next) {
-            Ok(()) => { progress.set(next); current.set(index); error.set(String::new()); }
-            Err(_) => error.set(language.text("पढ़ने की प्रगति नहीं सहेजी गई। फिर कोशिश करें।", "Reading progress could not be saved. Please try again.").into()),
-        }
-    });
-    let index = current();
-    let card = &READING[index];
-    let col = column(&subject);
-    let cards: Vec<_> = READING.iter().enumerate().filter(|(_,c)|c.grade == card.grade).collect();
-    let position = cards.iter().position(|(i,_)|*i == index).unwrap_or(0);
-    rsx! {
-        section { class: "literacy-library", "data-reading-only": "true",
-            h1 { {language.text("केवल पढ़ना", "Reading only")} }
-            if loaded.is_err() {
-                p { role: "alert", {language.text("पढ़ने की प्रगति नहीं खुली। दोबारा खोलें।", "Saved reading progress could not be opened. Reopen this page to retry.")} }
-            } else {
-                nav { class: "actions", aria_label: language.text("कक्षा", "Class"),
-                    for (level, first, label) in [(2, 6, language.text("कक्षा 2", "Class 2")), (1, 0, language.text("कक्षा 1 की नींव", "Class 1 foundations"))] {
-                        button { disabled: crate::exercise_lock::locked(), aria_pressed: card.grade == level,
-                            onclick: crate::exercise_lock::guard(move |_| save.call((first, false))), "{label}" }
-                    }
-                }
-                label { {language.text("पढ़ने का कार्ड", "Reading card")}
-                    select { value: "{index}", disabled: crate::exercise_lock::locked(), onchange: crate::exercise_lock::guard(move |e: Event<FormData>| {
-                        if let Ok(i) = e.value().parse::<usize>() { if i < READING.len() { save.call((i, false)); } }
-                    }),
-                        for (i, c) in &cards { option { value: "{i}", "{c.skill[col]}" } }
-                    }
-                }
-                h2 { "{card.skill[col]}" }
-                p { class: "passage reading-text", lang: "{subject}", "{card.text[col]}" }
-                p { role: "status", "{position + 1} / {cards.len()}" }
-                if progress.read().completed.contains(card.id) {
-                    p { role: "status", {language.text("पढ़ लिया", "Read")} }
-                }
-                div { class: "actions",
-                    button { disabled: crate::exercise_lock::locked() || position == 0,
-                        onclick: crate::exercise_lock::guard(move |_| save.call((index.saturating_sub(1), false))), {language.text("पिछला", "Previous")} }
-                    button { class: "primary", disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| save.call((index, true))), {language.text("पढ़ लिया चिह्नित करें", "Mark read")} }
-                    button { disabled: crate::exercise_lock::locked() || position + 1 == cards.len(),
-                        onclick: crate::exercise_lock::guard(move |_| save.call((index + 1, false))), {language.text("अगला", "Next")} }
-                }
-                if !error().is_empty() { p { role: "alert", "{error}" } }
-            }
-        }
-    }
+pub fn ReadingOnly(subject:String,language:Language,directory:PathBuf)->Element{
+ let bank=crate::saksham::reading();let path=directory.join(format!("reading-only-{subject}.json"));
+ let (mut progress,loaded)=crate::persistence::use_loaded(||state::load_local::<ReadingProgress>(&path).map_err(|e|e.to_string()));
+ let mut current=use_signal(||progress.peek().last.as_ref().and_then(|id|bank.iter().position(|c|&c.key()==id)).unwrap_or_else(||bank.iter().position(|c|c.grade==2).unwrap_or(0)));
+ let mut error=use_signal(String::new);
+ let save=use_callback(move |(index,done):(usize,bool)|{let bank=crate::saksham::reading();let Some(card)=bank.get(index)else{return};let mut next=progress.peek().clone();next.last=Some(card.key());if done{next.completed.insert(card.key());}match state::save_local(&path,&next){Ok(())=>{progress.set(next);current.set(index);error.set(String::new());},Err(e)=>error.set(format!("Reading progress could not be saved. Please try again. {e}"))}});
+ if bank.is_empty(){return rsx!{p{"This learning file has no reading cards."}};}
+ let index=current().min(bank.len()-1);let card=&bank[index];let col=column(&subject);
+ let cards:Vec<_>=bank.iter().enumerate().filter(|(_,c)|c.grade==card.grade).collect();let position=cards.iter().position(|(i,_)|*i==index).unwrap_or(0);
+ let levels:BTreeSet<_>=bank.iter().map(|c|c.grade).collect();
+ let previous=position.checked_sub(1).map(|p|cards[p].0);let next=cards.get(position+1).map(|(i,_)|*i);
+ rsx!{section{class:"literacy-library","data-reading-only":"true",
+ h1{{language.text("केवल पढ़ना","Reading only")}}
+ if loaded.is_err(){p{role:"alert","Saved reading progress could not be opened. Reopen this page to retry."}}
+ else{
+ nav{class:"actions",for level in levels.into_iter().rev(){
+  button{disabled:crate::exercise_lock::locked(),aria_pressed:card.grade==level,onclick:crate::exercise_lock::guard(move |_|{if let Some(first)=crate::saksham::reading().iter().position(|c|c.grade==level){save.call((first,false));}}),{if level==1{language.text("कक्षा 1 की नींव","Class 1 foundations").to_owned()}else{format!("{} {level}",language.text("कक्षा","Class"))}}}
+ }}
+ label{{language.text("पढ़ने का कार्ड","Reading card")}select{value:"{index}",disabled:crate::exercise_lock::locked(),onchange:crate::exercise_lock::guard(move |e:Event<FormData>|{if let Ok(i)=e.value().parse(){save.call((i,false));}}),for (i,c) in &cards{option{value:"{i}","{c.skill[col]}"}}}}
+ h2{"{card.skill[col]}"}p{class:"passage reading-text",lang:"{subject}","{card.text[col]}"}p{role:"status","{position+1} / {cards.len()}"}
+ if progress.read().completed.contains(&card.key()){p{role:"status",{language.text("पढ़ लिया","Read")}}}
+ div{class:"actions",
+ button{disabled:crate::exercise_lock::locked()||previous.is_none(),onclick:crate::exercise_lock::guard(move |_|{if let Some(i)=previous{save.call((i,false));}}),{language.text("पिछला","Previous")}}
+ button{disabled:crate::exercise_lock::locked(),class:"primary",onclick:crate::exercise_lock::guard(move |_|save.call((index,true))),{language.text("पढ़ लिया चिह्नित करें","Mark read")}}
+ button{disabled:crate::exercise_lock::locked()||next.is_none(),onclick:crate::exercise_lock::guard(move |_|{if let Some(i)=next{save.call((i,false));}}),{language.text("अगला","Next")}}
+ }if !error().is_empty(){p{role:"alert","{error}"}}
+ }}}
 }
-
 #[component]
-pub fn Handwriting(subject: String, language: Language, grade: u8, directory: PathBuf, scale: PaperScale, on_writing: EventHandler<u8>) -> Element {
-    let mut level = use_signal(|| grade);
-    let mut sentences = use_signal(|| false);
-    let mut selected = use_signal(|| None::<usize>);
-    if sentences() {
-        return rsx! {
-            button { disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| sentences.set(false)), {language.text("‹ लिखाई", "‹ Handwriting")} }
-            crate::tracing_practice::TracingPractice { subject, grade: level(), directory, language, scale, sentences_only: true }
-        };
-    }
-    let col = column(&subject);
-    rsx! {
-        section { class: "literacy-library", "data-handwriting-library": "true",
-            h1 { {language.text("वाक्य और अनुच्छेद की लिखाई", "Sentence and paragraph handwriting")} }
-            nav { class: "actions",
-                for g in [2, 1] {
-                    button { disabled: crate::exercise_lock::locked(), aria_pressed: level() == g,
-                        onclick: crate::exercise_lock::guard(move |_| { level.set(g); selected.set(None); }),
-                        {format!("{} {g}", language.text("कक्षा", "Class"))} }
-                }
-            }
-            div { class: "actions",
-                button { disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| sentences.set(true)), {language.text("वाक्य की ट्रेसिंग", "Sentence tracing")} }
-                button { disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| on_writing.call(level())), {language.text("वाक्य लेखन अभ्यास", "Sentence writing exercises")} }
-            }
-            h2 { {language.text("अनुच्छेद देखकर लिखो", "Copy a paragraph")} }
-            div { class: "cards",
-                for (i, card) in PARAGRAPHS.iter().enumerate().filter(|(_,c)|c.grade == level()) {
-                    button { disabled: crate::exercise_lock::locked(), aria_pressed: selected() == Some(i),
-                        onclick: crate::exercise_lock::guard(move |_| selected.set(Some(i))), "{card.skill[col]}" }
-                }
-            }
-            if let Some(index) = selected() {
-                ParagraphCopy { key: "{subject}-{index}", subject: subject.clone(), index, language, directory, scale }
-            }
-        }
-    }
+pub fn Handwriting(subject:String,language:Language,grade:u8,directory:PathBuf,scale:PaperScale,on_writing:EventHandler<u8>)->Element{
+ let bank=crate::saksham::paragraphs();let mut level=use_signal(||grade);let mut sentences=use_signal(||false);let mut selected=use_signal(||None::<usize>);
+ if sentences(){return rsx!{button{disabled:crate::exercise_lock::locked(),onclick:crate::exercise_lock::guard(move |_|sentences.set(false)),"‹ Handwriting"}crate::tracing_practice::TracingPractice{subject,grade:level(),directory,language,scale,sentences_only:true}};}
+ let col=column(&subject);
+ rsx!{section{class:"literacy-library","data-handwriting-library":"true",
+ h1{{language.text("वाक्य और अनुच्छेद की लिखाई","Sentence and paragraph handwriting")}}
+ nav{class:"actions",for g in crate::saksham::current().manifest.classes.iter().rev().copied(){button{disabled:crate::exercise_lock::locked(),aria_pressed:level()==g,onclick:crate::exercise_lock::guard(move |_|{level.set(g);selected.set(None);}),"Class {g}"}}}
+ div{class:"actions",button{disabled:crate::exercise_lock::locked(),onclick:crate::exercise_lock::guard(move |_|sentences.set(true)),{language.text("वाक्य की ट्रेसिंग","Sentence tracing")}}button{disabled:crate::exercise_lock::locked(),onclick:crate::exercise_lock::guard(move |_|on_writing.call(level())),{language.text("वाक्य लेखन अभ्यास","Sentence writing exercises")}}}
+ h2{{language.text("अनुच्छेद देखकर लिखो","Copy a paragraph")}}
+ div{class:"cards",for (i,card) in bank.iter().enumerate().filter(|(_,c)|c.grade==level()){button{disabled:crate::exercise_lock::locked(),aria_pressed:selected()==Some(i),onclick:crate::exercise_lock::guard(move |_|selected.set(Some(i))),"{card.skill[col]}"}}}
+ if let Some(index)=selected(){ParagraphCopy{key:"{subject}-{index}",subject:subject.clone(),index,language,directory,scale}}
+ }}
 }
-
-fn paragraph_path(directory: &std::path::Path, subject: &str, card: &Card) -> PathBuf {
-    directory.join(format!("paragraph-{subject}-{}-{}.json", card.grade, card.id))
-}
-
+fn paragraph_path(directory:&std::path::Path,subject:&str,card:&ReadingCard)->PathBuf{directory.join(format!("paragraph-{subject}-{}-{}.json",card.grade,card.key()))}
 #[component]
-fn ParagraphCopy(subject: String, index: usize, language: Language, directory: PathBuf, scale: PaperScale) -> Element {
-    let card = &PARAGRAPHS[index];
-    let path = paragraph_path(&directory, &subject, card);
-    let (mut draft, loaded) = crate::persistence::use_loaded(|| state::load_local::<Ink>(&path).map_err(|e|e.to_string()));
-    let failed = use_signal(|| false);
-    let writer = crate::persistence::use_saver(path, failed);
-    let save = use_callback(move |ink: Ink| { writer.call(ink.clone()); draft.set(ink); });
-    rsx! {
-        section { "data-paragraph-copy": "true",
-            p { class: "passage reading-text", lang: "{subject}", "{card.text[column(&subject)]}" }
-            p { {language.text("ऊपर का अनुच्छेद नीचे देखकर लिखो।", "Copy the paragraph above onto the lines below.")} }
-            if loaded.is_err() {
-                p { role: "alert", {language.text("सहेजी लिखाई नहीं खुली। दोबारा खोलें।", "Saved handwriting could not be opened. Reopen this model to retry.")} }
-            } else {
-                crate::exercise_lock::LockControl { language }
-                InkPad { id: "paragraph-copy-ink", model: "", initial: draft(), scale, language,
-                    paper: crate::content::Paper::for_subject(&subject), lines: if card.grade == 1 { 6 } else { 10 },
-                    full_sheet: true, available_width: true, on_ink: move |ink| save.call(ink) }
-                if failed() {
-                    p { role: "alert", {language.text("लिखाई नहीं सहेजी गई।", "Handwriting could not be saved.")} }
-                    button { disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| save.call(draft())), {language.text("फिर सहेजें", "Try saving again")} }
-                }
-            }
-        }
-    }
+fn ParagraphCopy(subject:String,index:usize,language:Language,directory:PathBuf,scale:PaperScale)->Element{
+ let bank=crate::saksham::paragraphs();let Some(card)=bank.get(index)else{return rsx!{p{"This paragraph is unavailable."}}};let path=paragraph_path(&directory,&subject,card);
+ crate::writing::use_paper_context(subject.clone(),card.grade);crate::writing::use_paper_identity(format!("paragraph/{subject}/{}",card.key()));
+ let (mut draft,loaded)=crate::persistence::use_loaded(||state::load_local::<Ink>(&path).map_err(|e|e.to_string()));let failed=use_signal(||false);let writer=crate::persistence::use_saver(path,failed);
+ let save=use_callback(move |ink:Ink|{writer.call(ink.clone());draft.set(ink);});
+ rsx!{section{"data-paragraph-copy":"true",p{class:"passage reading-text",lang:"{subject}","{card.text[column(&subject)]}"}p{{language.text("ऊपर का अनुच्छेद नीचे देखकर लिखो।","Copy the paragraph above onto the lines below.")}}
+ if loaded.is_err(){p{role:"alert","Saved handwriting could not be opened. Reopen this model to retry."}}
+ else{crate::exercise_lock::LockControl{language}InkPad{id:"paragraph-copy-ink",model:"",initial:draft(),scale,language,paper:crate::content::Paper::for_subject(&subject),lines:if card.grade==1{6}else{10},full_sheet:true,available_width:true,on_ink:move |ink|save.call(ink)}
+ if failed(){p{role:"alert","Handwriting could not be saved."}button{disabled:crate::exercise_lock::locked(),onclick:crate::exercise_lock::guard(move |_|save.call(draft())),"Try saving again"}}
+ }}}
 }
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -172,7 +90,7 @@ mod tests {
             assert_eq!(reopened.last, progress.last);
             assert_eq!(reopened.completed, progress.completed);
             let ink = vec![vec![vec![[0.1, 0.2], [0.4, 0.5]]]];
-            let path = paragraph_path(dir.path(), subject, &PARAGRAPHS[2]);
+            let path = paragraph_path(dir.path(), subject, &crate::saksham::paragraphs()[2]);
             state::save_local(&path, &ink).unwrap();
             assert_eq!(state::load_local::<Ink>(&path).unwrap(), ink);
         }

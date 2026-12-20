@@ -1,6 +1,6 @@
-mod home_plans;
-mod practice;
-mod observations;
+pub(crate) mod home_plans;
+pub(crate) mod practice;
+pub(crate) mod observations;
 
 use crate::{
     language::Language,
@@ -16,6 +16,7 @@ pub fn AbaLearning(
     data: Signal<State>,
     commit: Callback<State>,
     directory: std::path::PathBuf,
+    observation_directory:std::path::PathBuf,
     save_pin: Callback<crate::state::Pin, Result<(), String>>,
 ) -> Element {
     let mut tab = use_signal(|| 0u8);
@@ -45,7 +46,7 @@ pub fn AbaLearning(
                 button { disabled: crate::exercise_lock::locked(), class: if tab() == 4 { "primary" } else { "" }, aria_pressed: tab() == 4, onclick: crate::exercise_lock::guard(move |_| tab.set(4)), {language.text("व्यवहार अवलोकन", "Behaviour observations")} }
             }
             if tab() == 4 {
-                observations::Observations { data, save_pin, directory: directory.clone(), language }
+                observations::Observations { data, save_pin, directory: observation_directory, language }
             } else if tab() == 1 {
                 Checklist { date, language, data, commit, on_practice: move |id| { selected.set(id); tab.set(3); } }
             } else if tab() == 2 || tab() == 3 {
@@ -233,13 +234,14 @@ fn Checklist(
     commit: Callback<State>,
     on_practice: EventHandler<String>,
 ) -> Element {
+    let plans=crate::saksham::aba_plans();
     let snapshot = data.read();
     let completed = snapshot.aba_practice.get(&date.to_string());
-    let total: usize = home_plans::PLANS
-        .iter()
+    let total: usize = plans.iter()
         .map(|plan| plan.activities.len())
         .sum();
-    let count = completed.map_or(0, |items| items.len());
+    let visible:std::collections::BTreeSet<_>=plans.iter().flat_map(|p|p.activities.iter().map(|a|a.key())).collect();
+    let count = completed.map_or(0, |items| items.iter().filter(|id|visible.contains(id.as_str())).count());
     let progress = match language {
         Language::Hindi => format!("{total} में से {count} अभ्यास पूरे"),
         Language::English => format!("{count} of {total} practised"),
@@ -251,23 +253,23 @@ fn Checklist(
             h2 { "{heading}" }
             p { aria_live: "polite", "{full_date(date, language)} · {progress}" }
             p { {language.text("साथ में अभ्यास करने के बाद उस गतिविधि पर सही का निशान लगाएँ। हर दिन नई सूची शुरू होती है।", "Tick each activity after you practise it together. The checklist starts fresh each day.")} }
-            for plan in home_plans::PLANS {
+            for plan in plans.iter() {
                 section { class: "aba-plan", key: "{plan.title}",
-                    h3 { {language.text(plan.hindi_title, plan.title)} }
+                    h3 { {language.text(&plan.hindi_title, &plan.title)} }
                     ul { class: "aba-checklist",
-                        for item in plan.activities {
+                        for item in plan.activities.iter().cloned() {
                             li { key: "{item.id}",
                                 label {
-                                    input { r#type: "checkbox", checked: completed.is_some_and(|items| items.contains(item.id)),
-                                        onchange: move |event| {
+                                    input { r#type: "checkbox", checked: completed.is_some_and(|items| items.contains(&item.key())),
+                                        onchange: {let id=item.key();move |event| {
                                             let mut next = data.peek().clone();
-                                            next.mark_aba_practice(date, item.id, event.checked());
+                                            next.mark_aba_practice(date, &id, event.checked());
                                             commit.call(next);
-                                        },
+                                        }},
                                     }
                                     span {
-                                        strong { {language.text(item.hindi_title, item.title)} }
-                                        small { {language.text(item.hindi_prompt, item.prompt)} }
+                                        strong { {language.text(&item.hindi_title, &item.title)} }
+                                        small { {language.text(&item.hindi_prompt, &item.prompt)} }
                                     }
                                 }
                                 button { disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| on_practice.call(item.id.to_string())), {language.text("अभ्यास खोलें", "Open practice")} }

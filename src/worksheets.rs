@@ -10,8 +10,10 @@ use dioxus::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf, sync::LazyLock};
 
-#[derive(Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub(crate) struct Sheet {
+    #[serde(default)]
+    pub(crate) revision: u32,
     pub(crate) id: String,
     pub(crate) subject: String,
     pub(crate) grade: u8,
@@ -22,7 +24,7 @@ pub(crate) struct Sheet {
     pub(crate) tasks: Vec<Task>,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub(crate) struct Task {
     pub(crate) prompt: String,
     #[serde(default)]
@@ -37,7 +39,7 @@ pub(crate) struct Task {
     pub(crate) action: Action,
 }
 
-#[derive(Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
 pub(crate) enum Action {
     Choice { options: Vec<String>, correct: usize },
@@ -49,7 +51,7 @@ pub(crate) enum Action {
     Adult,
 }
 
-pub(crate) static SHEETS: LazyLock<Vec<Sheet>> = LazyLock::new(|| {
+pub(crate) static DEFAULT_SHEETS: LazyLock<Vec<Sheet>> = LazyLock::new(|| {
     serde_json::from_str(include_str!("content/worksheets.json"))
         .expect("bundled worksheets are valid")
 });
@@ -91,14 +93,15 @@ pub fn Worksheets(
     let mut active = use_signal(|| None::<usize>);
     let title = language.text("कार्यपत्रक", "Worksheets");
     if let Some(index) = active() {
-        let path = directory.join(format!("worksheet-{}.json", SHEETS[index].id));
+        let path = directory.join(format!("worksheet-{}.json", sheets()[index].storage_id()));
         return rsx! {
             Practice { key: "{index}", index, path, language, scale,
                 on_back: move |_| active.set(None) }
         };
     }
+    let bank=sheets();
     let mut packs = Vec::new();
-    for sheet in SHEETS.iter().filter(|sheet| sheet.subject == subject && sheet.grade == grade) {
+    for sheet in bank.iter().filter(|sheet| sheet.subject == subject && sheet.grade == grade) {
         if !packs.contains(&sheet.pack.as_str()) {
             packs.push(sheet.pack.as_str());
         }
@@ -110,7 +113,7 @@ pub fn Worksheets(
             for pack in packs {
                 h2 { "{pack}" }
                 div { class: "subject-cards worksheet-list",
-                    for (index, sheet) in SHEETS.iter().enumerate().filter(|(_, sheet)|
+                    for (index, sheet) in sheets().iter().enumerate().filter(|(_, sheet)|
                         sheet.subject == subject && sheet.grade == grade && sheet.pack == pack) {
                         button { key: "{sheet.id}", class: "subject-card",
                             onclick: move |_| active.set(Some(index)), "{sheet.title}" }
@@ -129,7 +132,7 @@ fn Practice(
     scale: PaperScale,
     on_back: EventHandler<()>,
 ) -> Element {
-    let sheet = &SHEETS[index];
+    let sheet = &sheets()[index];
     let (mut progress, saved) = crate::persistence::use_loaded(|| state::load_local::<Progress>(&path).map_err(|error| error.to_string()));
     let failed = use_signal(|| false);
     let mut paused = use_signal(|| false);
@@ -223,7 +226,9 @@ pub(crate) fn Exercise(
     on_edit: EventHandler<Draft>,
     on_next: EventHandler<()>,
 ) -> Element {
-    let sheet = &SHEETS[sheet];
+    let sheet = &sheets()[sheet];
+    crate::writing::use_paper_context(sheet.subject.clone(),sheet.grade);
+    crate::writing::use_paper_identity(format!("worksheet/{}/{}",sheet.storage_id(),position));
     let task = &sheet.tasks[position];
     let answer_choices = use_signal(|| match &task.action {
         Action::Choice {options,correct}=>crate::choices::four(&crate::content::Question {
@@ -403,7 +408,7 @@ mod tests {
             "🐘 Elephant", "🐐 Goat", "🐦 Bird", "🐟 Fish", "🦁 Lion",
             "↑ North", "← West", "→ East", "↓ South",
         ];
-        for sheet in SHEETS.iter().filter(|sheet| sheet.subject == "hi") {
+        for sheet in sheets().iter().filter(|sheet| sheet.subject == "hi") {
             let directions = [&*sheet.title, &*sheet.adult].into_iter().chain(
                 sheet.tasks.iter().flat_map(|task| {
                     [&*task.prompt, &*task.context, &*task.hint]
@@ -419,7 +424,8 @@ mod tests {
     fn all_supplied_packs_have_unique_sheets_and_valid_tasks() {
         let mut ids = HashSet::new();
         let mut packs = BTreeSet::new();
-        for sheet in SHEETS.iter() {
+        let bank=sheets();
+        for sheet in bank.iter() {
             assert!(ids.insert(&sheet.id), "duplicate sheet {}", sheet.id);
             assert!((1..=2).contains(&sheet.grade));
             assert!(matches!(sheet.subject.as_str(), "hi" | "en" | "math"));
@@ -446,10 +452,14 @@ mod tests {
         assert_eq!(ids.len(), 150);
         for subject in ["hi", "math", "en"] {
             for grade in [1, 2] {
-                assert_eq!(SHEETS.iter().filter(|sheet| sheet.subject == subject && sheet.grade == grade)
+                assert_eq!(sheets().iter().filter(|sheet| sheet.subject == subject && sheet.grade == grade)
                     .map(|sheet| &sheet.pack).collect::<HashSet<_>>().len(), 2);
             }
         }
     }
 }
 
+
+pub(crate) fn sheets() -> std::sync::Arc<Vec<Sheet>> { crate::saksham::worksheets() }
+
+impl Sheet{pub fn storage_id(&self)->String{if self.revision==0{self.id.clone()}else{format!("{}@{}",self.id,self.revision)}}}

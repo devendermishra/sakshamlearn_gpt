@@ -110,13 +110,13 @@ mod tests {
             }
         }
         for s in crate::content::BUNDLED.iter() {for original in &s.topics {
-          for t in [original,crate::content::english_math_topic(original)].into_iter().take(if s.id=="math"{2}else{1}) {
+          for t in [original,&crate::content::english_math_topic(original)].into_iter().take(if s.id=="math"{2}else{1}) {
             for q in &t.recall{check(q);}
             for e in &t.exercises { match &e.kind {
                 crate::content::Kind::Choice(q)|crate::content::Kind::Picture(_,q)|crate::content::Kind::Read(_,q)|crate::content::Kind::Listen(_,q)|crate::content::Kind::Answer(_,q)|crate::content::Kind::Count{question:q,..}=>check(q),_=>{}
             }}
         }}}
-        for s in crate::worksheets::SHEETS.iter() {for t in &s.tasks {
+        for s in crate::saksham::worksheets().iter() {for t in &s.tasks {
             if let crate::worksheets::Action::Choice{options,correct}=&t.action {
                 check(&Question{prompt:t.prompt.clone(),options:options.clone(),answer:*correct});
             }

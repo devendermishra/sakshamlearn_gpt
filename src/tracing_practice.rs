@@ -7,7 +7,7 @@ use crate::{
 use dioxus::prelude::*;
 use std::{collections::BTreeSet, path::PathBuf};
 
-#[derive(Clone, Copy, PartialEq)]
+#[derive(Clone, Copy, Debug, PartialEq)]
 enum Set {
     HindiLetters,
     Barakhadi(usize),
@@ -39,32 +39,33 @@ impl Set {
     }
 }
 
-struct Model {
-    id: String,
-    text: String,
+#[derive(Clone,serde::Serialize,serde::Deserialize)]
+pub(crate) struct Model {
+    pub id: String,
+    pub text: String,
 }
 
-fn hindi_consonants() -> Vec<String> {
+pub(crate) fn default_hindi_consonants() -> Vec<String> {
     content::BUNDLED.iter().filter(|s|s.id=="hi").flat_map(|s|&s.topics)
         .filter(|t|t.grade==1 && t.group.id=="barakhadi").map(|t|t.title.clone()).collect()
 }
 
-fn hindi_letters() -> Vec<String> {
+pub(crate) fn default_hindi_letters() -> Vec<String> {
     let mut letters: Vec<String> = content::BUNDLED.iter().filter(|s|s.id=="hi").flat_map(|s|&s.topics)
         .filter(|t|t.grade==1 && t.id.starts_with("vowels-"))
         .flat_map(|t|&t.exercises).filter_map(|e|match &e.kind {Kind::Trace{model,..}=>Some(model.clone()),_=>None}).collect();
-    letters.extend(hindi_consonants());
+    letters.extend(default_hindi_consonants());
     letters
 }
 
-fn models(subject: &str, grade: u8, set: Set) -> Vec<Model> {
+fn default_models(subject: &str, grade: u8, set: Set) -> Vec<Model> {
     match set {
-        Set::HindiLetters => hindi_letters().into_iter().map(|text| Model{id:format!("letter-{text}"),text}).collect(),
+        Set::HindiLetters => default_hindi_letters().into_iter().map(|text| Model{id:format!("letter-{text}"),text}).collect(),
         Set::Capitals | Set::SmallLetters => {
             let letters = if set==Set::Capitals {b'A'..=b'Z'} else {b'a'..=b'z'};
             letters.map(|ch|Model{id:format!("letter-{}",ch as char),text:(ch as char).to_string()}).collect()
         }
-        Set::Barakhadi(index) => hindi_consonants().get(index).map(|letter| {
+        Set::Barakhadi(index) => default_hindi_consonants().get(index).map(|letter| {
             ["","ा","ि","ी","ु","ू","े","ै","ो","ौ","ं","ः"].iter().enumerate()
                 .map(|(form,matra)|Model{id:format!("barakhadi-{letter}-{form}"),text:format!("{letter}{matra}")}).collect()
         }).unwrap_or_default(),
@@ -194,6 +195,7 @@ pub fn TracingPractice(
     scale: PaperScale,
     #[props(default)] sentences_only: bool,
 ) -> Element {
+    crate::writing::use_paper_context(subject.clone(),grade);
     let mut set = use_signal(|| if sentences_only { Some(Set::Sentences) } else { None::<Set> });
     let mut position = use_signal(|| 0usize);
     let math = subject == "math";
@@ -481,4 +483,15 @@ mod tests {
             "56+44=100"
         );
     }
+}
+
+fn set_key(set:Set)->String{match set{Set::HindiLetters=>"hindi-letters".into(),Set::Barakhadi(i)=>format!("barakhadi-{i}"),Set::Capitals=>"capitals".into(),Set::SmallLetters=>"small-letters".into(),Set::Words=>"words".into(),Set::Sentences=>"sentences".into(),Set::Numbers=>"numbers".into(),Set::Addition=>"addition".into(),Set::Table(i)=>format!("table-{i}")}}
+fn hindi_consonants()->Vec<String>{crate::saksham::current().materials.hindi_consonants.clone()}
+fn models(subject:&str,grade:u8,set:Set)->Vec<Model>{crate::saksham::current().materials.tracing.get(&format!("{subject}/{grade}/{}",set_key(set))).cloned().unwrap_or_default()}
+pub(crate) fn bundled_models()->std::collections::BTreeMap<String,Vec<Model>>{
+ let mut result=std::collections::BTreeMap::new();for grade in [1,2]{for subject in ["hi","en","math"]{
+ let mut sets=match subject{"hi"=>vec![Set::HindiLetters,Set::Words,Set::Sentences],"en"=>vec![Set::Capitals,Set::SmallLetters,Set::Words,Set::Sentences],_=>vec![Set::Numbers,Set::Addition]};
+ if subject=="hi"{sets.extend((0..default_hindi_consonants().len()).map(Set::Barakhadi));}if subject=="math"{sets.extend((1..=10).map(Set::Table));}
+ for set in sets{result.insert(format!("{subject}/{grade}/{}",set_key(set)),default_models(subject,grade,set));}
+ }}result
 }

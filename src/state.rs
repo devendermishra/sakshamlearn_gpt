@@ -99,7 +99,7 @@ impl DailyRecall {
                     provenance: crate::assessment::bundled(subject,topic).then(||(subject.into(), topic.progress_id(), index)),
                     title: topic.title.clone(),
                     question: topic.recall[index].clone(),
-                    english: english.and_then(|item| item.recall.get(index)
+                    english: english.as_ref().and_then(|item| item.recall.get(index)
                         .map(|question| (item.title.clone(), question.clone()))),
                 });
             }
@@ -149,6 +149,8 @@ pub struct HelperDraft {
 
 #[derive(Clone, Serialize, Deserialize)]
 pub struct Sample {
+    #[serde(default,skip_serializing_if="Option::is_none")]
+    pub paper_spec:Option<crate::saksham::PaperSpec>,
     #[serde(default)]
     pub paper: Paper,
     pub label: String,
@@ -354,7 +356,8 @@ pub fn load(path: &Path) -> io::Result<State> {
 }
 
 pub fn save(path: &Path, state: &State) -> io::Result<()> {
-    save_local(path, state)
+    save_local(path, state)?;
+    crate::pack_store::save_preferences(state)
 }
 
 pub fn load_local<T: serde::de::DeserializeOwned + Default>(path: &Path) -> io::Result<T> {
@@ -426,6 +429,7 @@ mod tests {
         state.samples.insert(
             "sample".into(),
             Sample {
+                paper_spec:None,
                 solution: None,
                 correct: None,
                 label: "स्वर".into(),

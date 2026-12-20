@@ -12,6 +12,15 @@ import android.view.WindowInsetsController
 typealias BuildConfig = org.saksham.learn.BuildConfig
 
 class MainActivity : WryActivity() {
+    fun chooseSakshamFile() { SakshamDocuments.choose(this) }
+    fun takeSakshamFile(): String = SakshamDocuments.takeSelection()
+    fun shareSakshamFile(name: String) { SakshamDocuments.share(this, name) }
+    fun takeSakshamShare(): String = SakshamDocuments.takeShare()
+    @Deprecated("Activity result API used by the Wry host")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        SakshamDocuments.result(this, requestCode, resultCode, data)
+    }
     private var sakshamWebView: WebView? = null
     private var resumed = false
     private var lifecycleGeneration = 0

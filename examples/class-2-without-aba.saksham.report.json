@@ -1,0 +1,37 @@
+{
+  "aba": false,
+  "archive_bytes": 5165195,
+  "assets": 118,
+  "basic": 68,
+  "classes": [
+    2
+  ],
+  "expanded_asset_bytes": 5523272,
+  "id": "class-2-without-aba",
+  "plans": [
+    {
+      "days": 60,
+      "tasks": 1560
+    }
+  ],
+  "revision": 1,
+  "subjects": [
+    {
+      "exercises": 46,
+      "id": "hi",
+      "topics": 9
+    },
+    {
+      "exercises": 93,
+      "id": "en",
+      "topics": 30
+    },
+    {
+      "exercises": 109,
+      "id": "math",
+      "topics": 41
+    }
+  ],
+  "title": "Class 2 · English, Hindi, Mathematics and Basic · without ABA Learning",
+  "worksheets": 100
+}

@@ -33,7 +33,7 @@ pub struct ActivityMemory(pub Signal<ActivityDraft>);
 pub(crate) struct RequireCorrect;
 fn requires_correct() -> bool { try_consume_context::<RequireCorrect>().is_some() }
 #[derive(Clone, Copy)]
-struct AssessmentMemory(Signal<crate::assessment::Context>);
+pub(crate) struct AssessmentMemory(pub Signal<crate::assessment::Context>);
 fn note_error() {
     if let Some(mut m) = try_consume_context::<AssessmentMemory>() { m.0.write().prior_errors = true; }
 }
@@ -732,6 +732,8 @@ pub fn Activity(
     #[props(default)] revision_source: Option<(Ink, usize)>,
     on_input: EventHandler<Input>,
 ) -> Element {
+    let paper_identity=try_consume_context::<crate::writing::PaperIdentity>().map(|k|(k.0)()).unwrap_or_else(||rough_key.clone().unwrap_or_else(||format!("activity/{kind:?}")));
+    crate::writing::use_paper_identity(paper_identity);
     let memory = try_use_context::<ActivityMemory>();
     let mut evidence = use_signal(|| memory.and_then(|m|m.0.peek().assessment.clone()).unwrap_or_default());
     use_context_provider(|| AssessmentMemory(evidence));
@@ -887,6 +889,7 @@ pub fn RememberedActivity(
     #[props(default)] handwriting: bool, #[props(default)] revision_source: Option<(Ink,usize)>,
     on_input: EventHandler<Input>,
 ) -> Element {
+    crate::writing::use_paper_identity(memory_key.clone());
     let rough_key = math.then(|| memory_key.clone());
     let memory = use_signal(||data.peek().activity_drafts.get(&memory_key).cloned().unwrap_or_default());
     use_context_provider(||ActivityMemory(memory));

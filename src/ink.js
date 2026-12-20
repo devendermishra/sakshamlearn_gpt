@@ -1,4 +1,4 @@
-const {id, model, initial, readonly, square, plain, englishPaper, digitWidth = 0, equationWidth = 0, lineTrace = false, fullSheet = false, availableWidth = false, alphabetRow = false, blankColumns = 1, noteColumns = 0, lines, allowMouse, english, sentenceWidth, tableTrace = null} = config;
+const {id, model, initial, readonly, square, plain, ruled = false, englishPaper, digitWidth = 0, equationWidth = 0, lineTrace = false, fullSheet = false, availableWidth = false, alphabetRow = false, blankColumns = 1, noteColumns = 0, lines, allowMouse, english, sentenceWidth, tableTrace = null} = config;
 const container = document.getElementById(id);
 if (!container) return;
 // Placement is paper decoration, separate from the model mask and saved ink.
@@ -322,6 +322,7 @@ function paper(index) {
         canvas.width = Math.max(1, Math.min(1800, Math.round(width * 2)));
         canvas.height = Math.max(1, Math.min(1800, Math.round(height * 2)));
     }
+    if (ruled && !fullSheet) {const style=getComputedStyle(container);canvas.width=Math.max(1,Math.min(1800,Math.round(parseFloat(style.getPropertyValue("--cell"))*2)));canvas.height=Math.max(1,Math.round(parseFloat(style.getPropertyValue("--height"))*2));}
     canvas.dataset.baseWidth = canvas.width;
     if (resizeWidth) canvas.width = Math.max(1, Math.round(canvas.width * widthRatio));
     canvas.dataset.cell = index;

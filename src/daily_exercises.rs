@@ -21,9 +21,9 @@ use std::{
 const VERSION: u32 = 2;
 const SUBJECTS: [&str; 4] = ["en", "hi", "math", "basic"];
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case")]
-enum Source {
+pub(crate) enum Source {
     Lesson {
         topic: String,
         index: usize,
@@ -38,14 +38,14 @@ enum Source {
     },
 }
 
-#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
-struct Task {
-    id: String,
-    subject: String,
-    grade: u8,
-    goal: String,
-    source_label: String,
-    source: Source,
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub(crate) struct Task {
+    pub(crate) id: String,
+    pub(crate) subject: String,
+    pub(crate) grade: u8,
+    pub(crate) goal: String,
+    pub(crate) source_label: String,
+    pub(crate) source: Source,
 }
 
 impl Task {
@@ -58,21 +58,22 @@ impl Task {
     }
 }
 
-#[derive(Clone, Serialize)]
-struct Day {
-    number: usize,
-    tasks: Vec<Task>,
+#[derive(Clone, Serialize, Deserialize)]
+pub(crate) struct Day {
+    pub(crate) number: usize,
+    pub(crate) tasks: Vec<Task>,
 }
 
-#[derive(Serialize)]
-struct Manifest {
-    id: PlanId,
-    version: u32,
-    days: Vec<Day>,
+#[derive(Clone, Serialize, Deserialize)]
+pub(crate) struct Manifest {
+    pub(crate) id: PlanId,
+    pub(crate) version: u32,
+    pub(crate) days: Vec<Day>,
 }
 
-fn topic(subject: &str, id: &str, language: Language) -> &'static Topic {
-    let topic = content::BUNDLED
+fn topic(subject: &str, id: &str, language: Language) -> Topic {
+    let bank=crate::saksham::subjects();
+    let topic = bank
         .iter()
         .find(|s| s.id == subject)
         .unwrap()
@@ -83,7 +84,7 @@ fn topic(subject: &str, id: &str, language: Language) -> &'static Topic {
     if subject == "math" && language == Language::English {
         content::english_math_topic(topic)
     } else {
-        topic
+        topic.clone()
     }
 }
 
@@ -135,7 +136,7 @@ fn lesson_units(subject: &str, grade: u8) -> Vec<Vec<Task>> {
             }]);
         }
     }
-    for sheet in worksheets::SHEETS
+    for sheet in worksheets::DEFAULT_SHEETS
         .iter()
         .filter(|s| s.subject == subject && s.grade == grade)
     {
@@ -189,8 +190,8 @@ fn build_manifest() -> Manifest {
             assert_eq!(position, units.len());
         }
     }
-    for (index, sheet) in basic::SHEETS.iter().enumerate() {
-        let day = index * 60 / basic::SHEETS.len();
+    for (index, sheet) in basic::DEFAULT_SHEETS.iter().enumerate() {
+        let day = index * 60 / basic::DEFAULT_SHEETS.len();
         days[day].tasks.push(Task {
             id: format!("basic/{}/{}", sheet.page, sheet.row),
             subject: "basic".into(),
@@ -211,27 +212,23 @@ static PLAN: LazyLock<Manifest> = LazyLock::new(build_manifest);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
-enum PlanId {
+pub(crate) enum PlanId {
     #[default]
     Combined,
     Class1,
     Class2,
+    File,
 }
 impl PlanId {
-    fn label(self) -> &'static str {
+    fn label(self) -> String {
         match self {
-            Self::Combined => "Combined · 60 days",
-            Self::Class1 => "Class 1 · 30 days",
-            Self::Class2 => "Class 2 · 60 days",
+            Self::Combined => "Combined · 60 days".into(),
+            Self::Class1 => "Class 1 · 30 days".into(),
+            Self::Class2 => "Class 2 · 60 days".into(),
+            Self::File => crate::saksham::current().manifest.title.clone(),
         }
     }
-    fn manifest(self) -> &'static Manifest {
-        match self {
-            Self::Combined => &PLAN,
-            Self::Class1 => &CLASS1,
-            Self::Class2 => &CLASS2,
-        }
-    }
+    fn manifest(self) -> std::sync::Arc<Manifest> { let pack=crate::saksham::current(); pack.plans.get(&self).cloned().unwrap_or_else(||pack.plans.values().next().unwrap().clone()) }
 }
 fn class_manifest(id: PlanId) -> Manifest {
     if id == PlanId::Class1 {
@@ -303,7 +300,7 @@ struct Location {
 struct Progress {
     #[serde(skip)]
     render_revision: u64,
-    version: u32,
+    pub(crate) version: u32,
     #[serde(default)]
     selected_plan: PlanId,
     #[serde(default)]
@@ -384,7 +381,7 @@ impl Progress {
         }
     }
 
-    fn plan(&self) -> &'static Manifest {
+    fn plan(&self) -> std::sync::Arc<Manifest> {
         self.selected_plan.manifest()
     }
     fn switch_plan(&mut self, id: PlanId) {
@@ -450,7 +447,7 @@ impl Progress {
             let topic = topic(&task.subject, id, Language::Hindi);
             let step = Step {
                 subject: &task.subject,
-                topic,
+                topic: &topic,
                 index: *index,
                 review: false,
             };
@@ -499,7 +496,7 @@ impl Progress {
         let topic = topic(&task.subject, id, language);
         let step = Step {
             subject: &task.subject,
-            topic,
+            topic: &topic,
             index: *index,
             review: false,
         };
@@ -542,6 +539,9 @@ impl Progress {
 
 fn load(path: &Path) -> Result<Progress, String> {
     let mut progress = state::load_local::<Progress>(path).map_err(|e| e.to_string())?;
+    let pack=crate::saksham::current();
+    if !pack.plans.contains_key(&progress.selected_plan){progress.selected_plan=*pack.plans.keys().next().unwrap();}
+    progress.lessons.catalog.base=Some(pack.curriculum.subjects.clone());
     // V1 source IDs and work remain unchanged; navigation belonged to Combined.
     if progress.version == 1 {
         progress.version = VERSION;
@@ -553,18 +553,21 @@ fn load(path: &Path) -> Result<Progress, String> {
             "This saved plan uses a different version. Its work has been preserved.".into(),
         );
     }
+    if pack.manifest.id!="saksham-default"{
+        progress.day=progress.day.clamp(1,progress.plan().days.len());
+        if progress.active.as_ref().is_some_and(|id|!progress.plan().days[progress.day-1].tasks.iter().any(|t|&t.id==id)){progress.active=None;}
+        progress.locations.retain(|id,_|pack.plans.contains_key(id));
+    }
     if !(1..=progress.plan().days.len()).contains(&progress.day) {
         return Err("Saved day is invalid. Its work has been preserved.".into());
     }
-    let ids: BTreeSet<_> = PLAN
-        .days
-        .iter()
-        .flat_map(|d| d.tasks.iter().map(|t| t.id.as_str()))
+    let ids: BTreeSet<_> = pack.plans.values().flat_map(|p|p.days.iter())
+        .flat_map(|d| d.tasks.iter().map(|t| t.id.clone()))
         .collect();
     if progress
         .completed
         .iter()
-        .any(|id| !ids.contains(id.as_str()))
+        .any(|id| !ids.contains(id.as_str())) && pack.manifest.id=="saksham-default"
         || progress.active.as_ref().is_some_and(|id| {
             !progress.plan().days[progress.day - 1]
                 .tasks
@@ -589,7 +592,7 @@ fn load(path: &Path) -> Result<Progress, String> {
         }
     }
     // Recover older saves whose wrong choice was allowed to count as complete.
-    for task in PLAN.days.iter().flat_map(|d| &d.tasks) {
+    for task in pack.plans.values().flat_map(|p|p.days.iter()).flat_map(|d| &d.tasks) {
         let Some(draft) = progress.answers.get(&task.id) else { continue; };
         let answer = match &task.source {
             Source::Lesson { topic: id, index, recall } => {
@@ -615,14 +618,8 @@ fn load(path: &Path) -> Result<Progress, String> {
     Ok(progress)
 }
 
-fn subject_name(subject: &str) -> &'static str {
-    match subject {
-        "en" => "English",
-        "hi" => "हिंदी",
-        "math" => "Mathematics · गणित",
-        _ => "Basic · बुनियादी अभ्यास",
-    }
-}
+fn subject_name(subject:&str)->String{match subject{"en"=>"English · अंग्रेज़ी".into(),"hi"=>"हिंदी · Hindi".into(),"math"=>"Mathematics · गणित".into(),"basic"=>"Basic · बुनियादी अभ्यास".into(),_=>crate::saksham::subjects().iter().find(|s|s.id==subject).map(|s|s.name.clone()).unwrap_or_else(||subject.to_owned())}}
+fn daily_subjects()->Vec<String>{let pack=crate::saksham::current();let mut ids:Vec<_>=["en","hi","math"].into_iter().filter(|id|pack.curriculum.subjects.iter().any(|s|s.id==*id)).map(str::to_owned).collect();for s in pack.curriculum.subjects.iter(){if !ids.contains(&s.id){ids.push(s.id.clone());}}if pack.manifest.modules.basic{ids.push("basic".into());}ids}
 
 #[component]
 pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperScale, evidence_save: Callback<Vec<crate::assessment::Attempt>,Result<(),String>>) -> Element {
@@ -655,7 +652,7 @@ pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperS
     }
     let current = progress.read();
     let plan = current.plan();
-    let day = &plan.days[current.day - 1];
+    let day = plan.days[current.day - 1].clone();
     let grade = match current.selected_plan {
         PlanId::Combined => {
             if day.number <= 30 {
@@ -666,18 +663,19 @@ pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperS
         }
         PlanId::Class1 => 1,
         PlanId::Class2 => 2,
+        PlanId::File => crate::saksham::current().manifest.classes[0],
     };
     let active = current
         .active
         .as_ref()
         .and_then(|id| day.tasks.iter().find(|t| &t.id == id))
         .cloned();
-    let finished_days = plan.days.iter().filter(|d| current.day_complete(d)).count();
+    let finished_days = plan.days.iter().filter(|d| current.day_complete(&d)).count();
     rsx! {
         section { class: "daily-pane", "data-plan-version": "{VERSION}",
             h1 { "Daily exercise plans · रोज़ के अभ्यास" }
             nav { class: "actions", aria_label: "Choose a lesson plan",
-                for id in [PlanId::Combined, PlanId::Class1, PlanId::Class2] {
+                for id in crate::saksham::current().plans.keys().copied() {
                     button { disabled: crate::exercise_lock::locked(), aria_pressed: current.selected_plan == id,
                         onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.switch_plan(id); persist.call(n); }),
                         "{id.label()}"
@@ -718,32 +716,32 @@ pub fn DailyExercises(directory: PathBuf, math_language: Language, scale: PaperS
                 details {
                     summary { "Choose a day · दिन चुनें" }
                     nav { class: "daily-days", aria_label: "Choose a day",
-                        for d in &plan.days {
+                        for d in plan.days.iter().cloned() {
                             button { disabled: crate::exercise_lock::locked(), "data-day": "{d.number}", aria_pressed: current.day==d.number,
                                 onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.day=d.number; n.active=None; n.paused=false; persist.call(n); }),
-                                "{d.number}" if current.day_complete(d) { " ✓" }
+                                "{d.number}" if current.day_complete(&d) { " ✓" }
                             }
                         }
                     }
                 }
                 h2 { "Day {day.number} · दिन {day.number} · Class {grade}" }
                 p { "{day.tasks.iter().filter(|t| current.completed.contains(&t.id)).count()} / {day.tasks.len()} tasks complete · अभ्यास पूरे" }
-                if current.day_complete(day) { p { role: "status", "✓ Day complete · दिन पूरा" } }
+                if current.day_complete(&day) { p { role: "status", "✓ Day complete · दिन पूरा" } }
                 div { class: "daily-sections",
-                    for subject in SUBJECTS {
-                        section { class: "daily-subject", "data-daily-subject": subject,
-                            h2 { "{subject_name(subject)}" }
+                    for subject in daily_subjects() {
+                        section { class: "daily-subject", "data-daily-subject": subject.clone(),
+                            h2 { "{subject_name(&subject)}" }
                             p { "{day.tasks.iter().filter(|t| t.subject==subject && current.completed.contains(&t.id)).count()} / {day.tasks.iter().filter(|t| t.subject==subject).count()} tasks · अभ्यास" }
-                            button { disabled: crate::exercise_lock::locked() || !day.tasks.iter().any(|t| t.subject==subject), class: "primary", onclick: crate::exercise_lock::guard(move |_| {
+                            button { disabled: crate::exercise_lock::locked() || !day.tasks.iter().any(|t| t.subject==subject), class: "primary", onclick: {let subject=subject.clone();crate::exercise_lock::guard(move |_| {
                                 let mut n=progress();
                                 let tasks=&n.plan().days[n.day-1].tasks;
-                                n.active=n.correction(Some(n.day), Some(subject)).map(|(_, id)| id).or_else(|| tasks.iter().find(|t| t.subject==subject && !n.completed.contains(&t.id))
+                                n.active=n.correction(Some(n.day), Some(&subject)).map(|(_, id)| id).or_else(|| tasks.iter().find(|t| t.subject==subject && !n.completed.contains(&t.id))
                                     .or_else(|| tasks.iter().find(|t| t.subject==subject)).map(|t| t.id.clone()));
                                 persist.call(n);
-                            }), "Start / Resume · शुरू / जारी" }
+                            })}, "Start / Resume · शुरू / जारी" }
                             details { summary { "Goals and exercises · लक्ष्य और अभ्यास" }
                                 div { class: "daily-goals",
-                                    for task in day.tasks.iter().filter(|t| t.subject==subject) {
+                                    for task in day.tasks.iter().filter(|t| t.subject==subject).cloned() {
                                         { let id=task.id.clone(); rsx! {
                                             button { disabled: crate::exercise_lock::locked(), "data-task-id": "{task.id}", onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.active=Some(n.correction(Some(n.day), Some(&task.subject)).map_or_else(|| id.clone(), |(_, id)| id)); persist.call(n); }),
                                                 if current.completed.contains(&task.id) { "✓ " }
@@ -798,6 +796,8 @@ fn TaskRunner(
     math_language: Language,
     scale: PaperScale,
 ) -> Element {
+    crate::writing::use_paper_context(task.subject.clone(),task.grade);
+    crate::writing::use_paper_identity(format!("daily/{}",task.id));
     let rough_key = (task.subject=="math").then(||format!("daily-{}",task.id));
     use_context_provider(|| crate::writing::AvailableWidth(true));
     let memory = use_signal(|| progress.answers.get(&task.id).cloned().unwrap_or_default());
@@ -831,7 +831,7 @@ fn TaskRunner(
     }));
     match &task.source {
         Source::Basic { index } => {
-            let sheet = &basic::SHEETS[*index];
+            let sheet = &crate::saksham::basic()[*index];
             let initial = progress.pencil.get(&task.id).cloned().unwrap_or_default();
             let id = task.id.clone();
             rsx! { div { class: "daily-task",
@@ -844,11 +844,12 @@ fn TaskRunner(
             } }
         }
         Source::Worksheet { sheet, index } => {
-            let sheet = worksheets::SHEETS
+            let sheet = crate::saksham::worksheets()
                 .iter()
                 .position(|s| &s.id == sheet)
                 .unwrap();
-            let source = &worksheets::SHEETS[sheet];
+            let source = crate::saksham::worksheets()[sheet].clone();
+            let action=source.tasks[*index].action.clone();
             let index = *index;
             let id = task.id.clone();
             rsx! { div { class: "daily-task",
@@ -856,7 +857,7 @@ fn TaskRunner(
                     draft: progress.worksheets.get(&task.id).cloned().unwrap_or_default(), pending_answer,
                     on_edit: move |draft| {
                         let mut n=progress.clone();
-                        if let Some(required) = worksheets::needs_correction(&source.tasks[index].action, &draft) {
+                        if let Some(required) = worksheets::needs_correction(&action, &draft) {
                             n.remember_correction(&id, required);
                         }
                         n.worksheets.insert(id.clone(),draft); persist.call(n);
@@ -883,14 +884,14 @@ fn TaskRunner(
                     let (input,context) = input.unpack();
                     if matches!(input,Input::Answer(_)) {
                         let mut n = progress.clone();
-                        if let Some(a) = crate::assessment::attempt(&task.subject,topic,index,true,&input,context.unwrap_or_default(),"daily-plan",false,state::day()) { n.lessons.evidence.record(a); }
+                        if let Some(a) = crate::assessment::attempt(&task.subject,&topic,index,true,&input,context.unwrap_or_default(),"daily-plan",false,state::day()) { n.lessons.evidence.record(a); }
                         n.advance(&task); persist.call(n);
                     }
                 } } };
             }
             let step = Step {
                 subject: &task.subject,
-                topic,
+                topic: &topic,
                 index,
                 review: false,
             };
@@ -970,7 +971,7 @@ mod tests {
                 }
             }
             assert_eq!(
-                serde_json::to_string(plan).unwrap(),
+                serde_json::to_string(&plan).unwrap(),
                 serde_json::to_string(&class_manifest(id)).unwrap()
             );
         }
@@ -1111,7 +1112,8 @@ mod tests {
                         recall,
                     } => {
                         let topic = topic(&task.subject, id, Language::Hindi);
-                        let list = content::BUNDLED
+                        let bank=crate::saksham::subjects();
+                        let list = bank
                             .iter()
                             .find(|s| s.id == task.subject)
                             .unwrap();
@@ -1145,7 +1147,8 @@ mod tests {
                         )));
                     }
                     Source::Worksheet { sheet, index } => {
-                        let s = worksheets::SHEETS.iter().find(|s| &s.id == sheet).unwrap();
+                        let bank=crate::saksham::worksheets();
+                        let s = bank.iter().find(|s| &s.id == sheet).unwrap();
                         assert!(*index < s.tasks.len());
                         assert_eq!(s.subject, task.subject);
                         assert!(sheets.insert((sheet.clone(), *index)));
@@ -1154,7 +1157,7 @@ mod tests {
                 }
             }
         }
-        for s in content::BUNDLED.iter() {
+        for s in crate::saksham::subjects().iter() {
             for t in &s.topics {
                 for index in 0..t.exercises.len() {
                     assert!(lessons.remove(&(s.id.clone(), t.id.clone(), false, index)));
@@ -1165,13 +1168,13 @@ mod tests {
             }
         }
         assert!(lessons.is_empty());
-        for s in worksheets::SHEETS.iter() {
+        for s in crate::saksham::worksheets().iter() {
             for index in 0..s.tasks.len() {
                 assert!(sheets.remove(&(s.id.clone(), index)));
             }
         }
         assert!(sheets.is_empty());
-        assert_eq!(basic::SHEETS.len(), 68);
+        assert_eq!(crate::saksham::basic().len(), 68);
         assert_eq!(pencil, (0..68).collect::<Vec<_>>());
         assert_eq!(
             serde_json::to_string(&*PLAN).unwrap(),
@@ -1330,7 +1333,7 @@ mod tests {
         let mut p = load(&path).unwrap();
         let step = Step {
             subject: "en",
-            topic: t,
+            topic: &t,
             index: *index,
             review: false,
         };
@@ -1382,3 +1385,5 @@ mod tests {
         assert_eq!(load(&path).unwrap().helpers[&tasks[0].1.id], helper);
     }
 }
+
+pub(crate) fn bundled_plans()->BTreeMap<PlanId,std::sync::Arc<Manifest>>{[(PlanId::Combined,std::sync::Arc::new(PLAN.clone())),(PlanId::Class1,std::sync::Arc::new(CLASS1.clone())),(PlanId::Class2,std::sync::Arc::new(CLASS2.clone()))].into()}

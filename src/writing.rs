@@ -6,6 +6,26 @@ use crate::{
 use dioxus::prelude::*;
 use serde::Deserialize;
 
+#[derive(Clone,Copy)]
+pub struct PaperContext { pub subject:Signal<String>,pub grade:Signal<u8> }
+#[derive(Clone,Copy)]
+pub struct PaperIdentity(pub Signal<String>);
+pub fn use_paper_identity(value:String){
+    let mut key=use_signal(||value.clone());if *key.peek()!=value{key.set(value);}
+    use_context_provider(||PaperIdentity(key));
+}
+pub fn use_paper_context(value:String,level:u8){
+    let mut subject=use_signal(||value.clone());let mut grade=use_signal(||level);
+    if *subject.peek()!=value{subject.set(value);}if *grade.peek()!=level{grade.set(level);}
+    use_context_provider(||PaperContext{subject,grade});
+}
+fn paper_geometry(path:Option<&std::path::Path>,has_ink:bool,original:Paper,requested:crate::saksham::PaperSpec)->Result<crate::saksham::PaperSpec,String>{
+    if let Some(path)=path.filter(|p|p.exists()){
+        return serde_json::from_slice(&std::fs::read(path).map_err(|e|e.to_string())?).map_err(|e|format!("Saved paper could not be opened: {e}"));
+    }
+    Ok(if has_ink{crate::saksham::PaperSpec::legacy(original)}else{requested})
+}
+
 pub const CALIBRATION_MM: f64 = 80.0;
 const CSS_PIXELS_PER_MM: f64 = 96.0 / 25.4;
 const DIGIT_CELL_MM: f64 = 11.0;
@@ -86,6 +106,8 @@ pub fn InkPad(
     #[props(default)] single_trace: bool,
     #[props(default)] readonly: bool,
     #[props(default)] paper: Paper,
+    #[props(default)] geometry:Option<crate::saksham::PaperSpec>,
+    #[props(default=true)] capture_paper:bool,
     #[props(default)] notebook: Option<ArithmeticHelp>,
     #[props(default)] table_size: Option<u8>,
     #[props(default)] table_trace: Option<u8>,
@@ -94,6 +116,23 @@ pub fn InkPad(
     #[props(default)] on_ink: Option<EventHandler<Ink>>,
     #[props(default)] on_done: Option<EventHandler<Ink>>,
 ) -> Element {
+    let mut paper_error=use_signal(String::new);
+    let mut paper_pending=use_signal(||None::<(Ink,bool)>);
+    let assessment=try_consume_context::<crate::activity::AssessmentMemory>();
+    let context=try_consume_context::<PaperContext>();
+    let subject=context.map(|c|(c.subject)()).unwrap_or_else(||if matches!(paper,Paper::Digit|Paper::Notebook|Paper::NotebookCarry|Paper::NotebookBorrow){"math".into()}else if paper==Paper::English{"en".into()}else{"hi".into()});
+    let grade=context.map(|c|(c.grade)()).unwrap_or(2);
+    let identity=try_consume_context::<PaperIdentity>().map(|k|(k.0)()).unwrap_or_else(||format!("{subject}/{grade}"));
+    let requested=if table_size.is_some()||table_trace.is_some()||!model.is_empty(){crate::saksham::PaperSpec::legacy(paper)}else{crate::saksham::current().paper(&subject,grade,&identity,paper)};
+    let geometry_path=try_consume_context::<crate::rough_sheet::WorkDirectory>().map(|d|{
+        use sha2::{Digest,Sha256};d.0.join("paper-geometry").join(format!("{:x}.json",Sha256::digest(format!("{identity}/{id}").as_bytes())))
+    });
+    let resolved=geometry.map(Ok).unwrap_or_else(||paper_geometry(geometry_path.as_deref(),initial.iter().any(|c|!c.is_empty()),paper,requested));
+    let load_error=resolved.as_ref().err().cloned();
+    let resolved=resolved.unwrap_or_else(|_|crate::saksham::PaperSpec::legacy(paper));
+    let paper=resolved.style;let ruled=paper==Paper::Ruled;
+    let notebook=if ruled{None}else{notebook};
+    let readonly=readonly||load_error.is_some();
     let alphabet_row = paper==Paper::English && model.len()==1 && model.as_bytes()[0].is_ascii_alphabetic();
     let initial = if alphabet_row {alphabet_rows(initial)} else {initial};
     let available_width = available_width || alphabet_row || try_consume_context::<AvailableWidth>().is_some_and(|v| v.0);
@@ -116,12 +155,12 @@ pub fn InkPad(
     let blank_columns = match paper {
         Paper::Digit => work_columns.unwrap_or(WORK_GRID_COLUMNS),
         Paper::Notebook | Paper::NotebookCarry | Paper::NotebookBorrow => 2,
-        Paper::Hindi | Paper::English | Paper::Blank => 1,
+        Paper::Hindi | Paper::English | Paper::Blank | Paper::Ruled => 1,
     };
     let config = serde_json::json!({
         "id": id, "model": model, "initial": initial, "readonly": readonly,
-        "square": !matches!(paper, Paper::Hindi | Paper::English | Paper::Blank),
-        "plain": paper == Paper::Blank,
+        "square": !matches!(paper, Paper::Hindi | Paper::English | Paper::Blank | Paper::Ruled),
+        "plain": matches!(paper,Paper::Blank|Paper::Ruled), "ruled":ruled,
         "fullSheet": full_sheet, "availableWidth": available_width, "alphabetRow": alphabet_row, "lineTrace": line_trace, "equationWidth": equation_width,
         "englishPaper": english_paper, "digitWidth": digit_width,
         "sentenceWidth": 145.0 * scale.horizontal,
@@ -129,6 +168,7 @@ pub fn InkPad(
         "tableTrace": table_trace,
         "allowMouse": !cfg!(target_os = "android"), "english": language == Language::English,
     });
+    let save_geometry_path=geometry_path.clone();
     use_effect(move || {
         let script = format!(
             "const config = {config};\n{}\n{}\n{}",
@@ -140,8 +180,13 @@ pub fn InkPad(
         if readonly {
             return;
         }
+        let save_geometry_path=save_geometry_path.clone();
         spawn(async move {
             while let Ok(event) = eval.recv::<InkEvent>().await {
+                if capture_paper{if let Some(mut context)=assessment{context.0.write().paper=Some(resolved);}}
+                if let Some(path)=&save_geometry_path {
+                    if let Err(error)=crate::state::save_local(path,&resolved){paper_pending.set(Some((event.ink,event.done)));paper_error.set(format!("Paper settings could not be saved: {error}"));continue;}
+                }
                 if event.done {
                     if let Some(done) = on_done {
                         done.call(event.ink);
@@ -162,6 +207,7 @@ pub fn InkPad(
         Paper::Hindi => (30.0, 3.0 * HINDI_BAND_MM),
         Paper::English if tracing => (40.0, ENGLISH_ROW_MM),
         Paper::English => (120.0, ENGLISH_ROW_MM),
+        Paper::Ruled => (145.0,resolved.line_mm),
         _ => (DIGIT_CELL_MM, DIGIT_CELL_MM),
     };
     let columns = match (paper, tracing) {
@@ -179,6 +225,7 @@ pub fn InkPad(
         (Paper::Hindi, _) => "ink ink-hindi",
         (Paper::English, _) => "ink ink-english",
         (Paper::Blank, _) => "ink ink-blank",
+        (Paper::Ruled, _) => "ink ink-ruled",
         _ => "ink ink-square",
     };
     let class = if full_sheet {
@@ -195,9 +242,9 @@ pub fn InkPad(
         0.0
     };
     let paper_style = format!(
-        "--cell:{}px;--height:{}px;--columns:{columns};--notes:{notes};--rows:{lines};--english-gap:{english_gap}px",
+        "--cell:{}px;--height:{}px;--columns:{columns};--notes:{notes};--rows:{lines};--english-gap:{english_gap}px;--rule-gap:{}px;--rule-margin:{}px",
         cell * scale.horizontal,
-        height * scale.vertical
+        height * scale.vertical,resolved.line_mm*scale.vertical,resolved.margin_mm*scale.horizontal
     );
     let model_label = language.text("नमूना", "Example");
     let full_stop = language.text("।", ".");
@@ -209,6 +256,10 @@ pub fn InkPad(
     let can_finish = on_done.is_some();
     rsx! {
         section { id: "{id}", class: "{class}", style: "{paper_style}",
+            if let Some(error)=load_error {p{role:"alert","{error}"}}
+            if !paper_error().is_empty(){p{role:"alert","{paper_error}"}
+                button{onclick:move |_|{if let Some((ink,done))=paper_pending(){let result=geometry_path.as_ref().map(|p|crate::state::save_local(p,&resolved)).unwrap_or(Ok(()));match result{Ok(())=>{paper_error.set(String::new());paper_pending.set(None);if done{if let Some(callback)=on_done{callback.call(ink);}}else if let Some(callback)=on_ink{callback.call(ink);}},Err(e)=>paper_error.set(e.to_string())}}},"Retry saving paper"}
+            }
             if tracing && matches!(paper, Paper::Hindi | Paper::English) {
                 p { class: "instructions", {language.text("पहली पंक्ति में बिंदियों पर लिखो। दूसरी पंक्ति में खुद लिखो।", "Trace the dots on the first row. Write on your own on the second row.")} }
                 if alphabet_row {
@@ -284,6 +335,14 @@ pub fn InkPad(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn paper_changes_preserve_existing_ink_geometry(){
+        let dir=tempfile::tempdir().unwrap();let path=dir.path().join("paper.json");let ruled=crate::saksham::PaperSpec{style:Paper::Ruled,line_mm:9.0,margin_mm:12.0};
+        assert_eq!(paper_geometry(Some(&path),false,Paper::English,ruled).unwrap().style,Paper::Ruled);
+        assert_eq!(paper_geometry(Some(&path),true,Paper::English,ruled).unwrap().style,Paper::English);
+        crate::state::save_local(&path,&ruled).unwrap();assert_eq!(paper_geometry(Some(&path),true,Paper::English,crate::saksham::PaperSpec::legacy(Paper::Digit)).unwrap(),ruled);
+        std::fs::write(&path,b"broken").unwrap();assert!(paper_geometry(Some(&path),true,Paper::English,ruled).is_err());assert_eq!(std::fs::read(&path).unwrap(),b"broken");
+    }
 
     #[test]
     fn old_alphabet_cells_merge_without_moving_saved_handwriting() {

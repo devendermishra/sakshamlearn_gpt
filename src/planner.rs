@@ -69,8 +69,9 @@ impl Session {
         self.tasks.iter().map(|t| t.minutes).sum()
     }
 }
-pub fn topic(task: &Task, language: crate::language::Language) -> &'static content::Topic {
-    let t = content::BUNDLED
+pub fn topic(task: &Task, language: crate::language::Language) -> content::Topic {
+    let bank=crate::saksham::subjects();
+    let t = bank
         .iter()
         .find(|s| s.id == task.subject)
         .unwrap()
@@ -81,11 +82,12 @@ pub fn topic(task: &Task, language: crate::language::Language) -> &'static conte
     if task.subject == "math" && language == crate::language::Language::English {
         content::english_math_topic(t)
     } else {
-        t
+        t.clone()
     }
 }
 fn task(m: &Mapping, reason: Reason) -> Option<Task> {
-    let t = content::BUNDLED
+    let bank=crate::saksham::subjects();
+    let t = bank
         .iter()
         .find(|s| s.id == m.subject)?
         .topics
@@ -177,7 +179,8 @@ pub fn build(state: &State, grade: u8, day: u64) -> Session {
                     if m.recall {
                         format!("recall/{}", m.index)
                     } else {
-                        let t = content::BUNDLED
+                        let bank=crate::saksham::subjects();
+                        let t = bank
                             .iter()
                             .find(|s| s.id == m.subject)
                             .unwrap()
@@ -203,7 +206,8 @@ pub fn build(state: &State, grade: u8, day: u64) -> Session {
     remediation.sort_by_key(|t| t.id.clone());
     // Curriculum order supplies prerequisite-friendly ordering; IDs break ties.
     fresh.sort_by_key(|t| {
-        let subject = content::BUNDLED.iter().find(|s| s.id == t.subject).unwrap();
+        let bank=crate::saksham::subjects();
+        let subject = bank.iter().find(|s| s.id == t.subject).unwrap();
         let topic = subject.topics.iter().find(|p| p.id == t.topic).unwrap();
         let gaps = catalog
             .iter()
@@ -393,7 +397,7 @@ fn AdaptiveActivity(
                 crate::progress::Input::Helper(helper) => { s.helpers.insert(key.clone(),helper.clone()); commit.call(next); return; }
                 crate::progress::Input::Submit(ink) | crate::progress::Input::SubmitSolution{ink,..} => {
                     if !ink.iter().any(|cell| !cell.is_empty()) { return; }
-                    if let Some(writing) = kind_for(topic,index,task.recall).and_then(|k|k.writing(content::Paper::for_subject(&task.subject))) {
+                    if let Some(writing) = kind_for(&topic,index,task.recall).and_then(|k|k.writing(content::Paper::for_subject(&task.subject))) {
                         if writing.paper==content::Paper::English && writing.lines>1 && (ink.len()!=writing.lines || ink.iter().any(Vec::is_empty)) { return; }
                     }
                     s.ink.insert(key.clone(),ink.clone());
@@ -417,11 +421,12 @@ fn kind_for(topic: &content::Topic, index: usize, recall: bool) -> Option<&Kind>
 }
 
 pub fn valid_session(session: &Session) -> bool {
-    if !matches!(session.grade, 1 | 2) || session.position > session.tasks.len() {
+    if !crate::saksham::current().manifest.classes.contains(&session.grade) || session.position > session.tasks.len() {
         return false;
     }
     for task in &session.tasks {
-        let Some(topic) = content::BUNDLED
+        let bank=crate::saksham::subjects();
+        let Some(topic) = bank
             .iter()
             .find(|s| s.id == task.subject)
             .and_then(|s| s.topics.iter().find(|t| t.id == task.topic))
@@ -467,7 +472,7 @@ pub fn record_submission(
         if !ink.iter().any(|cell| !cell.is_empty()) {
             return false;
         }
-        if let Some(w) = kind_for(topic, index, task.recall)
+        if let Some(w) = kind_for(&topic, index, task.recall)
             .and_then(|k| k.writing(content::Paper::for_subject(&task.subject)))
         {
             if w.paper == content::Paper::English
@@ -478,9 +483,10 @@ pub fn record_submission(
             }
         }
     }
+    let paper_spec=context.paper;
     let Some(a) = assessment::attempt(
         &task.subject,
-        topic,
+        &topic,
         index,
         task.recall,
         raw,
@@ -506,7 +512,8 @@ pub fn record_submission(
             raw,
         ) {
             let sample = state::Sample {
-                paper: w.paper,
+                paper_spec,
+                paper: paper_spec.map(|p|p.style).unwrap_or(w.paper),
                 label: format!("{} · {}", topic.title, w.label),
                 model: w.model.into(),
                 solution: w.solution.map(str::to_owned),

@@ -1,0 +1,37 @@
+{
+  "aba": true,
+  "archive_bytes": 5690137,
+  "assets": 142,
+  "basic": 68,
+  "classes": [
+    2
+  ],
+  "expanded_asset_bytes": 6241115,
+  "id": "class-2",
+  "plans": [
+    {
+      "days": 60,
+      "tasks": 1560
+    }
+  ],
+  "revision": 1,
+  "subjects": [
+    {
+      "exercises": 46,
+      "id": "hi",
+      "topics": 9
+    },
+    {
+      "exercises": 93,
+      "id": "en",
+      "topics": 30
+    },
+    {
+      "exercises": 109,
+      "id": "math",
+      "topics": 41
+    }
+  ],
+  "title": "Class 2 · English, Hindi, Mathematics and Basic · with ABA Learning",
+  "worksheets": 100
+}

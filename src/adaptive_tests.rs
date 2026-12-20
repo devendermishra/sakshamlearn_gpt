@@ -140,7 +140,7 @@ fn catalog_covers_bundled_activities_and_translations_have_identical_ids() {
                             m.competency,
                             assessment::mapping(
                                 "math",
-                                crate::content::english_math_topic(t),
+                                &crate::content::english_math_topic(t),
                                 i,
                                 recall
                             )

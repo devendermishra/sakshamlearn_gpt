@@ -445,7 +445,7 @@ fn handwritten_math_saves_a_draft_and_a_dated_solution_for_review() {
     assert_eq!(step.ink(&state), ink);
     assert!(state.history.is_empty());
     let english = Step {
-        topic: content::english_math_topic(topic),
+        topic: &content::english_math_topic(topic),
         ..step
     };
     assert_eq!(english.ink(&state), ink);

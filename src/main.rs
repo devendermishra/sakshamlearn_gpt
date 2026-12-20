@@ -1,3 +1,7 @@
+mod pack_archive;
+mod saksham;
+mod pack_store;
+mod pack_manager;
 #[cfg(test)]
 mod adaptive_tests;
 mod assessment;
@@ -49,6 +53,7 @@ fn handwriting_font() -> &'static str {
 }
 
 fn main() {
+    if let Some(result)=pack_store::command_line(){if let Err(error)=result{eprintln!("{error}");std::process::exit(1);}return;}
     dioxus::launch(App);
 }
 
@@ -73,19 +78,22 @@ enum Page {
     Break,
     Done(bool),
     Parent(bool),
+    LearningFiles,
+    Observations,
 }
 
 #[component]
 fn App() -> Element {
-    let storage = use_hook(|| {
-        platform::state_path()
-            .and_then(|path| Ok((state::load(&path)?, path)))
-            .map_err(|error| error.to_string())
-    });
-    let Ok((initial, path)) = storage else {
-        return rsx! { main { h1 { "Saksham" } p { "Saved progress could not be opened. Restart the app to try again." } } };
-    };
-    rsx! { LearningApp { path, initial: StateInput(initial) } }
+    let mut workspace=use_signal(pack_store::open);
+    let mut generation=use_signal(||0u64);
+    let loaded=workspace();
+    match loaded {
+        Ok(work)=>rsx!{LearningApp { key:"{generation}", path:work.path, work_directory:work.work, learner_root:work.root, initial:StateInput(work.state),
+            on_reload:move |_|{workspace.set(pack_store::open());generation+=1;} }},
+        Err(error)=>rsx!{main{h1{"Saksham"}p{role:"alert","{error}"}
+            button{onclick:move |_|{if let Ok(path)=platform::state_path(){if let Some(root)=path.parent(){let _=pack_store::recover_default(root);}}workspace.set(pack_store::open());generation+=1;},"Open bundled default"}
+        }}
+    }
 }
 
 #[derive(Clone)]
@@ -97,14 +105,14 @@ impl PartialEq for StateInput {
 }
 
 #[component]
-fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
+fn LearningApp(path: PathBuf, work_directory:PathBuf, learner_root:PathBuf, initial: StateInput, on_reload:EventHandler<()>) -> Element {
     use_effect(|| { let _ = document::eval(include_str!("button_icons.js")); });
     let mut data = use_signal(|| initial.0);
     let exercise_locked = use_signal(|| false);
     use_context_provider(|| exercise_lock::Controls(exercise_locked));
     let mut page = use_signal(|| Page::Subjects);
-    let mut subject_id = use_signal(|| content::BUNDLED[0].id.clone());
-    let mut grade = use_signal(|| 2u8);
+    let mut subject_id = use_signal(|| crate::saksham::subjects()[0].id.clone());
+    let mut grade = use_signal(|| *crate::saksham::current().manifest.classes.iter().max().unwrap_or(&2));
     let mut group_id = use_signal(String::new);
     let mut jump = use_signal(|| None::<(String, usize)>);
     let mut active = use_signal(|| None::<(String, bool)>);
@@ -133,11 +141,22 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         if changed { durable.call(next)?; }
         Ok(())
     });
-    let local_folder = path.with_file_name("learner-work");
+    let local_folder = work_directory;
+    let observation_folder=learner_root.join("learner-work");
+    let file_root=learner_root.clone();
+    let activation_path=path.clone();
+    let activate_file=use_callback(move |selection:Option<pack_store::Selection>|->Result<(),String>{
+        if crate::exercise_lock::locked(){return Err("Unlock the exercise before changing learning files.".into());}
+        persistence::flush().map_err(|e|e.to_string())?;
+        state::save(&activation_path,&data.peek()).map_err(|e|e.to_string())?;
+        pack_store::select(&file_root,selection)?;on_reload.call(());Ok(())
+    });
     use_context_provider(|| rough_sheet::WorkDirectory(local_folder.clone()));
+    use_context_provider(||writing::PaperContext{subject:subject_id,grade});
 
     let save_progress = persistence::use_saver(path.clone(), save_error);
     let commit = use_callback(move |next: State| {
+        if pack_store::save_preferences(&next).is_err(){save_error.set(true);return;}
         save_progress.call(next.clone());
         data.set(next);
     });
@@ -188,15 +207,15 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
     let subject = snapshot
         .catalog
         .subjects()
-        .find(|item| item.id == selected)
-        .unwrap_or(&content::BUNDLED[0]);
+        .filter(|item| item.id == selected)
+        .next().or_else(||snapshot.catalog.subjects().next()).expect("validated curriculum");
     let math_selected = subject.id == "math";
     let chapters = matches!(subject.id.as_str(), "hi" | "en");
     let handwriting = subject.id == "en";
     let aba_selected = page() == Page::Aba;
     let aba_language = snapshot.aba_language.unwrap_or(Language::English);
     let aba_name = aba_language.text("एबीए सीखें", "ABA Learning");
-    let language = if matches!(page(), Page::Aba | Page::Basic | Page::Parent(true)) {
+    let language = if matches!(page(), Page::Aba | Page::Basic | Page::Observations | Page::LearningFiles | Page::Parent(true)) {
         aba_language
     } else if math_selected && page() != Page::Subjects {
         snapshot.math_language
@@ -224,18 +243,19 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         Language::English => format!("Back to {subject_name}"),
     };
     let stars = snapshot.finished.len();
-    let mut topics: Vec<_> = snapshot
+    let mut owned_topics: Vec<_> = snapshot
         .catalog
         .topics(subject)
         .map(|topic| {
             if math_selected && language == Language::English {
                 content::english_math_topic(topic)
             } else {
-                topic
+                topic.clone()
             }
         })
         .collect();
-    topics.sort_by_key(|topic| curriculum::order(&subject.id, topic));
+    owned_topics.sort_by_key(|topic| curriculum::order(&subject.id, topic));
+    let topics:Vec<_>=owned_topics.iter().collect();
     let grades: std::collections::BTreeSet<_> = topics.iter().map(|topic| topic.grade).collect();
     let mut groups = Vec::new();
     for topic in topics.iter().filter(|topic| topic.grade == grade()) {
@@ -298,7 +318,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                 onclick: crate::exercise_lock::guard(move |_| page.set(Page::Today)), "Today's learning · आज की पढ़ाई" }
             label { "Daily learning class "
                 select { disabled: crate::exercise_lock::locked(), aria_label: "Daily learning class", value: "{grade()}", onchange: move |e| grade.set(e.value().parse().unwrap_or(2)),
-                    option { value: "1", "Class 1" } option { value: "2", "Class 2" }
+                    for level in crate::saksham::current().manifest.classes.iter().copied() { option {value:"{level}","Class {level}"} }
                 }
             }
             div { class: "subject-cards home-subjects",
@@ -327,20 +347,26 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                         }
                     }
                 }
-                button { disabled: crate::exercise_lock::locked(), class: "subject-card", "data-subject": "basic", lang: aba_language.code(), onclick: crate::exercise_lock::guard(move |_| page.set(Page::Basic)),
+                if crate::saksham::current().manifest.modules.basic {
+                button { disabled: crate::exercise_lock::locked(), class: "subject-card", "data-subject": "basic", lang: aba_language.code(), onclick: crate::exercise_lock::guard(move |_| page.set(if crate::saksham::current().manifest.modules.basic{Page::Basic}else{Page::Subjects})),
                     span { class: "subject-icon", aria_hidden: "true", "✎" }
                     span { {aba_language.text("बुनियादी अभ्यास", "Basic")} }
                 }
-                button { disabled: crate::exercise_lock::locked(), class: "subject-card", "data-subject": "aba", lang: aba_language.code(), onclick: crate::exercise_lock::guard(move |_| page.set(Page::Aba)),
+                }
+                if crate::saksham::current().manifest.modules.aba {
+                button { disabled: crate::exercise_lock::locked(), class: "subject-card", "data-subject": "aba", lang: aba_language.code(), onclick: crate::exercise_lock::guard(move |_| page.set(if crate::saksham::current().manifest.modules.aba{Page::Aba}else{Page::Subjects})),
                     span { class: "subject-icon", aria_hidden: "true", "◇" }
                     span { "{aba_name}" }
+                }
                 }
             }
         },
         Page::Aba => rsx! {
-            aba::AbaLearning { language, name: aba_name, data, commit, save_pin, directory: local_folder.clone() }
+            if crate::saksham::current().manifest.modules.aba { aba::AbaLearning { language, name: aba_name, data, commit, save_pin, directory: local_folder.clone(), observation_directory:observation_folder.clone() } }
         },
-        Page::Basic => rsx! { basic::Basic { directory: local_folder.clone(), language } },
+        Page::Basic => rsx! { if crate::saksham::current().manifest.modules.basic { basic::Basic { directory: local_folder.clone(), language } } },
+        Page::LearningFiles => rsx!{pack_manager::PackManager {root:learner_root.clone(),activate:activate_file,on_back:move |_|page.set(Page::Parent(true))}},
+        Page::Observations => rsx!{button{onclick:move |_|page.set(Page::Parent(true)),"‹ For parents"}aba::observations::Observations {data,save_pin,directory:observation_folder.clone(),language}},
         Page::Subject => rsx! {
             h1 { class: "subject-heading",
                 span { class: "subject-icon", aria_hidden: "true", {subject_icon(&selected)} }
@@ -548,7 +574,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                                             round.position += 1;
                                             next.activity_drafts.remove(&format!("daily-{daily_key}-{date}-{position}"));
                                             if let Some((subject,id,index)) = &provenance {
-                                                if let Some(topic) = content::BUNDLED.iter().find(|s|&s.id==subject).and_then(|s|s.topics.iter().find(|t|t.progress_id()==*id)) {
+                                                if let Some(topic) = crate::saksham::subjects().iter().find(|s|&s.id==subject).and_then(|s|s.topics.iter().find(|t|t.progress_id()==*id)) {
                                                     if let Some(a) = assessment::attempt(subject,topic,*index,true,&input,context.unwrap_or_default(),"daily-recall",true,state::day()) { next.evidence.record(a); }
                                                 }
                                             }
@@ -683,7 +709,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                 scale: PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale),
                 on_writing: move |level| { grade.set(level); group_id.set("writing".into()); page.set(Page::Group); } }
         },
-        Page::Parent(_) => rsx! { parent::Parent { data, publish, save_calibration, save_pin, focus_controls, durable } },
+        Page::Parent(_) => rsx! { parent::Parent { on_files:move |_|page.set(Page::LearningFiles),on_observations:move |_|page.set(Page::Observations), data, publish, save_calibration, save_pin, focus_controls, durable } },
     };
     let pin = snapshot.pin.clone();
     let appearance = snapshot.appearance;
@@ -702,7 +728,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                 if matches!(page(), Page::Subject | Page::Aba | Page::Basic | Page::DailyExercises | Page::Today) {
                     button { disabled: crate::exercise_lock::locked(), class: "quiet", onclick: crate::exercise_lock::guard(move |_| page.set(Page::Subjects)), {language.text("‹ विषय", "‹ Subjects")} }
                 } else if page() == Page::Parent(true) {
-                    button { disabled: crate::exercise_lock::locked(), class: "quiet", onclick: crate::exercise_lock::guard(move |_| page.set(Page::Aba)), "‹ {aba_name}" }
+                    button { disabled: crate::exercise_lock::locked(), class: "quiet", onclick: crate::exercise_lock::guard(move |_| page.set(if crate::saksham::current().manifest.modules.aba{Page::Aba}else{Page::Subjects})), "‹ {aba_name}" }
                 } else if page() == Page::Trace {
                     button { disabled: crate::exercise_lock::locked(), class: "quiet", onclick: crate::exercise_lock::guard(move |_| page.set(Page::Group)), {language.text("‹ अध्याय", "‹ Chapter")} }
                 } else if page() != Page::Subjects {

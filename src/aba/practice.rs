@@ -1,4 +1,4 @@
-use super::home_plans;
+#[cfg(test)] use super::home_plans;
 use crate::{
     language::Language,
     pictures::{self, Image},
@@ -8,7 +8,7 @@ use dioxus::prelude::*;
 use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, path::PathBuf};
 
-pub(super) fn cards(id: &str) -> &'static [&'static str] {
+pub(crate) fn default_cards(id: &str) -> &'static [&'static str] {
     match id {
         "fruit" => &["apple", "banana", "mango"],
         "animals" => &["dog", "cat", "cow"],
@@ -44,11 +44,8 @@ fn resolved(id: &str) -> &str {
         _ => id,
     }
 }
-fn activity(id: &str) -> Option<&'static home_plans::Activity> {
-    home_plans::PLANS
-        .iter()
-        .flat_map(|p| p.activities)
-        .find(|a| a.id == id)
+fn activity(id: &str) -> Option<crate::saksham::AbaActivity> {
+    crate::saksham::aba_plans().iter().flat_map(|p| &p.activities).find(|a|a.id==id).cloned()
 }
 
 #[derive(Clone, Default, Serialize, Deserialize)]
@@ -68,8 +65,8 @@ struct Progress {
     activities: BTreeMap<String, Round>,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq)]
-enum Mode {
+#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
+pub(crate) enum Mode {
     Identify,
     Match,
     Name,
@@ -78,7 +75,7 @@ enum Mode {
     YesNo,
     Adult,
 }
-fn mode(id: &str, position: usize) -> Mode {
+pub(crate) fn default_mode(id: &str, position: usize) -> Mode {
     match id {
         "pattern-box" => Mode::Pattern,
         "yes-no" => Mode::YesNo,
@@ -91,7 +88,7 @@ fn mode(id: &str, position: usize) -> Mode {
         _ => Mode::Adult,
     }
 }
-fn cue<'a>(id: &str, l: Language, default: &'a str) -> String {
+pub(crate) fn default_cue<'a>(id: &str, l: Language, default: &'a str) -> String {
     let (hi, en) = match id {
         "actions" => ("तस्वीर में कौन-सा काम हो रहा है?", "What action is happening?"),
         "action-sentences" => (
@@ -175,23 +172,16 @@ pub(super) fn Practice(
     });
     let is_speech = selected == "speech";
     let item = activity(&selected);
-    let ids: Vec<&str> = if is_speech {
-        pictures::CARDS
-            .iter()
-            .filter(|c| c.id.starts_with("speech-"))
-            .map(|c| c.id.as_str())
-            .collect()
-    } else {
-        cards(&selected).iter().map(|id| resolved(id)).collect()
-    };
+    let card_ids=cards(&selected);
+    let ids:Vec<&str>=card_ids.iter().map(|id|resolved(id)).collect();
     let round = progress
         .read()
         .activities
-        .get(&selected)
+        .get(&practice_key(&selected))
         .cloned()
         .unwrap_or_default();
-    let edit_selected = selected.clone();
-    let record_selected = selected.clone();
+    let edit_selected = practice_key(&selected);
+    let record_selected = practice_key(&selected);
     let record = use_callback(crate::exercise_lock::guard(move |response: String| {
         let mut next = progress();
         let r = next.activities.entry(record_selected.clone()).or_default();
@@ -215,9 +205,9 @@ pub(super) fn Practice(
       h2 { {if flashcards {language.text("चित्र कार्ड","Flashcards")} else {language.text("अभ्यास","Exercises")}} }
       label { {language.text("अभ्यास चुनें","Choose practice")}
        select { disabled: crate::exercise_lock::locked(), value:"{selected}",onchange:crate::exercise_lock::guard(move|e:Event<FormData>|{let id=e.value();let mut n=progress();n.selected=id.clone();persist.call(n);on_select.call(id);}),
-        for plan in home_plans::PLANS {
-         optgroup { label:language.text(plan.hindi_title,plan.title),
-          for a in plan.activities {option {value:a.id,{language.text(a.hindi_title,a.title)}}}
+        for plan in crate::saksham::aba_plans().iter() {
+         optgroup { label:language.text(&plan.hindi_title,&plan.title),
+          for a in &plan.activities {option {value:a.id.clone(),{language.text(&a.hindi_title,&a.title)}}}
          }
         }
         option {value:"speech",{language.text("बोलने के कार्ड","Speech practice")}}
@@ -258,21 +248,22 @@ pub(super) fn Practice(
         let other=ids[((position/3)+1)%ids.len()];
         let card=pictures::card(current).unwrap();
         let title=card.label(language);
-        let model=if is_speech {format!("{} {}",card.sound,title)}else{item.map(|a|language.text(a.hindi_prompt,a.prompt).to_string()).unwrap_or_default()};
+        let other_title=pictures::card(other).map(|c|c.label(language).to_owned()).unwrap_or_default();
+        let model=if is_speech {format!("{} {}",card.sound,title)}else{item.as_ref().map(|a|language.text(&a.hindi_prompt,&a.prompt).to_string()).unwrap_or_default()};
         let prompt=match mode {
          Mode::Identify=>format!("{}: {title}",language.text("छुएँ","Tap")),Mode::Match=>language.text("वही तस्वीर ढूँढें।","Find the same picture.").into(),
          Mode::Sort=>language.text("यह किस समूह में है?","Which group does this belong to?").into(),
          Mode::Pattern=>language.text("क्रम में अगला चित्र चुनें।","Choose the next picture in the pattern.").into(),
-         Mode::YesNo=>format!("{} {}?",language.text("क्या यह है:","Is this a"),if position%2==0 {title}else{pictures::card(other).unwrap().label(language)}),
+         Mode::YesNo=>format!("{} {}?",language.text("क्या यह है:","Is this a"),if position%2==0 {title}else{other_title.as_str()}),
          Mode::Name=>language.text("यह क्या है? नाम बोलें या इशारा करें।","What is this? Say its name or point.").into(),
-         Mode::Adult=>cue(&selected,language,item.map(|a|language.text(a.hindi_prompt,a.prompt)).unwrap_or(""))
+         Mode::Adult=>cue(&selected,language,item.as_ref().map(|a|language.text(&a.hindi_prompt,&a.prompt)).unwrap_or(""))
         };
         let expected=match mode {Mode::YesNo=>usize::from(position%2!=0),Mode::Sort=>usize::from(card.category=="bird"),_=>position%2};
         let mut choices=if expected==0 {vec![current,other]}else{vec![other,current]};
-        for id in ["ball","pencil","cup","apple","dog","car"] {
+        let picture_bank=pictures::cards();
+        for candidate in picture_bank.iter() {
             if choices.len()==4 {break;}
-            let candidate=pictures::card(id).unwrap();
-            if !choices.iter().any(|old|pictures::card(old).unwrap().en==candidate.en) {choices.push(id);}
+            if !choices.iter().any(|old|pictures::card(old).is_some_and(|c|c.en==candidate.en)) { choices.push(candidate.id.as_str()); }
         }
         let chosen=round.choices.get(&position).copied();
         let interactive=matches!(mode,Mode::Identify|Mode::Match|Mode::Sort|Mode::Pattern|Mode::YesNo);
@@ -291,7 +282,7 @@ pub(super) fn Practice(
           }
           if interactive {
            div {class:"picture-choices",
-            for i in 0..if mode==Mode::YesNo {2}else{4} {
+            for i in 0..if mode==Mode::YesNo {2}else if mode==Mode::Sort{4}else{choices.len()} {
              button {disabled:chosen==Some(expected),aria_pressed:chosen==Some(i),
               class:if chosen==Some(i) {if i==expected {"answer-choice answer-correct"}else{"answer-choice answer-wrong"}}else{"answer-choice"},
               onclick:{let r=round.clone();move|_|{let mut r=r.clone();r.choices.insert(position,i);if i!=expected{r.helped=true;}edit.call(r);}},
@@ -330,7 +321,7 @@ mod tests {
             count += 1;
             assert!(!cards(a.id).is_empty(), "{}", a.id);
             for id in cards(a.id) {
-                assert!(pictures::card(resolved(id)).is_some(), "{}: {}", a.id, id);
+                assert!(pictures::card(resolved(&id)).is_some(), "{}: {}", a.id, id);
             }
         }
         assert_eq!(count, 30);
@@ -374,3 +365,9 @@ pub(super) fn last_activity(directory: &std::path::Path) -> String {
         "fruit".to_string()
     }
 }
+
+pub(super) fn cards(id:&str)->Vec<String>{crate::saksham::current().materials.aba_practice.get(id).map(|s|s.cards.clone()).unwrap_or_default()}
+fn mode(id:&str,position:usize)->Mode{crate::saksham::current().materials.aba_practice.get(id).and_then(|s|s.modes.get(position%s.modes.len()).copied()).unwrap_or(Mode::Adult)}
+fn cue(id:&str,l:Language,default:&str)->String{crate::saksham::current().materials.aba_practice.get(id).map(|s|s.cues[usize::from(l==Language::English)].clone()).filter(|s|!s.is_empty()).unwrap_or_else(||default.into())}
+
+fn practice_key(id:&str)->String{let revision=crate::saksham::current().materials.aba_practice.get(id).map(|p|p.revision).unwrap_or(0);if revision==0{id.into()}else{format!("{id}@{revision}")}}

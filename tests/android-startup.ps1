@@ -130,6 +130,21 @@ open class WryActivity {
     open fun onResume() { }
     open fun onWindowFocusChanged(focus: Boolean) { }
     open fun onDestroy() { isDestroyed = true }
+    open fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) { }
+}
+'@
+    'Intent.kt' = @'
+package android.content
+class Intent
+'@
+    'SakshamDocuments.kt' = @'
+package dev.dioxus.main
+object SakshamDocuments {
+    fun choose(activity: WryActivity) { }
+    fun takeSelection(): String = ""
+    fun share(activity: WryActivity, name: String) { }
+    fun takeShare(): String = ""
+    fun result(activity: WryActivity, requestCode: Int, resultCode: Int, data: android.content.Intent?) { }
 }
 '@
     'StartupTest.kt' = @'

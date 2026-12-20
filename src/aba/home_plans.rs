@@ -1,4 +1,4 @@
-pub(super) struct Activity {
+pub(crate) struct Activity {
     pub id: &'static str,
     pub title: &'static str,
     pub prompt: &'static str,
@@ -6,13 +6,13 @@ pub(super) struct Activity {
     pub hindi_prompt: &'static str,
 }
 
-pub(super) struct Plan {
+pub(crate) struct Plan {
     pub title: &'static str,
     pub hindi_title: &'static str,
     pub activities: &'static [Activity],
 }
 
-pub(super) const PLANS: &[Plan] = &[
+pub(crate) const PLANS: &[Plan] = &[
     Plan {
         title: "ABA home therapy plan",
         hindi_title: "घर पर एबीए अभ्यास की योजना",

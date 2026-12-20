@@ -10,18 +10,26 @@ use std::{
     sync::LazyLock,
 };
 
-#[derive(Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub(crate) struct Sheet {
+    #[serde(default)] pub(crate) id: String,
+    #[serde(default)] pub(crate) revision: u32,
+    #[serde(default)] pub(crate) reference: String,
+    #[serde(default)] pub(crate) crop: Option<[f64;4]>,
     pub(crate) page: usize,
     pub(crate) row: usize,
     pub(crate) file: String,
 }
-pub(crate) static SHEETS: LazyLock<Vec<Sheet>> =
+pub(crate) static DEFAULT_SHEETS: LazyLock<Vec<Sheet>> =
     LazyLock::new(|| serde_json::from_str(include_str!("../assets/practice/pencil.json")).unwrap());
 #[derive(Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
 struct Progress {
     position: usize,
+    #[serde(default)] version:u8,
+    #[serde(default)] last:Option<String>,
+    #[serde(default)] by_id:BTreeMap<String,Vec<Stroke>>,
+    #[serde(default)] completed_ids:BTreeSet<String>,
     paused: bool,
     strokes: BTreeMap<usize, Vec<Stroke>>,
     completed: BTreeSet<usize>,
@@ -48,7 +56,7 @@ pub(crate) fn pattern_crop(page: usize) -> Option<[f64; 4]> {
 #[component]
 pub fn Basic(directory: PathBuf, language: Language) -> Element {
     let path = directory.join("basic-pencil.json");
-    let (mut progress, loaded) = crate::persistence::use_loaded(|| state::load_local::<Progress>(&path).map_err(|e| e.to_string()));
+    let (mut progress, loaded) = crate::persistence::use_loaded(|| load_progress(&path).map_err(|e| e.to_string()));
     let failed = use_signal(|| false);
     let mut page_list = use_signal(|| false);
     let save_progress = crate::persistence::use_saver(path.clone(), failed);
@@ -56,15 +64,20 @@ pub fn Basic(directory: PathBuf, language: Language) -> Element {
         save_progress.call(next.clone());
         progress.set(next);
     });
-    let position = progress.read().position.min(SHEETS.len() - 1);
-    let sheet = &SHEETS[position];
+    let bank=sheets();
+    if bank.is_empty(){return rsx!{p{"This learning file has no Basic activities."}};}
+    let position=progress.read().last.as_ref().and_then(|id|bank.iter().position(|s|s.key()==*id)).unwrap_or(progress.read().position).min(bank.len()-1);
+    let sheet=bank[position].clone();
+    let ink_key=sheet.key();let done_key=ink_key.clone();
+    let pages:BTreeSet<_>=bank.iter().map(|s|s.page).collect();
+    let completed=bank.iter().filter(|s|progress.read().completed_ids.contains(&s.key())).count();
     rsx! {
         section { class: if sheet.row == 0 && !page_list() && !progress.read().paused && loaded.is_ok() { "basic-module basic-pattern-mode" } else { "basic-module" },
             h1 { {language.text("बुनियादी अभ्यास", "Basic")} }
             if loaded.is_err() {
                 p { role: "alert", {language.text("सहेजा अभ्यास नहीं खुला। वापस जाकर फिर कोशिश करें।", "Saved practice could not be opened. Go back and try again.")} }
             } else {
-                p { {language.text("पेंसिल नियंत्रण", "Pencil control")} " · {position+1} / {SHEETS.len()} · {progress.read().completed.len()} " {language.text("पूरे", "complete")} }
+                p { {language.text("पेंसिल नियंत्रण", "Pencil control")} " · {position+1} / {sheets().len()} · {completed} " {language.text("पूरे", "complete")} }
                 if failed() {
                     p { role: "alert", {language.text("अभ्यास सहेजा नहीं गया।", "Practice could not be saved.")} }
                     button { onclick: move |_| persist.call(progress()), {language.text("फिर सहेजें", "Retry save")} }
@@ -75,9 +88,9 @@ pub fn Basic(directory: PathBuf, language: Language) -> Element {
                 }
                 if page_list() {
                     div { class: "practice-page-grid",
-                        for page in 1..=14 {
+                        for page in pages {
                             button { disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| {
-                                let mut n=progress(); n.position=SHEETS.iter().position(|s| s.page==page).unwrap(); n.paused=false; persist.call(n); page_list.set(false);
+                                let mut n=progress(); n.position=sheets().iter().position(|s| s.page==page).unwrap_or(0); n.last=Some(sheets()[n.position].key()); n.paused=false; persist.call(n); page_list.set(false);
                             }), "{language.text(\"पन्ना\", \"Page\")} {page}" }
                         }
                     }
@@ -92,18 +105,18 @@ pub fn Basic(directory: PathBuf, language: Language) -> Element {
                         p { {if sheet.row == 0 { language.text("शुरू के निशान से बिंदुओं पर पेन चलाएँ।", "Start at the marker and follow the dots with your pen.") } else { language.text("शुरू के निशान से पथ पर धीरे चलें। उँगली से बटन छुएँ, पेन से लिखें।", "Start at the marker and follow the path slowly. Tap controls with a finger; draw with the pen.") }} }
                     }
                     h2 { "{language.text(\"पन्ना\", \"Page\")} {sheet.page}" if sheet.row>0 { " · {language.text(\"अभ्यास पंक्ति\", \"Practice band\")} {sheet.row}" } }
-                    PencilCanvas { src: artwork(&sheet.file), fit_page: sheet.row == 0, crop: pattern_crop(sheet.page),
-                        initial: progress.read().strokes.get(&position).cloned().unwrap_or_default(), language,
-                        on_edit: move |strokes| { let mut n=progress(); n.strokes.insert(position,strokes); persist.call(n); } }
+                    PencilCanvas { src: artwork(&sheet.file), fit_page: sheet.row == 0, crop: sheet.crop,
+                        initial: progress.read().by_id.get(&ink_key).cloned().unwrap_or_default(), language,
+                        on_edit: move |strokes:Vec<Stroke>| { let mut n=progress(); n.by_id.insert(ink_key.clone(),strokes.clone());n.strokes.insert(position,strokes);n.last=Some(ink_key.clone()); persist.call(n); } }
                     details { summary { {language.text("पूरा पन्ना देखें", "Full-page reference")} }
-                        img { class: "pencil-reference", src: artwork(&format!("pencil-{}.jpg",sheet.page)), alt: language.text("पूरा पेंसिल अभ्यास पन्ना", "Full pencil-control worksheet") }
+                        img { class: "pencil-reference", src: artwork(&sheet.reference), alt: language.text("पूरा पेंसिल अभ्यास पन्ना", "Full pencil-control worksheet") }
                     }
                     nav { class: "actions",
-                        button { disabled: crate::exercise_lock::locked() || (position==0), onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.position=position-1; persist.call(n); }), {language.text("पिछला", "Previous")} }
-                        button { disabled: crate::exercise_lock::locked(), class: "primary", aria_pressed: progress.read().completed.contains(&position), onclick: crate::exercise_lock::guard(move |_| {
-                            let mut n=progress(); if !n.completed.insert(position) { n.completed.remove(&position); } persist.call(n);
+                        button { disabled: crate::exercise_lock::locked() || (position==0), onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.position=position-1;n.last=Some(sheets()[n.position].key()); persist.call(n); }), {language.text("पिछला", "Previous")} }
+                        button { disabled: crate::exercise_lock::locked(), class: "primary", aria_pressed: progress.read().completed_ids.contains(&sheet.key()), onclick: crate::exercise_lock::guard(move |_| {
+                            let mut n=progress(); if !n.completed_ids.insert(done_key.clone()) {n.completed_ids.remove(&done_key);n.completed.remove(&position);}else{n.completed.insert(position);} persist.call(n);
                         }), {if progress.read().completed.contains(&position) { language.text("✓ पूरा", "✓ Complete") } else { language.text("पूरा चिह्नित करें", "Mark complete") }} }
-                        button { disabled: crate::exercise_lock::locked() || (position+1==SHEETS.len()), onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.position=position+1; persist.call(n); }), {language.text("अगला", "Next")} }
+                        button { disabled: crate::exercise_lock::locked() || (position+1==sheets().len()), onclick: crate::exercise_lock::guard(move |_| { let mut n=progress(); n.position=position+1;n.last=Some(sheets()[n.position].key()); persist.call(n); }), {language.text("अगला", "Next")} }
                     }
                   }
                 }
@@ -166,10 +179,10 @@ mod tests {
     use super::*;
     #[test]
     fn all_source_pages_and_bands_exist() {
-        assert_eq!(SHEETS.len(), 68);
+        assert_eq!(sheets().len(), 68);
         for page in 1..=14 {
             assert_eq!(
-                SHEETS.iter().filter(|s| s.page == page).count(),
+                sheets().iter().filter(|s| s.page == page).count(),
                 if page <= 2 {
                     7
                 } else if page <= 8 {
@@ -179,7 +192,7 @@ mod tests {
                 }
             );
         }
-        for s in SHEETS.iter() {
+        for s in sheets().iter() {
             assert!(!artwork(&s.file).is_empty());
         }
     }
@@ -200,3 +213,8 @@ mod tests {
         assert!(r.completed.contains(&2));
     }
 }
+
+pub(crate) fn sheets() -> std::sync::Arc<Vec<Sheet>> { crate::saksham::basic() }
+
+impl Sheet {pub fn key(&self)->String {let id=if self.id.is_empty(){format!("basic-{}-{}",self.page,self.row)}else{self.id.clone()};if self.revision==0{id}else{format!("{id}@{}",self.revision)}}}
+fn load_progress(path:&std::path::Path)->std::io::Result<Progress>{let mut p:Progress=state::load_local(path)?;if p.version==0{for (index,ink) in &p.strokes{if let Some(s)=DEFAULT_SHEETS.get(*index){p.by_id.insert(s.key(),ink.clone());}}for index in &p.completed{if let Some(s)=DEFAULT_SHEETS.get(*index){p.completed_ids.insert(s.key());}}if p.last.is_none(){p.last=DEFAULT_SHEETS.get(p.position).map(Sheet::key);}p.version=1;}Ok(p)}

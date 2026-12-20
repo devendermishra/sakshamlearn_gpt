@@ -1,5 +1,6 @@
 param(
-    [string]$Output = (Join-Path $PSScriptRoot "target/Saksham-Android.apk"),
+    [string]$Output = (Join-Path $PSScriptRoot "target/Saksham-A-Android.apk"),
+    [string]$DisplayName = "Saksham A",
     [switch]$UseExistingBuild,
     [switch]$DebugBuild,
     [switch]$Offline,
@@ -42,8 +43,18 @@ try {
     if (!(Test-Path -LiteralPath $main)) { throw "An existing $profile build is required with -UseExistingBuild." }
     $activity = Join-Path $main "kotlin/dev/dioxus/main/MainActivity.kt"
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot "android/MainActivity.kt") -Destination $activity -Force
+    foreach ($helper in @('SakshamDocuments.kt', 'SakshamFileProvider.kt')) {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "android/$helper") -Destination (Split-Path $activity) -Force
+    }
     & (Join-Path $PSScriptRoot 'android/patch-generated.ps1') -Main $main
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/network_security_config.xml') -Destination (Join-Path $main 'res/xml/network_security_config.xml') -Force
+    # Set the launcher/activity name without changing the application identity.
+    $stringsPath = Join-Path $main 'res/values/strings.xml'
+    [xml]$strings = Get-Content -LiteralPath $stringsPath -Raw
+    $nameNode = $strings.SelectSingleNode('/resources/string[@name="app_name"]')
+    if (!$nameNode -or [string]::IsNullOrWhiteSpace($DisplayName)) { throw 'Missing application name resource or display name.' }
+    $nameNode.InnerText = $DisplayName
+    $strings.Save($stringsPath)
     $manifest = Join-Path $main "AndroidManifest.xml"
     [xml]$xml = Get-Content -LiteralPath $manifest -Raw
     [void]$xml.manifest.application.SetAttribute("icon", "http://schemas.android.com/apk/res/android", "@mipmap/saksham_launcher")
@@ -63,6 +74,18 @@ try {
         [void]$node.SetAttribute('node', 'http://schemas.android.com/tools', 'remove')
         [void]$xml.manifest.application.AppendChild($node)
     }
+    $androidNamespace = 'http://schemas.android.com/apk/res/android'
+    foreach ($existing in @($xml.manifest.application.SelectNodes('provider'))) {
+        if ($existing.GetAttribute('name', $androidNamespace) -eq 'dev.dioxus.main.SakshamFileProvider') {
+            [void]$xml.manifest.application.RemoveChild($existing)
+        }
+    }
+    $provider = $xml.CreateElement('provider')
+    [void]$provider.SetAttribute('name', $androidNamespace, 'dev.dioxus.main.SakshamFileProvider')
+    [void]$provider.SetAttribute('authorities', $androidNamespace, 'org.saksham.learn.saksham.files')
+    [void]$provider.SetAttribute('exported', $androidNamespace, 'false')
+    [void]$provider.SetAttribute('grantUriPermissions', $androidNamespace, 'true')
+    [void]$xml.manifest.application.AppendChild($provider)
     $xml.Save($manifest)
 
     # Retain the existing update certificate; release does not imply a new key.
@@ -83,6 +106,20 @@ try {
             }
 '@)
         Set-Content -LiteralPath $gradlePath -Value $gradle -NoNewline
+    }
+
+    $rulesPath = Join-Path $project 'app/proguard-rules.pro'
+    $rules = Get-Content -LiteralPath $rulesPath -Raw
+    if (!$rules.Contains('# Saksham document JNI')) {
+        Add-Content -LiteralPath $rulesPath -Value @'
+# Saksham document JNI: these public methods are invoked by name from Rust.
+-keepclassmembers class dev.dioxus.main.MainActivity {
+    public void chooseSakshamFile();
+    public java.lang.String takeSakshamFile();
+    public void shareSakshamFile(java.lang.String);
+    public java.lang.String takeSakshamShare();
+}
+'@
     }
 
     Add-Type -AssemblyName System.Drawing
@@ -124,7 +161,9 @@ try {
     $badging = & $aapt dump badging $apk
     if ($LASTEXITCODE -ne 0 -or (!$DebugBuild -and ($badging -match 'application-debuggable'))) { throw 'Final APK is invalid or debuggable.' }
     $manifestDump = & $aapt dump xmltree $apk AndroidManifest.xml
-    if ($LASTEXITCODE -ne 0 -or ($manifestDump -match 'E: (service|receiver|provider)\b') -or
+    $sharingProviderCount = @($manifestDump | Select-String 'dev.dioxus.main.SakshamFileProvider').Count
+    $providerCount = @($manifestDump | Select-String 'E: provider\b').Count
+    if ($LASTEXITCODE -ne 0 -or ($manifestDump -match 'E: (service|receiver)\b') -or $providerCount -ne 1 -or $sharingProviderCount -ne 1 -or
         ($manifestDump -match 'android.permission.(WAKE_LOCK|RECEIVE_BOOT_COMPLETED|FOREGROUND_SERVICE|SCHEDULE_EXACT_ALARM)')) {
         throw 'Unexpected background components or permissions in final APK.'
     }

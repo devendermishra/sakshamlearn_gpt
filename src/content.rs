@@ -64,8 +64,8 @@ impl Topic {
         if self.title.trim().is_empty() {
             return Err("Enter an activity title.".into());
         }
-        if !matches!(self.grade, 1 | 2) {
-            return Err("Choose Class 1 or 2.".into());
+        if !(1..=12).contains(&self.grade) {
+            return Err("Choose a class from 1 to 12.".into());
         }
         if self.exercises.is_empty() {
             return Err("Add at least one exercise.".into());
@@ -141,6 +141,7 @@ pub enum Paper {
     NotebookBorrow,
     English,
     Blank,
+    Ruled,
 }
 
 impl Paper {
@@ -391,24 +392,20 @@ pub static BUNDLED: LazyLock<Vec<Subject>> = LazyLock::new(|| {
     ]
 });
 
-pub fn english_math_topic(topic: &Topic) -> &Topic {
-    static ENGLISH: LazyLock<Vec<Topic>> = LazyLock::new(|| mathematics::topics(Language::English));
-    ENGLISH
-        .iter()
-        .find(|translation| translation.id == topic.id)
-        .unwrap_or(topic)
-}
+pub fn english_math_topic(topic:&Topic)->Topic { crate::saksham::current().curriculum.english_math.iter().find(|t|t.id==topic.id&&t.revision==topic.revision).cloned().unwrap_or_else(||topic.clone()) }
 
-#[derive(Clone, Default, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct CustomCatalog {
+    #[serde(skip,default="active_base")]
+    pub base: Option<std::sync::Arc<Vec<Subject>>>,
     pub subjects: Vec<Subject>,
     pub additions: std::collections::BTreeMap<String, Vec<Topic>>,
 }
 
 impl CustomCatalog {
     pub fn subjects(&self) -> impl Iterator<Item = &Subject> {
-        BUNDLED.iter().chain(&self.subjects)
+        self.base.as_deref().unwrap_or_else(||crate::saksham::default_subjects()).iter().chain(&self.subjects)
     }
 
     pub fn topics<'a>(&'a self, subject: &'a Subject) -> impl Iterator<Item = &'a Topic> {
@@ -475,3 +472,8 @@ pub fn review_questions(topic: &Topic, interval: Option<usize>) -> &[Question] {
         &topic.recall[index..=index]
     }
 }
+
+pub fn bundled_english_math() -> Vec<Topic> { mathematics::topics(Language::English) }
+
+fn active_base()->Option<std::sync::Arc<Vec<Subject>>>{Some(crate::saksham::subjects())}
+impl Default for CustomCatalog {fn default()->Self{Self{base:active_base(),subjects:Vec::new(),additions:Default::default()}}}

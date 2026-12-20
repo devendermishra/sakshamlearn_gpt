@@ -9,6 +9,7 @@ use std::path::PathBuf;
 
 #[component]
 pub fn RoughSheet(path: PathBuf, paper: Paper, language: Language, scale: PaperScale) -> Element {
+    crate::writing::use_paper_identity(format!("rough/{}",path.file_name().unwrap_or_default().to_string_lossy()));
     let lines = match paper {
         Paper::Digit => 18,
         Paper::English => 12,
@@ -80,6 +81,7 @@ fn continuous_rough_ink(initial: Ink) -> Ink {
 
 #[component]
 pub fn EmbeddedRoughWork(directory: PathBuf, exercise_key: String, language: Language, scale: PaperScale) -> Element {
+    crate::writing::use_paper_identity(exercise_key.clone());
     let path = rough_path(&directory, &exercise_key);
     let (mut draft, loaded) = crate::persistence::use_loaded(|| state::load_local::<Ink>(&path).map_err(|e|e.to_string()));
     let failed = use_signal(|| false);
@@ -92,7 +94,7 @@ pub fn EmbeddedRoughWork(directory: PathBuf, exercise_key: String, language: Lan
                 {language.text("रफ़ काम", "Rough work")} }
             if opened() {
                 if loaded.is_ok() {
-                    InkPad { id: "exercise-rough-ink", model: "", initial: continuous_rough_ink(draft()), paper: Paper::Digit,
+                    InkPad { id: "exercise-rough-ink", capture_paper:false, model: "", initial: continuous_rough_ink(draft()), paper: Paper::Digit,
                         scale, language, lines: 6, full_sheet: true, on_ink: move |ink| save.call(ink) }
                     if failed() {
                         p { role: "alert", {language.text("रफ़ काम सहेजा नहीं गया।", "Rough work could not be saved.")} }

@@ -114,7 +114,7 @@ pub fn Authoring(
     publish: Callback<CustomCatalog, Result<(), String>>,
     on_back: EventHandler<()>,
 ) -> Element {
-    let mut subject = use_signal(|| content::BUNDLED[0].id.clone());
+    let mut subject = use_signal(|| crate::saksham::subjects()[0].id.clone());
     let mut name = use_signal(String::new);
     let mut draft = use_signal(|| None::<Topic>);
     let mut preview = use_signal(|| None::<usize>);
@@ -214,7 +214,7 @@ pub fn Authoring(
                                 if let Some(topic) = draft.write().as_mut() { let id=event.value(); topic.exercises[index].picture=if id.is_empty(){None}else{Some(id)}; }
                             },
                                 option { value: "", "No picture" }
-                                for card in crate::pictures::CARDS.iter() {
+                                for card in crate::pictures::cards().iter() {
                                     option { value: "{card.id}", "{card.en} · {card.id}" }
                                 }
                             }

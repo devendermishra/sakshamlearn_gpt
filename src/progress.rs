@@ -71,17 +71,18 @@ impl Step<'_> {
             return None;
         }
         let (input, context) = input.unpack();
+        let paper_spec=context.as_ref().and_then(|c|c.paper);
         let evidence = crate::assessment::attempt(self.subject,self.topic,self.index,false,&input,context.unwrap_or_default(),"direct-tracing",false,state::day());
         let result = match input {
-            Input::Draft(ink) => self.save_writing(state, ink, false, None, date),
-            Input::Submit(ink) => self.save_writing(state, ink, true, None, date),
+            Input::Draft(ink) => self.save_writing(state, ink, false, None, date, paper_spec),
+            Input::Submit(ink) => self.save_writing(state, ink, true, None, date, paper_spec),
             _ => None,
         };
         if result == Some(true) { if let Some(a) = evidence { state.evidence.record(a); } }
         result
     }
 
-    fn save_writing(&self, state: &mut State, ink: Ink, submitted: bool, correct: Option<bool>, date: &str) -> Option<bool> {
+    fn save_writing(&self, state: &mut State, ink: Ink, submitted: bool, correct: Option<bool>, date: &str, paper_spec:Option<crate::saksham::PaperSpec>) -> Option<bool> {
         let writing = self.exercise()?.writing(Paper::for_subject(self.subject))?;
         let sample_id = self.sample_key()?;
         if submitted
@@ -93,6 +94,7 @@ impl Step<'_> {
         }
         if ink.iter().any(|cell| !cell.is_empty()) {
             let sample = Sample {
+                paper_spec,
                 label: format!("{} · {}", self.topic.title, writing.label),
                 model: writing.model.into(),
                 solution: match self.exercise()? {
@@ -103,7 +105,7 @@ impl Step<'_> {
                 },
                 correct,
                 lines: writing.lines,
-                paper: writing.paper,
+                paper: paper_spec.map(|p|p.style).unwrap_or(writing.paper),
                 ink,
                 saved_on: submitted.then(|| date.to_owned()),
             };
@@ -147,6 +149,7 @@ impl Step<'_> {
         date: &str,
     ) -> Option<Outcome> {
         let (input, context) = input.unpack();
+        let paper_spec=context.as_ref().and_then(|c|c.paper);
         let id = self.session_key();
         let current = state.sessions.get_mut(&id)?;
         if current.step != self.index {
@@ -188,7 +191,7 @@ impl Step<'_> {
             Input::SubmitSolution { ink, correct } => Some((ink, true, Some(correct))),
         };
         if let Some((ink, submitted, correct)) = writing_input {
-            if !self.save_writing(state, ink, submitted, correct, date)? {
+            if !self.save_writing(state, ink, submitted, correct, date, paper_spec)? {
                 return Some(Outcome::Continue);
             }
         }

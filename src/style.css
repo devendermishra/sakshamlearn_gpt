@@ -709,3 +709,10 @@ main:has(.basic-pattern-mode) { max-width:none; padding:.75rem 1rem 1rem; }
 
 .ink-full-sheet .ink-grid { margin-inline: auto; }
 .ink-available-width.ink-sentence .ink-scroll > .ink-trace-layout { width: 100%; }
+
+/* Single ruled paper keeps the existing canvas/ink coordinate system. */
+.ink-ruled .ink-grid{background-color:#fff;background-image:linear-gradient(to right,transparent calc(var(--rule-margin) - 1px),#d4a0a0 var(--rule-margin),transparent calc(var(--rule-margin) + 1px)),repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--rule-gap) - 1px),#a8c0cf calc(var(--rule-gap) - 1px),#a8c0cf var(--rule-gap));}
+.ink-ruled canvas{background:transparent;border:0;}
+.ink-ruled .ink-grid{grid-template-columns:1fr;}
+
+.ink-ruled .ink-grid{gap:0;}

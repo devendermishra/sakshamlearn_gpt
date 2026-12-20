@@ -1,10 +1,10 @@
 use crate::language::Language;
-use base64::{engine::general_purpose::STANDARD, Engine as _};
 use dioxus::prelude::*;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::{collections::BTreeMap, sync::{LazyLock, OnceLock}};
-#[derive(Deserialize)]
+#[derive(Clone, Serialize, Deserialize)]
 pub struct Card {
+    #[serde(default)] pub asset: String,
     pub id: String,
     pub en: String,
     pub hi: String,
@@ -21,7 +21,7 @@ impl Card {
         l.text(&self.hi, &self.en)
     }
 }
-pub static CARDS: LazyLock<Vec<Card>> = LazyLock::new(|| {
+pub static DEFAULT_CARDS: LazyLock<Vec<Card>> = LazyLock::new(|| {
     let mut cards: Vec<Card> =
         serde_json::from_str(include_str!("../assets/pictures/catalog.json")).unwrap();
     cards.extend(
@@ -29,9 +29,7 @@ pub static CARDS: LazyLock<Vec<Card>> = LazyLock::new(|| {
     );
     cards
 });
-pub fn card(id: &str) -> Option<&'static Card> {
-    CARDS.iter().find(|c| c.id == id)
-}
+pub fn card(id: &str) -> Option<Card> { cards().iter().find(|c|c.id==id).cloned() }
 static IMAGES: LazyLock<BTreeMap<&str, (&'static [u8], OnceLock<String>)>> = LazyLock::new(|| {
     let entries: &[(&str, &[u8])] = &[
         ("under", include_bytes!("../assets/pictures/under.jpg")),
@@ -187,11 +185,7 @@ static IMAGES: LazyLock<BTreeMap<&str, (&'static [u8], OnceLock<String>)>> = Laz
         .map(|(id, bytes)| (*id, (*bytes, OnceLock::new())))
         .collect()
 });
-pub fn source(id: &str) -> &'static str {
-    IMAGES.get(id).map_or("", |(bytes, encoded)| {
-        encoded.get_or_init(|| format!("data:image/jpeg;base64,{}", STANDARD.encode(bytes))).as_str()
-    })
-}
+pub fn source(id:&str)->String { card(id).map(|c|crate::saksham::current().source(&c.asset)).unwrap_or_default() }
 static PRACTICE: LazyLock<BTreeMap<&str, (&'static [u8], OnceLock<String>)>> = LazyLock::new(|| {
     let entries: &[(&str, &[u8])] = &[
         (
@@ -504,11 +498,8 @@ static PRACTICE: LazyLock<BTreeMap<&str, (&'static [u8], OnceLock<String>)>> = L
         .map(|(id, bytes)| (*id, (*bytes, OnceLock::new())))
         .collect()
 });
-pub fn practice(file: &str) -> String {
-    PRACTICE.get(file).map(|(bytes, encoded)| {
-        encoded.get_or_init(|| format!("data:image/jpeg;base64,{}", STANDARD.encode(bytes))).clone()
-    }).unwrap_or_default()
-}
+pub fn practice(file:&str)->String { let name=if file.starts_with("assets/"){file.to_owned()}else{format!("assets/practice/{file}")}; crate::saksham::current().source(&name) }
+
 #[component]
 pub fn Image(id: String, language: Language, #[props(default)] compact: bool) -> Element {
     let Some(c) = card(&id) else {
@@ -552,14 +543,14 @@ mod tests {
     #[test]
     fn catalog_is_complete_and_unique() {
         let mut ids = std::collections::BTreeSet::new();
-        for c in CARDS.iter() {
+        for c in cards().iter() {
             assert!(ids.insert(&c.id));
             assert!(!source(&c.id).is_empty());
             assert!(!c.hi.is_empty());
             assert!(!c.source.is_empty());
         }
         assert_eq!(
-            CARDS.iter().filter(|c| c.id.starts_with("speech-")).count(),
+            cards().iter().filter(|c| c.id.starts_with("speech-")).count(),
             24
         );
     }
@@ -629,7 +620,7 @@ mod compatibility_tests {
     }
     #[test]
     fn everyday_picture_mappings_cover_both_classes_and_languages() {
-        for subject in crate::content::BUNDLED
+        for subject in crate::saksham::subjects()
             .iter()
             .filter(|s| matches!(s.id.as_str(), "en" | "hi"))
         {
@@ -644,3 +635,6 @@ mod compatibility_tests {
         }
     }
 }
+
+pub fn cards() -> std::sync::Arc<Vec<Card>> { crate::saksham::cards() }
+pub(crate) fn bundled_assets()->BTreeMap<String,Vec<u8>> { IMAGES.iter().map(|(id,(b,_))|(format!("assets/pictures/{id}.jpg"),b.to_vec())).chain(PRACTICE.iter().map(|(id,(b,_))|(format!("assets/practice/{id}"),b.to_vec()))).collect() }

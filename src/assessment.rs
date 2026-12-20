@@ -26,6 +26,7 @@ pub enum Mode {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(default)]
 pub struct Context {
+    pub paper:Option<crate::saksham::PaperSpec>,
     pub submission_id: String,
     pub assistance: Assistance,
     pub prior_errors: bool,
@@ -38,6 +39,7 @@ pub struct Context {
 impl Default for Context {
     fn default() -> Self {
         Self {
+            paper:None,
             submission_id: content::new_id(),
             assistance: Assistance::Unreported,
             prior_errors: false,
@@ -91,12 +93,12 @@ pub struct Mapping {
     pub prerequisites: Vec<String>,
 }
 pub fn bundled(subject: &str, topic: &Topic) -> bool {
-    content::BUNDLED
+    crate::saksham::subjects()
         .iter()
         .find(|s| s.id == subject)
         .is_some_and(|s| {
             s.topics.iter().any(|t| {
-                t == topic || (subject == "math" && content::english_math_topic(t) == topic)
+                t == topic || (subject == "math" && content::english_math_topic(t) == *topic)
             })
         })
 }
@@ -125,7 +127,7 @@ fn family(subject: &str, topic: &Topic) -> String {
     }
 }
 pub fn mapping(subject: &str, topic: &Topic, index: usize, recall: bool) -> Option<Mapping> {
-    if !bundled(subject, topic) {
+    if !crate::saksham::current().curriculum.competencies.contains(&format!("{subject}/{}",topic.id)) || !bundled(subject, topic) {
         return None;
     }
     let base = family(subject, topic);
@@ -185,8 +187,11 @@ pub fn mapping(subject: &str, topic: &Topic, index: usize, recall: bool) -> Opti
     })
 }
 pub fn catalog() -> Vec<Mapping> {
-    static CATALOG: std::sync::LazyLock<Vec<Mapping>> = std::sync::LazyLock::new(|| {
-        content::BUNDLED
+    static CACHE:std::sync::LazyLock<std::sync::RwLock<BTreeMap<String,Vec<Mapping>>>>=std::sync::LazyLock::new(Default::default);
+    let pack=crate::saksham::current();let key=format!("{}@{}",pack.manifest.id,pack.manifest.revision);
+    if let Some(catalog)=CACHE.read().unwrap().get(&key){return catalog.clone();}
+    let catalog:Vec<Mapping> = {
+        crate::saksham::subjects()
             .iter()
             .filter(|s| matches!(s.id.as_str(), "hi" | "en" | "math"))
             .flat_map(|s| {
@@ -197,9 +202,10 @@ pub fn catalog() -> Vec<Mapping> {
                 })
             })
             .collect()
-    });
-    debug_assert!(validate_catalog(&CATALOG));
-    CATALOG.clone()
+    };
+    debug_assert!(validate_catalog(&catalog));
+    CACHE.write().unwrap().insert(key,catalog.clone());
+    catalog
 }
 pub fn validate_catalog(items: &[Mapping]) -> bool {
     let ids: BTreeSet<_> = items.iter().map(|m| m.competency.as_str()).collect();
@@ -349,7 +355,7 @@ impl Evidence {
     }
 }
 pub fn migrate(state: &mut State, today: u64) {
-    for s in content::BUNDLED
+    for s in crate::saksham::subjects()
         .iter()
         .filter(|s| matches!(s.id.as_str(), "en" | "hi" | "math"))
     {
