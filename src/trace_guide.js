@@ -122,12 +122,12 @@ function traceGuide(mask, width, height, preserveMarks = false) {
     return paths;
 }
 
-function paintTraceGuide(ctx, paths) {
+function paintTraceGuide(ctx, paths, options = {}) {
     // Scale dots to the displayed paper, keeping the same visual size across
     // Hindi, English and digit canvases with different backing resolutions.
     const displayWidth = ctx.canvas.getBoundingClientRect().width || ctx.canvas.width;
     const unit = ctx.canvas.width / displayWidth;
-    const spacing = 4.5 * unit, radius = 0.85 * unit;
+    const spacing = (options.spacing ?? 4.5) * unit, radius = 0.85 * unit;
     const arrows = [];
     ctx.save();
     ctx.fillStyle = '#43534e';
@@ -158,7 +158,7 @@ function paintTraceGuide(ctx, paths) {
         const steps = Math.max(closed ? 8 : 1, Math.round(total / spacing));
         const dotRadius = closed ? Math.min(radius, total / steps * .28) : radius;
         for (let i = 0; i < (closed ? steps : steps + 1); i++) dot(...point(total*i/steps), dotRadius);
-        if (total < 20 * unit) continue;
+        if (total < (options.minArrowLength ?? 20) * unit) continue;
         const middle = total * .48;
         const from = point(Math.max(0, middle - 3*unit)), to = point(Math.min(total, middle + 3*unit));
         if (Math.hypot(to[0]-from[0], to[1]-from[1]) < 3*unit) continue;

@@ -61,6 +61,23 @@ pub fn ExerciseRoughWork(exercise_key: String, language: Language, scale: PaperS
     } else { rsx! {} }
 }
 
+// Old exercise rough work used ten separate canvases per row. A sheet with
+// one cell is already continuous and must never be converted a second time.
+fn continuous_rough_ink(initial: Ink) -> Ink {
+    if initial.len() <= 1 { return initial; }
+    let mut sheet = Vec::new();
+    for (index, cell) in initial.into_iter().enumerate() {
+        for mut stroke in cell {
+            for point in &mut stroke {
+                point[0] = ((index % 10) as f32 + point[0]) / 10.0;
+                point[1] = ((index / 10) as f32 + point[1]) / 6.0;
+            }
+            sheet.push(stroke);
+        }
+    }
+    vec![sheet]
+}
+
 #[component]
 pub fn EmbeddedRoughWork(directory: PathBuf, exercise_key: String, language: Language, scale: PaperScale) -> Element {
     let path = rough_path(&directory, &exercise_key);
@@ -75,8 +92,8 @@ pub fn EmbeddedRoughWork(directory: PathBuf, exercise_key: String, language: Lan
                 {language.text("रफ़ काम", "Rough work")} }
             if opened() {
                 if loaded.is_ok() {
-                    InkPad { id: "exercise-rough-ink", model: "", initial: draft(), paper: Paper::Digit,
-                        scale, language, lines: 6, on_ink: move |ink| save.call(ink) }
+                    InkPad { id: "exercise-rough-ink", model: "", initial: continuous_rough_ink(draft()), paper: Paper::Digit,
+                        scale, language, lines: 6, full_sheet: true, on_ink: move |ink| save.call(ink) }
                     if failed() {
                         p { role: "alert", {language.text("रफ़ काम सहेजा नहीं गया।", "Rough work could not be saved.")} }
                         button { onclick: move |_| save.call(draft()), {language.text("फिर सहेजें", "Try saving again")} }
@@ -90,6 +107,23 @@ pub fn EmbeddedRoughWork(directory: PathBuf, exercise_key: String, language: Lan
 #[cfg(test)]
 mod exercise_tests {
     use super::*;
+    #[test]
+    fn legacy_rough_ink_keeps_positions_and_converts_only_once() {
+        let mut legacy: Ink = vec![Vec::new(); 60];
+        legacy[0] = vec![vec![[0.5, 0.5]]];
+        legacy[27] = vec![vec![[0.2, 0.4], [0.8, 0.9]]];
+        legacy[59] = vec![vec![[1.0, 1.0]]];
+        let sheet = continuous_rough_ink(legacy);
+        assert_eq!(sheet.len(), 1);
+        assert_eq!(sheet[0].len(), 3);
+        assert!((sheet[0][1][0][0] - 0.72).abs() < 1e-6);
+        assert!((sheet[0][1][0][1] - 0.4).abs() < 1e-6);
+        assert_eq!(sheet[0][2][0], [1.0, 1.0]);
+        assert_eq!(continuous_rough_ink(sheet.clone()), sheet);
+        assert!(continuous_rough_ink(Vec::new()).is_empty());
+        assert_eq!(continuous_rough_ink(vec![Vec::new(); 60]), vec![Vec::<Vec<[f32; 2]>>::new()]);
+    }
+
     #[test]
     fn scratch_paper_is_stable_separate_and_round_trips() {
         let dir=tempfile::tempdir().unwrap();

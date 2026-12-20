@@ -92,7 +92,7 @@ On the tablet, open **बड़ों के लिए**, set a parent PIN, and 
 
 Trace models use round dots along a single centre path to keep Hindi loops clear, with blue arrows suggesting a tracing direction. Arrows describe local path direction, rather than a prescribed handwriting stroke sequence. The original filled glyph remains the coverage target for feedback. Run `node --test tests/trace.cjs tests/trace-guide.cjs` for path and feedback checks, and `node tests/trace-guide-ui.cjs` for headless Edge rendering checks and a preview in `target/trace-review/dotted-hindi.png`.
 
-Hindi tracing uses the bundled Kalam handwriting font (Indian Type Foundry, SIL OFL; see `assets/Kalam-OFL.txt`) so small handwritten loops do not depend on the tablet's system font. Practice text containing ब, upper matras े/ै/ो/ौ, anusvara, or visarga uses the bundled, unmodified Noto Sans Devanagari Regular font for upright forms and connected matras (SIL OFL; see `assets/NotoSansDevanagari-OFL.txt`). The whole model uses the same font so matras and conjuncts shape together. Source: https://github.com/notofonts/noto-fonts/tree/main/hinted/ttf/NotoSansDevanagari. Paths are extracted at three times the canvas resolution, then scaled to the calibrated paper. Tiny loops use smaller, closer dots. `node tests/hindi-loop-ui.cjs` reviews 49 Hindi forms and checks loops in 13 base forms and 84 forms with matras; `node tests/trace-guide-ui.cjs` also checks the integrated renderer for झ, द, दा, दि, and related letters.
+Hindi tracing uses the bundled Kalam handwriting font (Indian Type Foundry, SIL OFL; see `assets/Kalam-OFL.txt`) so small handwritten loops do not depend on the tablet's system font. Practice text containing ब, upper matras े/ै/ो/ौ, anusvara, or visarga uses the bundled, unmodified Noto Sans Devanagari Regular font for upright forms and connected matras (SIL OFL; see `assets/NotoSansDevanagari-OFL.txt`). Targeted म/भ forms preserve the Kalam base with explicit connected matra paths; रू uses the standard Noto form. Complete graphemes stay together inside words. The solid sample, dotted guide, and feedback share the same raster source. Source: https://github.com/notofonts/noto-fonts/tree/main/hinted/ttf/NotoSansDevanagari. Paths are extracted at three times the canvas resolution, then scaled to the calibrated paper. Tiny loops use smaller, closer dots. `node tests/hindi-loop-ui.cjs` reviews 49 Hindi forms and checks loops in 13 base forms and 84 forms with matras; `node tests/trace-guide-ui.cjs` also checks the integrated renderer for झ, द, दा, दि, and related letters.
 
 ## Rough sheets and worksheets
 
@@ -117,7 +117,7 @@ can scroll when opened in a narrower pane.
 English tracing uses explicit school forms for lowercase l and capital M. Actual
 letter dots are solid round marks, separately from the dotted tracing route.
 Hindi models with ब, upper matras े/ै/ो/ौ, anusvara, or visarga use Noto Sans
-Devanagari for the entire model to retain matra joins; other models retain Kalam.
+Devanagari by default to retain matra joins; corrected म/भ forms retain their handwritten base and connected matras, and रू uses Noto. Other models retain Kalam.
 
 After `cargo build --locked`, run `node tests/handwriting-validation.cjs` for the
 alphabet/matra review, new practice and rough-work persistence checks, and the
@@ -231,3 +231,11 @@ Older saves gain empty evidence fields. Completion and stars are preserved and n
 Run `cargo test --locked`, `cargo build --locked`, and `node tests/adaptive-learning-ui.cjs`. Adaptive tests cover migration, identity across translations, conservative mastery, ongoing schedules, duplicate replay, failed saves, budgeted backlog simulations, deterministic planning, and session persistence. Android acceptance still requires stylus/palm rejection, focus locking, airplane-mode restart, layout, and storage-failure checks on a tablet. Encrypted backup and richer tracing validation remain future work.
 
 Single-letter English tracing and independent writing rows keep the letter's permitted bands white and shade the unused bands grey: middle for short letters, upper and middle for tall letters/capitals, middle and lower for descenders, and all three where dots/tails need them (j and Q). The rules stay visible, strokes remain unrestricted, and the shading is excluded from tracing masks and saved ink. Run `node tests/handwriting-validation.cjs english-alphabet-row-ui.cjs english-spacing-ui.cjs` to check all 52 letters at two widths, both lesson/practice routes, calibrated lines and saved handwriting.
+
+Exercise rough work uses one continuous canvas over the calibrated 10-by-6 grid,
+so pen strokes cross square boundaries without stopping. Older saved cell ink
+is converted to sheet coordinates once, preserving its physical position.
+Writing surfaces are centered horizontally and exercise content stays near the
+top. Run `node tests/hindi-rough-ui.cjs` for the complete भ/म form review,
+रू and word shaping, continuous strokes, erasing/undo/reload, and responsive
+paper placement. Screenshots are written to `target/hindi-rough-review`.

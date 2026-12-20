@@ -19,7 +19,9 @@ if (englishPaper && /^[A-Za-z]$/.test(model)) {
 if (model && !square && !plain) {
     try {
         await document.fonts.load(englishPaper ? '144px "Patrick Hand"'
-            : /[बेैोौंः]/u.test(model) ? '91px "Noto Sans Devanagari"' : '91px "Kalam"', model);
+            : /[बेैोौंः]/u.test(model) || model.includes("रू") ? '91px "Noto Sans Devanagari"' : '91px "Kalam"', model);
+        // Corrections retain Kalam's base even inside upright-font words.
+        if (/[मभ]/u.test(model)) await document.fonts.load('91px "Kalam"', model);
     } catch (error) {
         console.warn("Could not load the handwriting font", error);
     }
@@ -35,8 +37,8 @@ const glyphPadding = 28;
 const englishFont = '144px "Patrick Hand", Arial, sans-serif';
 // A bundled handwriting model preserves the small loops in झ and द; device
 // text fonts can fill those knots completely before centre-line extraction.
-// Use a standard upright ब and let one font shape its whole practice text,
-// including matras and conjuncts. Keep Kalam for the other handwriting models.
+// Use an upright ब and connected upper matras for general text. The targeted
+// म/भ corrections below keep the handwritten base across their matra forms.
 const hindiFont = /[बेैोौंः]/u.test(model)
     ? '"Noto Sans Devanagari", Mangal, sans-serif'
     : '"Kalam", "Noto Sans Devanagari", Mangal, sans-serif';
@@ -175,6 +177,114 @@ function useHindiFont(ctx) {
     if (ascent > 0) ctx.font = (91 * 71 / ascent) + 'px ' + hindiFont;
 }
 
+// Explicit matra paths share the same source raster for the sample,
+// dotted guide and feedback. Coordinates are relative to the base's right stem.
+function correctedHindiGlyph(ctx, value) {
+    if (value === 'रू') {
+        ctx.font = '91px "Noto Sans Devanagari"';
+        const ascent = ctx.measureText('क').actualBoundingBoxAscent;
+        ctx.font = (91 * 71 / ascent) + 'px "Noto Sans Devanagari"';
+        ctx.fillText(value, 0, 143);
+        return;
+    }
+    const base = value[0], matra = value.slice(1);
+    ctx.font = '91px "Kalam"';
+    ctx.font = (91 * 71 / ctx.measureText('क').actualBoundingBoxAscent) + 'px "Kalam"';
+    if (!['ु','ू','े','ै','ो','ौ','ं','ः'].includes(matra)) {
+        ctx.fillText(value, 0, 143);
+        return;
+    }
+    const metrics = ctx.measureText(base);
+    ctx.fillText(base, 0, 143);
+    const stem = metrics.actualBoundingBoxRight - 4;
+    const aa = matra === 'ो' || matra === 'ौ';
+    const anchor = aa ? stem + 24 : stem;
+    ctx.strokeStyle = ctx.fillStyle;
+    ctx.lineWidth = 4.2;
+    ctx.lineCap = ctx.lineJoin = 'round';
+    if (matra === 'ु' || matra === 'ू') {
+        // Attach to the actual slanted stem, rather than the detached hooks in
+        // the bundled glyph. Find its lowest right-hand pixels in this raster.
+        const transform = ctx.getTransform();
+        const bottom = 143 + metrics.actualBoundingBoxDescent - 2;
+        const row = Math.floor(bottom * transform.d + transform.f);
+        const pixels = ctx.getImageData(0, row, ctx.canvas.width, 1).data;
+        let right = 0;
+        for (let x = 0; x < ctx.canvas.width; x++) if (pixels[x * 4 + 3] > 100) right = x;
+        const x = (right - transform.e) / transform.a;
+        ctx.beginPath();ctx.moveTo(x, bottom);
+        if (matra === 'ु') {
+            ctx.bezierCurveTo(x - 1, 150, x + 12, 149, x + 10, 157);
+            ctx.bezierCurveTo(x + 7, 171, x - 26, 169, x - 34, 159);
+        } else {
+            ctx.bezierCurveTo(x - 1, 151, x - 15, 151, x - 15, 159);
+            ctx.bezierCurveTo(x - 15, 171, x + 1, 169, x - 1, 162);
+            ctx.bezierCurveTo(x - 3, 154, x + 15, 163, x + 22, 173);
+        }
+        ctx.stroke();return;
+    }
+    if (aa) {
+        ctx.beginPath();ctx.moveTo(stem - 3, 74);ctx.lineTo(anchor, 74);
+        ctx.lineTo(anchor, 142);ctx.stroke();
+    }
+    if (['े','ै','ो','ौ'].includes(matra)) {
+        ctx.beginPath();ctx.moveTo(anchor, 74);
+        ctx.bezierCurveTo(anchor - 7, 63, anchor - 22, 48, anchor - 29, 40);
+        ctx.bezierCurveTo(anchor - 37, 28, anchor - 15, 23, anchor - 11, 38);
+        ctx.bezierCurveTo(anchor - 7, 50, anchor - 2, 64, anchor, 74);
+        ctx.stroke();
+        if (matra === 'ै' || matra === 'ौ') {
+            ctx.beginPath();ctx.moveTo(anchor - 12, 62);
+            ctx.bezierCurveTo(anchor - 21, 56, anchor - 36, 51, anchor - 43, 43);
+            ctx.bezierCurveTo(anchor - 49, 35, anchor - 42, 29, anchor - 35, 33);
+            ctx.stroke();
+        }
+    } else {
+        const x = matra === 'ं' ? stem - 14 : stem + 19;
+        for (const y of matra === 'ं' ? [48] : [103, 127]) {
+            ctx.beginPath();ctx.arc(x, y, 3.3, 0, 2 * Math.PI);ctx.fill();
+        }
+    }
+}
+
+function drawHindiModel(ctx, value, width) {
+    // Segment complete graphemes so the correction also applies inside words
+    // without splitting matras or conjuncts into separately shaped characters.
+    const pieces = Array.from(new Intl.Segmenter('hi', {granularity: 'grapheme'}).segment(value), p => p.segment);
+    if (!pieces.some(p => /^(?:[मभ][ािीुूृेैोौंः]?|रू)$/u.test(p))) return false;
+    const measure = document.createElement('canvas').getContext('2d');
+    const parts = pieces.map(piece => {
+        const corrected = /^(?:[मभ][ािीुूृेैोौंः]?|रू)$/u.test(piece);
+        if (corrected) {
+            const font = piece === 'रू' ? '"Noto Sans Devanagari"' : '"Kalam"';
+            measure.font = '91px ' + font;
+            measure.font = (91 * 71 / measure.measureText('क').actualBoundingBoxAscent) + 'px ' + font;
+        } else useHindiFont(measure);
+        const metrics = measure.measureText(corrected && /[ेैोौंः]/u.test(piece) ? piece[0] : piece);
+        const advance = metrics.width + (corrected && /[ोौः]/u.test(piece) ? 24 : 0);
+        return {piece, corrected, advance};
+    });
+    const total = parts.reduce((sum, part) => sum + part.advance, 0);
+    const fit = Math.min(1, (width - glyphPadding - 24) / Math.max(1, total));
+    // Reuse one high-resolution scratch canvas: paragraph models must not keep
+    // a separate multi-megabyte bitmap alive for every grapheme in the row.
+    const canvas = document.createElement('canvas');canvas.width = 900;canvas.height = 648;
+    const c = canvas.getContext('2d');
+    ctx.save();ctx.translate(sentence.length ? glyphPadding / 2 + 12 : (width - total * fit) / 2, 0);
+    ctx.scale(fit, 1);
+    for (const {piece, corrected, advance} of parts) {
+        c.clearRect(0, 0, canvas.width, canvas.height);
+        c.save();c.scale(3, 3);c.translate(50, 0);
+        c.textBaseline = 'alphabetic';c.textAlign = 'left';c.fillStyle = ctx.fillStyle;
+        if (corrected) correctedHindiGlyph(c, piece);
+        else {useHindiFont(c);c.fillText(piece, 0, 143);}
+        c.restore();
+        ctx.drawImage(canvas, -50, 0, 300, 216);ctx.translate(advance, 0);
+    }
+    ctx.restore();
+    return true;
+}
+
 function sentenceRows() {
     const measure = document.createElement("canvas").getContext("2d");
     if (englishPaper) measure.font = englishFont;
@@ -253,6 +363,7 @@ function glyph(ctx, text, kind, width = ctx.canvas.width) {
         ctx.restore();
         return;
     }
+    if (drawHindiModel(ctx, text, width)) {ctx.restore();return;}
     useHindiFont(ctx);
     ctx.textAlign = sentence.length ? "left" : "center";
     ctx.fillText(text, sentence.length ? glyphPadding / 2 : width / 2, 143, width - glyphPadding);
@@ -397,7 +508,7 @@ function draw(index) {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (modelCell && index === 0) glyph(ctx, model, "model");
     if (isTraceCell(index)) {
-        paintTraceGuide(ctx, guide(canvas, index));
+        paintTraceGuide(ctx, guide(canvas, index), /म/u.test(characterAt(index)) ? {spacing: 3.2, minArrowLength: 28} : {});
     }
     for (const stroke of ink[index]) line(ctx, stroke, "#223c37", 5);
     if (active?.index === index && !active.removed) active.rendered = ink[index].at(-1).length;
