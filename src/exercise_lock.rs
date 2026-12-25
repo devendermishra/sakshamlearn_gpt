@@ -12,7 +12,9 @@ pub fn locked() -> bool {
 pub fn guard<E: 'static>(mut action: impl FnMut(E) + 'static) -> impl FnMut(E) {
     let controls = try_consume_context::<Controls>();
     move |event| {
-        if !controls.is_some_and(|controls| *controls.0.peek()) { action(event); }
+        if !controls.is_some_and(|controls| *controls.0.peek()) {
+            action(event);
+        }
     }
 }
 
@@ -27,7 +29,9 @@ pub fn input_handler(action: EventHandler<Input>) -> EventHandler<Input> {
 
 #[component]
 pub fn LockControl(language: Language, #[props(default)] compact: bool) -> Element {
-    let Some(mut controls) = try_consume_context::<Controls>() else { return rsx! {}; };
+    let Some(mut controls) = try_consume_context::<Controls>() else {
+        return rsx! {};
+    };
     let locked = (controls.0)();
     rsx! {
         div { class: "exercise-lock",
@@ -46,7 +50,10 @@ pub fn LockControl(language: Language, #[props(default)] compact: bool) -> Eleme
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::{cell::{Cell, RefCell}, rc::Rc};
+    use std::{
+        cell::{Cell, RefCell},
+        rc::Rc,
+    };
 
     struct Fixture {
         controls: Controls,
@@ -56,9 +63,13 @@ mod tests {
         inputs: Rc<Cell<usize>>,
     }
     #[derive(Clone, Props)]
-    struct HarnessProps { shared: Rc<RefCell<Option<Fixture>>> }
+    struct HarnessProps {
+        shared: Rc<RefCell<Option<Fixture>>>,
+    }
     impl PartialEq for HarnessProps {
-        fn eq(&self, other: &Self) -> bool { Rc::ptr_eq(&self.shared, &other.shared) }
+        fn eq(&self, other: &Self) -> bool {
+            Rc::ptr_eq(&self.shared, &other.shared)
+        }
     }
     fn harness(props: HarnessProps) -> Element {
         let signal = use_signal(|| false);
@@ -67,16 +78,29 @@ mod tests {
         let inputs = Rc::new(Cell::new(0));
         let nav_counter = navigations.clone();
         let input_counter = inputs.clone();
-        let navigate = Box::new(guard(move |()| nav_counter.set(nav_counter.get()+1)));
-        let input = input_handler(EventHandler::new(move |_: Input| input_counter.set(input_counter.get()+1)));
-        *props.shared.borrow_mut() = Some(Fixture { controls, navigate, input, navigations, inputs });
+        let navigate = Box::new(guard(move |()| nav_counter.set(nav_counter.get() + 1)));
+        let input = input_handler(EventHandler::new(move |_: Input| {
+            input_counter.set(input_counter.get() + 1)
+        }));
+        *props.shared.borrow_mut() = Some(Fixture {
+            controls,
+            navigate,
+            input,
+            navigations,
+            inputs,
+        });
         rsx! { LockControl { language: Language::English } }
     }
 
     #[test]
     fn lock_guards_callbacks_and_keeps_drafts_without_queuing_advancement() {
         let shared = Rc::new(RefCell::new(None));
-        let mut dom = VirtualDom::new_with_props(harness, HarnessProps { shared: shared.clone() });
+        let mut dom = VirtualDom::new_with_props(
+            harness,
+            HarnessProps {
+                shared: shared.clone(),
+            },
+        );
         dom.rebuild_in_place();
         let mut fixture = shared.borrow_mut().take().unwrap();
         assert!(!*fixture.controls.0.peek());
@@ -86,7 +110,10 @@ mod tests {
         (fixture.navigate)(());
         fixture.input.call(Input::Answer(false));
         fixture.input.call(Input::Submit(vec![]));
-        fixture.input.call(Input::SubmitSolution { ink: vec![], correct: true });
+        fixture.input.call(Input::SubmitSolution {
+            ink: vec![],
+            correct: true,
+        });
         assert_eq!(fixture.navigations.get(), 1);
         assert_eq!(fixture.inputs.get(), 0);
         fixture.input.call(Input::Draft(vec![]));

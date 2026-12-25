@@ -2,15 +2,15 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs/promises');
 const path=require('node:path');
 const net=require('node:net');
-const {spawn}=require('node:child_process');
-const {chromium}=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const {spawnPreview: spawn} = require('./support/desktop.cjs');
+const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'..'),output=path.join(root,'target/choice-controls-review');
 const button=(page,name)=>page.getByRole('button',{name,exact:true});
 async function run(profile,check) {
  const server=net.createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const port=server.address().port;await new Promise(r=>server.close(r));
  const webview=await fs.mkdtemp(path.join(profile,'webview-'));
  const child=spawn(path.join(root,'target/debug/saksham.exe'),[],{cwd:profile,windowsHide:true,stdio:'ignore',env:{...process.env,LOCALAPPDATA:profile,WEBVIEW2_USER_DATA_FOLDER:webview,WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS:'--remote-debugging-port='+port}});
- const closed=new Promise(r=>child.once('exit',r));let browser;
+ const closed=child.completion;let browser;
  try {
   for(let i=0;i<160;i++){
    if(child.exitCode!==null)throw Error('Preview exited early');
@@ -121,7 +121,7 @@ async function feedback(page,kind) {
   await page.getByLabel('Answer format').selectOption('four');
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('.authoring label')).filter(el=>/^Choice \d+$/.test(el.firstChild?.textContent.trim()||'')).length===4);
  });
- const sheets=JSON.parse(await fs.readFile(path.join(root,'src/content/worksheets.json'),'utf8'));
+ const sheets=JSON.parse(await fs.readFile(path.join(root,'crates/saksham-core/src/domain/content/worksheets.json'),'utf8'));
  const legacy=sheets.find(s=>s.subject==='en'&&s.tasks.some(t=>t.kind==='choice'&&t.options.length>4&&t.correct>=4));
  const position=legacy.tasks.findIndex(t=>t.kind==='choice'&&t.options.length>4&&t.correct>=4),task=legacy.tasks[position];
  const legacyFile=path.join(profile,'Saksham/learner-work','worksheet-'+legacy.id+'.json');

@@ -1,3 +1,4 @@
+use crate::presentation::illustration::PictureIllustration;
 use crate::{
     content::{self, CustomCatalog, Kind, Paper, PracticeSkill, Question},
     language::Language,
@@ -9,29 +10,55 @@ use crate::{
 fn daily_recall_uses_completed_topics_in_course_order_and_restores_position() {
     let date = time::Date::from_calendar_date(2026, time::Month::November, 14).unwrap();
     let mut state = State::default();
-    let mut topics: Vec<_> = bundled("math").topics.iter().filter(|topic| topic.grade == 2).collect();
+    let mut topics: Vec<_> = bundled("math")
+        .topics
+        .iter()
+        .filter(|topic| topic.grade == 2)
+        .collect();
     topics.sort_by_key(|topic| crate::curriculum::order("math", topic));
-    let chosen = topics.iter().copied().filter(|topic| topic.recall.len() >= 4).take(2).collect::<Vec<_>>();
+    let chosen = topics
+        .iter()
+        .copied()
+        .filter(|topic| topic.recall.len() >= 4)
+        .take(2)
+        .collect::<Vec<_>>();
     for topic in chosen.iter().rev() {
-        state.finished.insert(format!("math/{}", topic.progress_id()));
+        state
+            .finished
+            .insert(format!("math/{}", topic.progress_id()));
     }
     let mut round = state::DailyRecall::new(&state, "math", &topics, date);
     assert_eq!(round.questions.len(), 6);
     for (chunk, topic) in round.questions.chunks(3).zip(chosen) {
-        let indices: Vec<_> = chunk.iter().map(|item| {
-            assert_eq!(item.title, topic.title);
-            let index = topic.recall.iter().position(|question| *question == item.question).unwrap();
-            let english = content::english_math_topic(topic);
-            assert_eq!(item.english.as_ref().unwrap().1, english.recall[index]);
-            index
-        }).collect();
+        let indices: Vec<_> = chunk
+            .iter()
+            .map(|item| {
+                assert_eq!(item.title, topic.title);
+                let index = topic
+                    .recall
+                    .iter()
+                    .position(|question| *question == item.question)
+                    .unwrap();
+                let english = content::english_math_topic(topic);
+                assert_eq!(item.english.as_ref().unwrap().1, english.recall[index]);
+                index
+            })
+            .collect();
         assert!(indices.windows(2).all(|pair| pair[0] < pair[1]));
     }
     let tomorrow = state::DailyRecall::new(&state, "math", &topics, date.next_day().unwrap());
     assert_ne!(round.date, tomorrow.date);
     assert_ne!(
-        round.questions.iter().map(|item| &item.question).collect::<Vec<_>>(),
-        tomorrow.questions.iter().map(|item| &item.question).collect::<Vec<_>>()
+        round
+            .questions
+            .iter()
+            .map(|item| &item.question)
+            .collect::<Vec<_>>(),
+        tomorrow
+            .questions
+            .iter()
+            .map(|item| &item.question)
+            .collect::<Vec<_>>()
     );
     round.position = 4;
     state.daily_recall.insert("math/2".into(), round);
@@ -45,13 +72,37 @@ fn daily_recall_uses_completed_topics_in_course_order_and_restores_position() {
 
 #[test]
 fn jumping_to_a_hindi_matra_saves_a_sample_without_advancing_the_lesson() {
-    let topic = bundled("hi").topics.iter().find(|topic| topic.id == "barakhadi-1").unwrap();
-    let step = Step { subject: "hi", topic, review: false, index: 3 };
-    assert_eq!(crate::curriculum::letter_model("hi", topic, step.index), Some("की"));
+    let topic = bundled("hi")
+        .topics
+        .iter()
+        .find(|topic| topic.id == "barakhadi-1")
+        .unwrap();
+    let step = Step {
+        subject: "hi",
+        topic,
+        review: false,
+        index: 3,
+    };
+    assert_eq!(
+        crate::curriculum::letter_model("hi", topic, step.index),
+        Some("की")
+    );
     let mut state = State::default();
-    state.sessions.insert(step.session_key(), Session::new("hi".into(), topic.id.clone(), false));
+    state.sessions.insert(
+        step.session_key(),
+        Session::new("hi".into(), topic.id.clone(), false),
+    );
     let ink = vec![vec![vec![[0.1, 0.2], [0.4, 0.5]]]];
-    assert_eq!(step.trace_only(&mut state, Input::Submit(ink), "2026-11-14"), Some(true));
+    assert_eq!(
+        step.trace_only(
+            &mut state,
+            Input::Submit(ink),
+            "2026-11-14",
+            crate::infrastructure::clock::day(),
+            crate::infrastructure::clock::timestamp()
+        ),
+        Some(true)
+    );
     assert_eq!(state.sessions[&step.session_key()].step, 0);
     assert!(state.finished.is_empty());
     assert!(state.reviews.is_empty());
@@ -88,7 +139,13 @@ fn english_mathematics_preserves_content_structure_and_progress_keys() {
         for (original, translated) in hindi.exercises.iter().zip(&english.exercises) {
             assert_eq!(original.id, translated.id);
             match (&original.kind, &translated.kind) {
-                (Kind::Table { size, writing }, Kind::Table { size: translated_size, writing: translated_writing }) => {
+                (
+                    Kind::Table { size, writing },
+                    Kind::Table {
+                        size: translated_size,
+                        writing: translated_writing,
+                    },
+                ) => {
                     assert_eq!(size, translated_size);
                     assert_eq!(writing, translated_writing);
                 }
@@ -205,7 +262,13 @@ fn generated_math_rounds_are_grade_specific_and_bilingual() {
                 for (left, right) in hindi.exercises.iter().zip(&english.exercises) {
                     assert_eq!(left.id, right.id);
                     match (&left.kind, &right.kind) {
-                        (Kind::Table { size, writing }, Kind::Table { size: translated_size, writing: translated_writing }) => {
+                        (
+                            Kind::Table { size, writing },
+                            Kind::Table {
+                                size: translated_size,
+                                writing: translated_writing,
+                            },
+                        ) => {
                             assert_eq!(size, translated_size);
                             assert_eq!(writing, translated_writing);
                             assert!(!writing);
@@ -272,11 +335,23 @@ fn generated_set_and_helper_work_resume_without_rerolling() {
         ..Default::default()
     };
     assert_eq!(
-        step.apply(&mut state, Input::Helper(helper.clone()), 100, ""),
+        step.apply(
+            &mut state,
+            Input::Helper(helper.clone()),
+            100,
+            "",
+            crate::infrastructure::clock::timestamp()
+        ),
         Some(Outcome::Continue)
     );
     assert_eq!(
-        step.apply(&mut state, Input::Draft(pen.clone()), 100, ""),
+        step.apply(
+            &mut state,
+            Input::Draft(pen.clone()),
+            100,
+            "",
+            crate::infrastructure::clock::timestamp()
+        ),
         Some(Outcome::Continue)
     );
 
@@ -313,7 +388,8 @@ fn generated_set_and_helper_work_resume_without_rerolling() {
                     correct: true
                 },
                 100,
-                "2026-11-12"
+                "2026-11-12",
+                crate::infrastructure::clock::timestamp()
             ),
             Some(Outcome::Continue | Outcome::Break)
         ));
@@ -324,7 +400,13 @@ fn generated_set_and_helper_work_resume_without_rerolling() {
         ..translated
     };
     assert_eq!(
-        last.apply(&mut resumed, Input::Answer(false), 100, ""),
+        last.apply(
+            &mut resumed,
+            Input::Answer(false),
+            100,
+            "",
+            crate::infrastructure::clock::timestamp()
+        ),
         Some(Outcome::Done(false))
     );
     assert!(!resumed.sessions.contains_key(&key));
@@ -377,7 +459,8 @@ fn notebook_math_uses_a_single_answer_row_and_keeps_the_handwritten_result() {
                 correct: true
             },
             100,
-            "2026-11-11"
+            "2026-11-11",
+            crate::infrastructure::clock::timestamp()
         ),
         Some(Outcome::Continue)
     );
@@ -432,14 +515,26 @@ fn handwritten_math_saves_a_draft_and_a_dated_solution_for_review() {
     let mut state = State::default();
     begin(&mut state, &step);
     assert_eq!(
-        step.apply(&mut state, Input::Submit(Vec::new()), 100, ""),
+        step.apply(
+            &mut state,
+            Input::Submit(Vec::new()),
+            100,
+            "",
+            crate::infrastructure::clock::timestamp()
+        ),
         None
     );
 
     let mut ink = vec![Vec::new(); 30];
     ink[14].push(vec![[0.1, 0.2], [0.3, 0.4]]);
     assert_eq!(
-        step.apply(&mut state, Input::Draft(ink.clone()), 100, ""),
+        step.apply(
+            &mut state,
+            Input::Draft(ink.clone()),
+            100,
+            "",
+            crate::infrastructure::clock::timestamp()
+        ),
         Some(Outcome::Continue)
     );
     assert_eq!(step.ink(&state), ink);
@@ -457,7 +552,8 @@ fn handwritten_math_saves_a_draft_and_a_dated_solution_for_review() {
                 correct: true
             },
             100,
-            "2026-11-11"
+            "2026-11-11",
+            crate::infrastructure::clock::timestamp()
         ),
         Some(Outcome::Continue)
     );
@@ -659,36 +755,49 @@ fn english_writing_resumes_and_is_saved_on_four_line_paper() {
     };
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("progress.json");
-    let mut state = state::load(&path).unwrap();
+    let mut state = crate::infrastructure::storage::load(&path).unwrap();
     state.sessions.insert(
         step.session_key(),
         Session::new("en".into(), topic.id.clone(), false),
     );
     let ink = vec![vec![vec![[0.2, 0.3]]], vec![vec![[0.3, 0.4]]]];
     assert_eq!(
-        step.apply(&mut state, Input::Draft(ink.clone()), 100, "2026-11-12"),
+        step.apply(
+            &mut state,
+            Input::Draft(ink.clone()),
+            100,
+            "2026-11-12",
+            crate::infrastructure::clock::timestamp()
+        ),
         Some(Outcome::Continue)
     );
-    state::save(&path, &state).unwrap();
-    let mut state = state::load(&path).unwrap();
+    crate::infrastructure::storage::save(&path, &state).unwrap();
+    let mut state = crate::infrastructure::storage::load(&path).unwrap();
     assert_eq!(step.ink(&state), ink);
     assert_eq!(
         step.apply(
             &mut state,
             Input::Submit(vec![ink[0].clone(), Vec::new()]),
             100,
-            "2026-11-12"
+            "2026-11-12",
+            crate::infrastructure::clock::timestamp()
         ),
         None
     );
     assert_eq!(state.sessions[&step.session_key()].step, 0);
     assert_eq!(step.ink(&state), ink);
     assert_eq!(
-        step.apply(&mut state, Input::Submit(ink.clone()), 100, "2026-11-12"),
+        step.apply(
+            &mut state,
+            Input::Submit(ink.clone()),
+            100,
+            "2026-11-12",
+            crate::infrastructure::clock::timestamp()
+        ),
         Some(Outcome::Continue)
     );
-    state::save(&path, &state).unwrap();
-    let state = state::load(&path).unwrap();
+    crate::infrastructure::storage::save(&path, &state).unwrap();
+    let state = crate::infrastructure::storage::load(&path).unwrap();
     let sample = &state.history["en/en2-write-5/model"][0];
     assert_eq!(sample.paper, Paper::English);
     assert_eq!(sample.lines, 2);
@@ -714,7 +823,7 @@ fn legacy_hindi_save_preserves_settings_progress_and_writing() {
     value["pin"] = serde_json::to_value(Pin::new("1324")).unwrap();
     fs::write(&path, serde_json::to_vec(&value).unwrap()).unwrap();
 
-    let state = state::load(&path).unwrap();
+    let state = crate::infrastructure::storage::load(&path).unwrap();
     assert!(state.catalog.subjects.is_empty());
     assert!(state.catalog.additions.is_empty());
     assert_eq!(state.sessions["hi/neema/practice"].step, 2);
@@ -743,11 +852,14 @@ fn authored_content_publishes_atomically_and_revisions_keep_prior_progress() {
     assert!(catalog.publish(&subject, copy.clone()).is_err());
     copy.title = "A reading activity".into();
     catalog.publish(&subject, copy).unwrap();
-    assert!(state::save_catalog(dir.path(), &original, catalog.clone()).is_err());
+    assert!(
+        crate::infrastructure::storage::save_catalog(dir.path(), &original, catalog.clone())
+            .is_err()
+    );
     assert!(original.catalog.subjects.is_empty());
 
-    state::save_catalog(&path, &original, catalog).unwrap();
-    let mut state = state::load(&path).unwrap();
+    crate::infrastructure::storage::save_catalog(&path, &original, catalog).unwrap();
+    let mut state = crate::infrastructure::storage::load(&path).unwrap();
     let mut activity = state.catalog.additions[&subject][0].clone();
     assert_ne!(activity.id, "neema");
     assert!(matches!(
@@ -766,11 +878,14 @@ fn authored_content_publishes_atomically_and_revisions_keep_prior_progress() {
         .recall
         .push(Question::pair("New prompt", "Yes", "No", 0));
     catalog.publish(&subject, activity).unwrap();
-    let next = state::save_catalog(&path, &state, catalog).unwrap();
+    let next = crate::infrastructure::storage::save_catalog(&path, &state, catalog).unwrap();
     assert_eq!(next.catalog.additions[&subject][0].revision, 1);
     assert!(next.finished.contains(&old_key));
     assert_eq!(next.due_review_count(101), 0);
-    assert_eq!(state::load(&path).unwrap().catalog, next.catalog);
+    assert_eq!(
+        crate::infrastructure::storage::load(&path).unwrap().catalog,
+        next.catalog
+    );
 }
 
 #[test]
@@ -808,7 +923,13 @@ fn mathematics_counts_and_writes_every_digit_and_schedules_reviews() {
                     assert!(seen.contains(&model.parse::<u8>().unwrap()));
                     let ink = vec![vec![vec![[0.1, 0.2]]]];
                     assert_eq!(
-                        step(index).apply(&mut state, Input::Draft(ink.clone()), 100, ""),
+                        step(index).apply(
+                            &mut state,
+                            Input::Draft(ink.clone()),
+                            100,
+                            "",
+                            crate::infrastructure::clock::timestamp()
+                        ),
                         Some(Outcome::Continue)
                     );
                     assert_eq!(step(index).ink(&state), ink);
@@ -817,17 +938,38 @@ fn mathematics_counts_and_writes_every_digit_and_schedules_reviews() {
                 _ => panic!("unexpected Mathematics exercise"),
             };
             assert_eq!(
-                step(index).apply(&mut state, action, 100, "2026-11-11"),
+                step(index).apply(
+                    &mut state,
+                    action,
+                    100,
+                    "2026-11-11",
+                    crate::infrastructure::clock::timestamp()
+                ),
                 Some(Outcome::Continue)
             );
         }
         let last = step(topic.exercises.len());
         assert_eq!(
-            last.apply(&mut state, Input::Answer(false), 100, ""),
+            last.apply(
+                &mut state,
+                Input::Answer(false),
+                100,
+                "",
+                crate::infrastructure::clock::timestamp()
+            ),
             Some(Outcome::Done(true))
         );
         assert_eq!(state.reviews[&last.key()].due, 101);
-        assert_eq!(last.apply(&mut state, Input::Answer(false), 100, ""), None);
+        assert_eq!(
+            last.apply(
+                &mut state,
+                Input::Answer(false),
+                100,
+                "",
+                crate::infrastructure::clock::timestamp()
+            ),
+            None
+        );
     }
     assert_eq!(seen, (1..=9).collect());
     assert_eq!(state.history.len(), 9);
@@ -841,13 +983,34 @@ fn mathematics_counts_and_writes_every_digit_and_schedules_reviews() {
 
 #[test]
 fn complete_table_writing_saves_all_ten_facts_in_one_sample() {
-    let topic = bundled("math").topics.iter().find(|topic| topic.id == "write-table-3").unwrap();
-    let step = Step { subject: "math", topic, review: false, index: 0 };
+    let topic = bundled("math")
+        .topics
+        .iter()
+        .find(|topic| topic.id == "write-table-3")
+        .unwrap();
+    let step = Step {
+        subject: "math",
+        topic,
+        review: false,
+        index: 0,
+    };
     let mut state = State::default();
     begin(&mut state, &step);
     let mut ink = vec![Vec::new(); 100];
-    for row in 0..10 { ink[row * 10] = vec![vec![[0.2, 0.2], [0.5, 0.8]]]; }
-    step.apply(&mut state, Input::SubmitSolution { ink: ink.clone(), correct: true }, 100, "2026-11-21").unwrap();
+    for row in 0..10 {
+        ink[row * 10] = vec![vec![[0.2, 0.2], [0.5, 0.8]]];
+    }
+    step.apply(
+        &mut state,
+        Input::SubmitSolution {
+            ink: ink.clone(),
+            correct: true,
+        },
+        100,
+        "2026-11-21",
+        crate::infrastructure::clock::timestamp(),
+    )
+    .unwrap();
     let sample = state.history.values().next().unwrap().last().unwrap();
     assert_eq!(sample.lines, 10);
     assert_eq!(sample.ink, ink);
@@ -874,12 +1037,34 @@ fn mathematics_covers_both_grades_and_all_table_facts() {
         assert_eq!(topic.grade, 2);
         assert_eq!(topic.break_every, Some(3));
         assert_eq!(topic.exercises.len(), 1);
-        assert_eq!(topic.exercises[0].kind, Kind::Table { size, writing: false });
+        assert_eq!(
+            topic.exercises[0].kind,
+            Kind::Table {
+                size,
+                writing: false
+            }
+        );
         assert_eq!(topic.revision, 1);
-        let writing = topics.iter().find(|topic| topic.id == format!("write-table-{size}")).unwrap();
+        let writing = topics
+            .iter()
+            .find(|topic| topic.id == format!("write-table-{size}"))
+            .unwrap();
         assert_eq!(writing.exercises.len(), 1);
-        assert_eq!(writing.exercises[0].kind, Kind::Table { size, writing: true });
-        assert_eq!(writing.exercises[0].kind.writing(Paper::Hindi).unwrap().lines, 10);
+        assert_eq!(
+            writing.exercises[0].kind,
+            Kind::Table {
+                size,
+                writing: true
+            }
+        );
+        assert_eq!(
+            writing.exercises[0]
+                .kind
+                .writing(Paper::Hindi)
+                .unwrap()
+                .lines,
+            10
+        );
     }
     let mut division_positions = BTreeSet::new();
     let mut division_distractors = BTreeSet::new();

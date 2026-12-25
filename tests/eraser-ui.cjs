@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require(path.join(path.dirname(process.execPath),'../node_modules/playwright'));
+const {chromium} = require('playwright');
 const root=path.resolve(__dirname,'..');
 const source=name=>fs.readFileSync(path.join(root,'src',name),'utf8');
 const strokes=[[[.1,.2],[.9,.2]],[[.1,.4],[.9,.4]],[[.1,.8],[.9,.8]],[[.95,.95]]];

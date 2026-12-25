@@ -2,8 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const net = require('node:net');
-const {spawn} = require('node:child_process');
-const {chromium} = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const {spawnPreview: spawn} = require('./support/desktop.cjs');
+const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
 
 async function run(profile, check) {
@@ -18,7 +18,7 @@ async function run(profile, check) {
         env: {...process.env, LOCALAPPDATA: profile, WEBVIEW2_USER_DATA_FOLDER: webview,
             WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=' + port},
     });
-    const closed = new Promise(resolve => child.once('exit', resolve));
+    const closed = child.completion;
     let browser;
     try {
         for (let i = 0; i < 160; i++) {

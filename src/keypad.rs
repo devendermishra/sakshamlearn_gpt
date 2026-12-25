@@ -32,7 +32,9 @@ pub fn NumericField(
         let mut next = value.clone();
         match key {
             "clear" => next.clear(),
-            "backspace" => { next.pop(); }
+            "backspace" => {
+                next.pop();
+            }
             "." if next.contains('.') => return,
             _ if next.chars().count() < limit => next.push_str(key),
             _ => return,

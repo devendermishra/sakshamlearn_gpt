@@ -22,7 +22,11 @@ fn blank_topic() -> Topic {
 }
 
 fn blank_question() -> Question {
-    Question { prompt: String::new(), options: vec![String::new();4], answer: 0 }
+    Question {
+        prompt: String::new(),
+        options: vec![String::new(); 4],
+        answer: 0,
+    }
 }
 
 fn form(kind: &Kind) -> &'static str {
@@ -446,13 +450,25 @@ fn ExerciseFields(
 
 #[component]
 fn QuestionFields(question: Question, on_change: EventHandler<Question>) -> Element {
-    let mut question=question;
-    let binary=crate::choices::binary(&question.options);
-    if !binary && question.options.len()<4 {question.options.resize(4,String::new());}
-    let format=if binary {
-        if question.options.iter().any(|o| matches!(o.to_lowercase().as_str(),"true"|"false"|"सही"|"गलत")) {"true-false"} else {"yes-no"}
-    } else {"four"};
-    let format_question=question.clone();
+    let mut question = question;
+    let binary = crate::choices::binary(&question.options);
+    if !binary && question.options.len() < 4 {
+        question.options.resize(4, String::new());
+    }
+    let format = if binary {
+        if question
+            .options
+            .iter()
+            .any(|o| matches!(o.to_lowercase().as_str(), "true" | "false" | "सही" | "गलत"))
+        {
+            "true-false"
+        } else {
+            "yes-no"
+        }
+    } else {
+        "four"
+    };
+    let format_question = question.clone();
     let prompt = question.clone();
     let correct = question.clone();
     rsx! {

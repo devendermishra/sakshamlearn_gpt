@@ -1,11 +1,8 @@
-mod home_plans;
-mod practice;
+use saksham_core::aba_home_plans as home_plans;
 mod observations;
+mod practice;
 
-use crate::{
-    language::Language,
-    state::{india_date, State},
-};
+use crate::{infrastructure::clock::india_date, language::Language, state::State};
 use dioxus::prelude::*;
 use time::{Date, Duration};
 
@@ -91,22 +88,9 @@ fn full_date(date: Date, language: Language) -> String {
     )
 }
 
-fn month_bounds(date: Date) -> (Date, Date) {
-    let first = date.replace_day(1).expect("every month has a first day");
-    let last = first
-        .replace_day(date.month().length(date.year()))
-        .expect("valid last day of month");
-    (first, last)
-}
-
-fn calendar_bounds(today: Date) -> (Date, Date) {
-    let (first, last) = month_bounds(today);
-    let first = first.min(today - Duration::DAY);
-    let last = last.max(today + Duration::DAY);
-    let start = first - Duration::days(first.weekday().number_days_from_monday().into());
-    let end = last + Duration::days(6 - i64::from(last.weekday().number_days_from_monday()));
-    (start, end)
-}
+use saksham_core::calendar::calendar_bounds;
+#[cfg(test)]
+use saksham_core::calendar::month_bounds;
 
 #[component]
 fn Calendar(today: Date, language: Language) -> Element {
@@ -312,14 +296,14 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         let path = directory.path().join("progress.json");
         std::fs::write(&path, "{}").unwrap();
-        let mut state = crate::state::load(&path).unwrap();
+        let mut state = crate::infrastructure::storage::load(&path).unwrap();
         let today = Date::from_calendar_date(2026, time::Month::November, 30).unwrap();
         let tomorrow = today + Duration::DAY;
         state.mark_aba_practice(today, "fruit", true);
         state.mark_aba_practice(tomorrow, "fruit", true);
         state.mark_aba_practice(tomorrow, "fruit", false);
-        crate::state::save(&path, &state).unwrap();
-        let state = crate::state::load(&path).unwrap();
+        crate::infrastructure::storage::save(&path, &state).unwrap();
+        let state = crate::infrastructure::storage::load(&path).unwrap();
         assert!(state.aba_practice[&today.to_string()].contains("fruit"));
         assert!(!state.aba_practice.contains_key(&tomorrow.to_string()));
     }

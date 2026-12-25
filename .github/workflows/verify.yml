@@ -1,0 +1,60 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - uses: pnpm/action-setup@v6
+      - run: rustup show
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/verify.cjs --core
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - uses: pnpm/action-setup@v6
+      - run: rustup show
+      - run: pnpm install --frozen-lockfile
+      - run: node tools/verify.cjs --ui
+  android:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Configure Android SDK
+        shell: pwsh
+        run: |
+          # Use the runner SDK and an explicitly pinned NDK.
+          & "$env:ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager.bat" 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018'
+          if ($LASTEXITCODE -ne 0) { throw 'Android SDK setup failed.' }
+          "ANDROID_NDK_HOME=$env:ANDROID_HOME/ndk/27.2.12479018" >> $env:GITHUB_ENV
+      - run: rustup target add aarch64-linux-android
+      - run: cargo install dioxus-cli --version 0.7.10 --locked
+      - run: ./tests/patch-android.ps1
+      - name: Build with disposable validation key
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force target | Out-Null
+          & "$env:JAVA_HOME/bin/keytool.exe" -genkeypair -keystore target/ci-validation.keystore -alias androiddebugkey -storepass android -keypass android -dname 'CN=Android CI' -keyalg RSA -keysize 2048 -validity 365
+          if ($LASTEXITCODE -ne 0) { throw 'CI validation key generation failed.' }
+          ./tools/verify-android.ps1 -Mode All -SigningKey target/ci-validation.keystore

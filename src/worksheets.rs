@@ -2,76 +2,19 @@ use crate::{
     content::Paper,
     keypad::{Keys, NumericField},
     language::Language,
-    math_help::parse_numbers,
-    state::{self, Ink},
     writing::{InkPad, PaperScale},
 };
 use dioxus::prelude::*;
-use serde::{Deserialize, Serialize};
-use std::{collections::BTreeMap, path::PathBuf, sync::LazyLock};
+use std::path::PathBuf;
 
-#[derive(Deserialize)]
-pub(crate) struct Sheet {
-    pub(crate) id: String,
-    pub(crate) subject: String,
-    pub(crate) grade: u8,
-    pub(crate) pack: String,
-    pub(crate) title: String,
-    #[serde(default)]
-    pub(crate) adult: String,
-    pub(crate) tasks: Vec<Task>,
-}
-
-#[derive(Deserialize)]
-pub(crate) struct Task {
-    pub(crate) prompt: String,
-    #[serde(default)]
-    pub(crate) picture: Option<String>,
-    #[serde(default)]
-    pub(crate) context: String,
-    #[serde(default)]
-    pub(crate) hint: String,
-    #[serde(default)]
-    pub(crate) key: String,
-    #[serde(flatten)]
-    pub(crate) action: Action,
-}
-
-#[derive(Deserialize)]
-#[serde(tag = "kind", rename_all = "snake_case")]
-pub(crate) enum Action {
-    Choice { options: Vec<String>, correct: usize },
-    Order { options: Vec<String>, order: Vec<usize> },
-    Number { answer: String },
-    Trace { model: String },
-    Write,
-    Draw,
-    Adult,
-}
-
-pub(crate) static SHEETS: LazyLock<Vec<Sheet>> = LazyLock::new(|| {
-    serde_json::from_str(include_str!("content/worksheets.json"))
-        .expect("bundled worksheets are valid")
-});
-
-#[derive(Clone, Default, Deserialize, PartialEq, Serialize)]
-#[serde(default)]
-struct Progress {
-    position: usize,
-    drafts: BTreeMap<usize, Draft>,
-}
-
-#[derive(Clone, Default, Deserialize, PartialEq, Serialize)]
-#[serde(default)]
-pub(crate) struct Draft {
-    pub(crate) ink: Ink,
-    pub(crate) taps: Vec<usize>,
-    pub(crate) input: String,
-    pub(crate) checked: bool,
-}
-
+pub use saksham_core::worksheets::{
+    needs_correction, same_number, Action, Draft, Progress, SHEETS,
+};
 fn text_language(text: &str, fallback: Language) -> Language {
-    if text.chars().any(|ch| ('\u{0900}'..='\u{097f}').contains(&ch)) {
+    if text
+        .chars()
+        .any(|ch| ('\u{0900}'..='\u{097f}').contains(&ch))
+    {
         Language::Hindi
     } else if text.chars().any(|ch| ch.is_ascii_alphabetic()) {
         Language::English
@@ -98,7 +41,10 @@ pub fn Worksheets(
         };
     }
     let mut packs = Vec::new();
-    for sheet in SHEETS.iter().filter(|sheet| sheet.subject == subject && sheet.grade == grade) {
+    for sheet in SHEETS
+        .iter()
+        .filter(|sheet| sheet.subject == subject && sheet.grade == grade)
+    {
         if !packs.contains(&sheet.pack.as_str()) {
             packs.push(sheet.pack.as_str());
         }
@@ -130,7 +76,10 @@ fn Practice(
     on_back: EventHandler<()>,
 ) -> Element {
     let sheet = &SHEETS[index];
-    let (mut progress, saved) = crate::persistence::use_loaded(|| state::load_local::<Progress>(&path).map_err(|error| error.to_string()));
+    let (mut progress, saved) = crate::persistence::use_loaded(|| {
+        crate::infrastructure::storage::load_local::<Progress>(&path)
+            .map_err(|error| error.to_string())
+    });
     let failed = use_signal(|| false);
     let mut paused = use_signal(|| false);
     let mut pending_answer = use_signal(|| None::<String>);
@@ -226,12 +175,17 @@ pub(crate) fn Exercise(
     let sheet = &SHEETS[sheet];
     let task = &sheet.tasks[position];
     let answer_choices = use_signal(|| match &task.action {
-        Action::Choice {options,correct}=>crate::choices::four(&crate::content::Question {
-            prompt:task.prompt.clone(),options:options.clone(),answer:*correct
-        },draft.taps.last().copied()),
-        _=>Vec::new(),
+        Action::Choice { options, correct } => crate::choices::four(
+            &crate::content::Question {
+                prompt: task.prompt.clone(),
+                options: options.clone(),
+                answer: *correct,
+            },
+            draft.taps.last().copied(),
+        ),
+        _ => Vec::new(),
     });
-    let rough_key = rough_key.unwrap_or_else(||format!("worksheet-{}-{position}",sheet.id));
+    let rough_key = rough_key.unwrap_or_else(|| format!("worksheet-{}-{position}", sheet.id));
     let prompt_language = text_language(&task.prompt, language);
     let (verb, complete, missed) = match &task.action {
         Action::Choice { correct, .. } => (
@@ -254,15 +208,26 @@ pub(crate) fn Exercise(
         Action::Draw => (language.text("बनाओ", "Draw"), false, false),
         Action::Adult => (language.text("साथ में करो", "Do it together"), false, false),
     };
-    let can_continue = complete || matches!(&task.action, Action::Adult)
-        || (matches!(&task.action, Action::Trace { .. } | Action::Write | Action::Draw)
-            && draft.ink.iter().any(|cell| !cell.is_empty()));
+    let can_continue = complete
+        || matches!(&task.action, Action::Adult)
+        || (matches!(
+            &task.action,
+            Action::Trace { .. } | Action::Write | Action::Draw
+        ) && draft.ink.iter().any(|cell| !cell.is_empty()));
     let hint = if task.hint.is_empty() {
         match &task.action {
-            Action::Order { .. } => language.text("अगला शब्द या अंक सोचो।", "Think about what comes next."),
+            Action::Order { .. } => {
+                language.text("अगला शब्द या अंक सोचो।", "Think about what comes next.")
+            }
             Action::Number { .. } => language.text("अंकों को फिर देखो।", "Look at the numbers again."),
-            Action::Choice { .. } => language.text("संकेत और विकल्प फिर देखो।", "Look at the question and the choices again."),
-            _ => language.text("ज़रूरत हो तो बड़ों की मदद लो।", "Ask a grown-up to show you an example."),
+            Action::Choice { .. } => language.text(
+                "संकेत और विकल्प फिर देखो।",
+                "Look at the question and the choices again.",
+            ),
+            _ => language.text(
+                "ज़रूरत हो तो बड़ों की मदद लो।",
+                "Ask a grown-up to show you an example.",
+            ),
         }
     } else {
         task.hint.as_str()
@@ -378,20 +343,6 @@ pub(crate) fn Exercise(
     }
 }
 
-// None means no scored response has been checked yet.
-pub(crate) fn needs_correction(action: &Action, draft: &Draft) -> Option<bool> {
-    match action {
-        Action::Choice { correct, .. } => draft.taps.last().map(|selected| selected != correct),
-        Action::Number { answer } if draft.checked => Some(!same_number(&draft.input, answer)),
-        Action::Order { order, .. } if draft.checked || draft.taps.len() == order.len() => Some(draft.checked),
-        _ => None,
-    }
-}
-
-fn same_number(input: &str, answer: &str) -> bool {
-    parse_numbers(input).is_some_and(|value| Some(value) == parse_numbers(answer))
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -400,17 +351,30 @@ mod tests {
     #[test]
     fn hindi_worksheet_directions_are_in_hindi() {
         let translation_prompts = [
-            "🐘 Elephant", "🐐 Goat", "🐦 Bird", "🐟 Fish", "🦁 Lion",
-            "↑ North", "← West", "→ East", "↓ South",
+            "🐘 Elephant",
+            "🐐 Goat",
+            "🐦 Bird",
+            "🐟 Fish",
+            "🦁 Lion",
+            "↑ North",
+            "← West",
+            "→ East",
+            "↓ South",
         ];
         for sheet in SHEETS.iter().filter(|sheet| sheet.subject == "hi") {
             let directions = [&*sheet.title, &*sheet.adult].into_iter().chain(
-                sheet.tasks.iter().flat_map(|task| {
-                    [&*task.prompt, &*task.context, &*task.hint]
-                }).filter(|text| !translation_prompts.contains(text)),
+                sheet
+                    .tasks
+                    .iter()
+                    .flat_map(|task| [&*task.prompt, &*task.context, &*task.hint])
+                    .filter(|text| !translation_prompts.contains(text)),
             );
             for text in directions {
-                assert!(!text.chars().any(|ch| ch.is_ascii_alphabetic()), "{}: {text}", sheet.id);
+                assert!(
+                    !text.chars().any(|ch| ch.is_ascii_alphabetic()),
+                    "{}: {text}",
+                    sheet.id
+                );
             }
         }
     }
@@ -427,14 +391,19 @@ mod tests {
             packs.insert((&sheet.subject, &sheet.pack));
             for task in &sheet.tasks {
                 assert!(!task.prompt.is_empty(), "empty task in {}", sheet.id);
-                if let Some(id)=&task.picture { assert!(crate::pictures::card(id).is_some()); }
+                if let Some(id) = &task.picture {
+                    assert!(crate::pictures::card(id).is_some());
+                }
                 match &task.action {
                     Action::Choice { options, correct } => {
                         assert!(options.len() >= 2 && *correct < options.len());
                         assert_eq!(options.len(), options.iter().collect::<HashSet<_>>().len());
                     }
                     Action::Order { options, order } => {
-                        assert_eq!(order.iter().copied().collect::<BTreeSet<_>>(), (0..options.len()).collect());
+                        assert_eq!(
+                            order.iter().copied().collect::<BTreeSet<_>>(),
+                            (0..options.len()).collect()
+                        );
                     }
                     Action::Number { answer } => assert!(same_number(answer, answer)),
                     Action::Trace { model } => assert!(!model.trim().is_empty()),
@@ -446,10 +415,16 @@ mod tests {
         assert_eq!(ids.len(), 150);
         for subject in ["hi", "math", "en"] {
             for grade in [1, 2] {
-                assert_eq!(SHEETS.iter().filter(|sheet| sheet.subject == subject && sheet.grade == grade)
-                    .map(|sheet| &sheet.pack).collect::<HashSet<_>>().len(), 2);
+                assert_eq!(
+                    SHEETS
+                        .iter()
+                        .filter(|sheet| sheet.subject == subject && sheet.grade == grade)
+                        .map(|sheet| &sheet.pack)
+                        .collect::<HashSet<_>>()
+                        .len(),
+                    2
+                );
             }
         }
     }
 }
-

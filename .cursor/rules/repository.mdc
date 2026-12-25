@@ -1,0 +1,8 @@
+---
+description: Repository architecture, compatibility, and verification rules
+alwaysApply: true
+---
+
+Read and follow @AGENTS.md. Read the nearest scoped AGENTS.md for the files being changed. The maintained project references start at @docs/README.md.
+
+Keep learning rules in the independent core, host capabilities in app adapters, saved-data contracts compatible, and verification evidence explicit. Update the affected canonical documentation with the code.

@@ -1,3 +1,4 @@
+use crate::content;
 use crate::{
     assessment::{self, Assistance, Context, Evidence, Mode},
     mastery::{self, Level},
@@ -164,37 +165,49 @@ fn assessment_preserves_unknown_writing_and_first_response_errors() {
         .unwrap();
     let t = s.topics.iter().find(|t| t.id == "numbers-1-3").unwrap();
     assert!(assessment::attempt(
-        "math",
-        t,
-        0,
-        false,
+        crate::assessment::AttemptTarget {
+            subject: "math",
+            topic: t,
+            index: 0,
+            recall: false
+        },
         &Input::Draft(vec![]),
         Context::default(),
         "lesson",
         false,
-        1
+        crate::assessment::AttemptTime {
+            day: 1,
+            timestamp: crate::infrastructure::clock::timestamp()
+        }
     )
     .is_none());
     let a = assessment::attempt(
-        "math",
-        t,
-        1,
-        false,
+        crate::assessment::AttemptTarget {
+            subject: "math",
+            topic: t,
+            index: 1,
+            recall: false,
+        },
         &Input::Submit(vec![]),
         Context::default(),
         "lesson",
         false,
-        1,
+        crate::assessment::AttemptTime {
+            day: 1,
+            timestamp: crate::infrastructure::clock::timestamp(),
+        },
     )
     .unwrap();
     assert_eq!(a.correct, None);
     assert_eq!(a.mode, Mode::Tracing);
     assert!(a.context.model_visible);
     let a = assessment::attempt(
-        "math",
-        t,
-        0,
-        false,
+        crate::assessment::AttemptTarget {
+            subject: "math",
+            topic: t,
+            index: 0,
+            recall: false,
+        },
         &Input::Answer(false),
         Context {
             prior_errors: true,
@@ -202,7 +215,10 @@ fn assessment_preserves_unknown_writing_and_first_response_errors() {
         },
         "lesson",
         false,
-        1,
+        crate::assessment::AttemptTime {
+            day: 1,
+            timestamp: crate::infrastructure::clock::timestamp(),
+        },
     )
     .unwrap();
     assert_eq!(a.correct, Some(false));
@@ -212,8 +228,10 @@ fn assessment_preserves_unknown_writing_and_first_response_errors() {
 fn simulated_plans_fit_budgets_resume_and_keep_chains_together() {
     for minutes in [5, 15, 30] {
         for grade in [1, 2] {
-            let mut state = State::default();
-            state.daily_minutes = minutes;
+            let mut state = State {
+                daily_minutes: minutes,
+                ..State::default()
+            };
             let catalog = assessment::catalog();
             for m in catalog.iter().filter(|m| m.grade == grade).take(200) {
                 state.evidence.reviews.insert(
@@ -225,7 +243,7 @@ fn simulated_plans_fit_budgets_resume_and_keep_chains_together() {
                     },
                 );
             }
-            let plan = planner::build(&state, grade, 100);
+            let plan = planner::build(&state, grade, 100, content::new_id());
             assert!(plan.minutes() <= minutes);
             assert!(
                 plan.tasks
@@ -235,7 +253,10 @@ fn simulated_plans_fit_budgets_resume_and_keep_chains_together() {
                     <= 2
             );
             assert!(plan.tasks.iter().any(|t| t.reason == planner::Reason::New));
-            assert_eq!(plan.tasks, planner::build(&state, grade, 100).tasks);
+            assert_eq!(
+                plan.tasks,
+                planner::build(&state, grade, 100, content::new_id()).tasks
+            );
             let mut seen = std::collections::BTreeSet::new();
             for task in &plan.tasks {
                 assert!(seen.insert(&task.id));
@@ -281,10 +302,10 @@ fn failed_canonical_save_and_replay_leave_one_evidence_record() {
     let mut state = State::default();
     let a = sample(1, Some(true), false);
     state.evidence.record(a.clone());
-    assert!(crate::state::save(&blocker.join("state.json"), &state).is_err());
+    assert!(crate::infrastructure::storage::save(&blocker.join("state.json"), &state).is_err());
     let path = dir.path().join("state.json");
-    crate::state::save(&path, &state).unwrap();
-    let mut restored = crate::state::load(&path).unwrap();
+    crate::infrastructure::storage::save(&path, &state).unwrap();
+    let mut restored = crate::infrastructure::storage::load(&path).unwrap();
     assert!(!restored.evidence.record(a));
     assert_eq!(restored.evidence.attempts.len(), 1);
 }
@@ -295,7 +316,7 @@ fn incompatible_saved_session_is_rejected_without_replacing_progress() {
     let path = dir.path().join("state.json");
     let bytes = br#"{"adaptive":{"grade":1,"position":1,"tasks":[]}}"#;
     std::fs::write(&path, bytes).unwrap();
-    assert!(crate::state::load(&path).is_err());
+    assert!(crate::infrastructure::storage::load(&path).is_err());
     assert_eq!(std::fs::read(&path).unwrap(), bytes);
 }
 #[test]
@@ -321,7 +342,7 @@ fn continuing_topic_review_rotates_questions_separately_from_interval() {
 #[test]
 fn adaptive_submission_keeps_writing_archive_without_rewards_or_duplicate_samples() {
     let mut state = State::default();
-    let mut plan = planner::build(&state, 1, 10);
+    let mut plan = planner::build(&state, 1, 10, content::new_id());
     let task = plan
         .tasks
         .iter()
@@ -336,7 +357,11 @@ fn adaptive_submission_keeps_writing_archive_without_rewards_or_duplicate_sample
         task.indices[0],
         &Input::Submit(vec![]),
         ctx.clone(),
-        10
+        saksham_core::planner::SubmissionTime {
+            day: 10,
+            date: &crate::infrastructure::clock::sample_date(),
+            timestamp: crate::infrastructure::clock::timestamp()
+        }
     ));
     assert!(planner::record_submission(
         &mut state,
@@ -344,7 +369,11 @@ fn adaptive_submission_keeps_writing_archive_without_rewards_or_duplicate_sample
         task.indices[0],
         &Input::Submit(ink.clone()),
         ctx.clone(),
-        10
+        saksham_core::planner::SubmissionTime {
+            day: 10,
+            date: &crate::infrastructure::clock::sample_date(),
+            timestamp: crate::infrastructure::clock::timestamp()
+        }
     ));
     assert!(!planner::record_submission(
         &mut state,
@@ -352,7 +381,11 @@ fn adaptive_submission_keeps_writing_archive_without_rewards_or_duplicate_sample
         task.indices[0],
         &Input::Submit(ink),
         ctx,
-        10
+        saksham_core::planner::SubmissionTime {
+            day: 10,
+            date: &crate::infrastructure::clock::sample_date(),
+            timestamp: crate::infrastructure::clock::timestamp()
+        }
     ));
     assert!(state.finished.is_empty());
     assert_eq!(state.history.values().map(Vec::len).sum::<usize>(), 1);
@@ -365,8 +398,8 @@ fn adaptive_submission_keeps_writing_archive_without_rewards_or_duplicate_sample
     state.adaptive = Some(plan);
     let dir = tempfile::tempdir().unwrap();
     let path = dir.path().join("state.json");
-    crate::state::save(&path, &state).unwrap();
-    let restored = crate::state::load(&path).unwrap();
+    crate::infrastructure::storage::save(&path, &state).unwrap();
+    let restored = crate::infrastructure::storage::load(&path).unwrap();
     assert_eq!(restored.history.len(), 1);
     assert!(restored.finished.is_empty());
 }
@@ -387,7 +420,7 @@ fn prerequisite_remediation_follows_due_reviews_for_an_encountered_skill() {
             rotation: 0,
         },
     );
-    let plan = planner::build(&state, 2, 100);
+    let plan = planner::build(&state, 2, 100, content::new_id());
     let review = plan
         .tasks
         .iter()
@@ -422,7 +455,11 @@ fn retention_needs_new_spaced_evidence_after_a_lapse() {
 fn new_work_rotates_subjects_over_learning_dates() {
     let state = State::default();
     let subjects: std::collections::BTreeSet<_> = (0..3)
-        .map(|day| planner::build(&state, 1, day).tasks[0].subject.clone())
+        .map(|day| {
+            planner::build(&state, 1, day, content::new_id()).tasks[0]
+                .subject
+                .clone()
+        })
         .collect();
     assert_eq!(subjects.len(), 3);
 }

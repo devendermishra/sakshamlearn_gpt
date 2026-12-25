@@ -6,47 +6,43 @@ use crate::{
     writing::InkPad,
 };
 
-
-// Optional, pane-owned answer memory. Standalone lessons do not provide this context.
-#[derive(Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(default)]
-pub struct ActivityDraft {
-    #[serde(default)]
-    pub assessment: Option<crate::assessment::Context>,
-    pub correction_required: bool,
-    pub selected: Option<usize>,
-    pub missed: bool,
-    pub choices_shown: bool,
-    pub passage_ready: bool,
-    pub answer_mode: bool,
-    pub starter: Option<String>,
-    pub write_mode: bool,
-    pub table_entry: TableEntry,
-    pub table_checking_writing: bool,
-}
-
+use crate::presentation::illustration::PictureIllustration;
+pub use saksham_core::activity::{table_choices, ActivityDraft, TableEntry};
 #[derive(Clone, Copy)]
 pub struct ActivityMemory(pub Signal<ActivityDraft>);
 
 // Daily exercises require a checked correct response before moving on.
 #[derive(Clone, Copy)]
 pub(crate) struct RequireCorrect;
-fn requires_correct() -> bool { try_consume_context::<RequireCorrect>().is_some() }
+fn requires_correct() -> bool {
+    try_consume_context::<RequireCorrect>().is_some()
+}
 #[derive(Clone, Copy)]
 struct AssessmentMemory(Signal<crate::assessment::Context>);
 fn note_error() {
-    if let Some(mut m) = try_consume_context::<AssessmentMemory>() { m.0.write().prior_errors = true; }
+    if let Some(mut m) = try_consume_context::<AssessmentMemory>() {
+        m.0.write().prior_errors = true;
+    }
 }
 fn note_hint() {
-    if let Some(mut m) = try_consume_context::<AssessmentMemory>() { let mut c=m.0.write(); c.hint_used=true; c.model_visible=true; }
+    if let Some(mut m) = try_consume_context::<AssessmentMemory>() {
+        let mut c = m.0.write();
+        c.hint_used = true;
+        c.model_visible = true;
+    }
 }
 pub(crate) fn note_solution() {
-    if let Some(mut m) = try_consume_context::<AssessmentMemory>() { let mut c=m.0.write(); c.solution_exposed=true; c.model_visible=true; }
+    if let Some(mut m) = try_consume_context::<AssessmentMemory>() {
+        let mut c = m.0.write();
+        c.solution_exposed = true;
+        c.model_visible = true;
+    }
 }
 
-
 pub(crate) fn note_helper() {
-    if let Some(mut m)=try_consume_context::<AssessmentMemory>() {m.0.write().helper_used=true;}
+    if let Some(mut m) = try_consume_context::<AssessmentMemory>() {
+        m.0.write().helper_used = true;
+    }
 }
 
 #[component]
@@ -222,15 +218,21 @@ fn Choice(
     let mut wrong = use_signal(|| saved.selected.is_some_and(|index| index != question.answer));
     let mut correct = use_signal(|| saved.selected == Some(question.answer));
     let mut selected = use_signal(|| saved.selected);
-    let choices = use_signal(|| crate::choices::four(&question,saved.selected));
+    let choices = use_signal(|| crate::choices::four(&question, saved.selected));
     let answer = question.answer;
     use_effect(move || {
         let (shown, missed, selected) = (show(), missed(), selected());
         if let Some(mut memory) = memory {
             let mut next = memory.0.peek().clone();
-            next.choices_shown = shown; next.missed = missed; next.selected = selected;
-            if strict { next.correction_required = selected.is_some_and(|index| index != answer); }
-            if *memory.0.peek() != next { memory.0.set(next); }
+            next.choices_shown = shown;
+            next.missed = missed;
+            next.selected = selected;
+            if strict {
+                next.correction_required = selected.is_some_and(|index| index != answer);
+            }
+            if *memory.0.peek() != next {
+                memory.0.set(next);
+            }
         }
     });
     let q = question;
@@ -292,10 +294,13 @@ fn PassageActivity(
     let saved = memory.map(|m| m.0.peek().clone()).unwrap_or_default();
     let mut ready = use_signal(|| saved.passage_ready);
     use_effect(move || {
-        let ready=ready();
-        if let Some(mut memory)=memory {
-            let mut next=memory.0.peek().clone(); next.passage_ready=ready;
-            if *memory.0.peek()!=next { memory.0.set(next); }
+        let ready = ready();
+        if let Some(mut memory) = memory {
+            let mut next = memory.0.peek().clone();
+            next.passage_ready = ready;
+            if *memory.0.peek() != next {
+                memory.0.set(next);
+            }
         }
     });
     let repeat = if listen {
@@ -341,15 +346,19 @@ fn TalkActivity(
     paper: Paper,
     on_done: EventHandler<()>,
 ) -> Element {
-    let memory=try_use_context::<ActivityMemory>();
-    let saved=memory.map(|m|m.0.peek().clone()).unwrap_or_default();
-    let mut picked=use_signal(||saved.starter);
-    let mut write=use_signal(||saved.write_mode);
+    let memory = try_use_context::<ActivityMemory>();
+    let saved = memory.map(|m| m.0.peek().clone()).unwrap_or_default();
+    let mut picked = use_signal(|| saved.starter);
+    let mut write = use_signal(|| saved.write_mode);
     use_effect(move || {
-        let (starter,write_mode)=(picked(),write());
-        if let Some(mut memory)=memory {
-            let mut next=memory.0.peek().clone(); next.starter=starter; next.write_mode=write_mode;
-            if *memory.0.peek()!=next { memory.0.set(next); }
+        let (starter, write_mode) = (picked(), write());
+        if let Some(mut memory) = memory {
+            let mut next = memory.0.peek().clone();
+            next.starter = starter;
+            next.write_mode = write_mode;
+            if *memory.0.peek() != next {
+                memory.0.set(next);
+            }
         }
     });
     rsx! {
@@ -386,14 +395,17 @@ fn WrittenAnswer(
     paper: Paper,
     on_done: EventHandler<bool>,
 ) -> Element {
-    let memory=try_use_context::<ActivityMemory>();
-    let saved=memory.map(|m|m.0.peek().clone()).unwrap_or_default();
-    let mut tap=use_signal(||saved.answer_mode);
+    let memory = try_use_context::<ActivityMemory>();
+    let saved = memory.map(|m| m.0.peek().clone()).unwrap_or_default();
+    let mut tap = use_signal(|| saved.answer_mode);
     use_effect(move || {
-        let tap=tap();
-        if let Some(mut memory)=memory {
-            let mut next=memory.0.peek().clone(); next.answer_mode=tap;
-            if *memory.0.peek()!=next { memory.0.set(next); }
+        let tap = tap();
+        if let Some(mut memory) = memory {
+            let mut next = memory.0.peek().clone();
+            next.answer_mode = tap;
+            if *memory.0.peek() != next {
+                memory.0.set(next);
+            }
         }
     });
     rsx! {
@@ -473,51 +485,6 @@ pub(crate) fn TableConcept(size: u8, language: Language) -> Element {
     }
 }
 
-// Stored inside the existing exercise draft, independently of ink and rough work.
-#[derive(Clone, Default, PartialEq, serde::Serialize, serde::Deserialize)]
-#[serde(default)]
-pub struct TableEntry {
-    size: u8,
-    index: usize,
-    answers: [String; 10],
-    correct: [bool; 10],
-    wrong: bool,
-    missed: bool,
-}
-
-impl TableEntry {
-    fn restored(mut self, size: u8) -> Self {
-        if self.size != size { return Self { size, ..Self::default() }; }
-        // Reject stale checked answers and never skip unfinished facts.
-        for index in 0..10 {
-            self.correct[index] &= crate::math_help::parse_numbers(&self.answers[index])
-                == Some(vec![size * (index as u8 + 1)]);
-        }
-        self.index = self.index.min(9);
-        if let Some(first) = self.correct.iter().position(|done| !done) {
-            self.index = self.index.min(first);
-        }
-        self
-    }
-}
-
-// Stable across breaks/restarts, with the correct answer in a shuffled position.
-fn table_choices(size: u8, index: usize) -> Vec<u8> {
-    use rand::{seq::SliceRandom, SeedableRng};
-    let expected = i16::from(size) * (index as i16 + 1);
-    let mut choices = vec![expected as u8];
-    for offset in [i16::from(size), -i16::from(size), 1, -1, 2, -2, 3, -3, 4, -4] {
-        let candidate = expected + offset;
-        if (0..=255).contains(&candidate) && !choices.contains(&(candidate as u8)) {
-            choices.push(candidate as u8);
-            if choices.len() == 5 { break; }
-        }
-    }
-    let mut rng = rand::rngs::StdRng::seed_from_u64(u64::from(size) * 31 + index as u64);
-    choices.shuffle(&mut rng);
-    choices
-}
-
 #[cfg(test)]
 mod table_entry_tests {
     use super::*;
@@ -529,7 +496,13 @@ mod table_entry_tests {
             for index in 0..10 {
                 let choices = table_choices(size, index);
                 assert_eq!(choices.len(), 5);
-                assert_eq!(choices.iter().collect::<std::collections::BTreeSet<_>>().len(), 5);
+                assert_eq!(
+                    choices
+                        .iter()
+                        .collect::<std::collections::BTreeSet<_>>()
+                        .len(),
+                    5
+                );
                 let expected = size * (index as u8 + 1);
                 positions.insert(choices.iter().position(|value| *value == expected).unwrap());
                 assert_eq!(choices, table_choices(size, index));
@@ -549,14 +522,23 @@ mod table_entry_tests {
 
     #[test]
     fn restore_retains_partial_work_and_errors_but_rejects_stale_confirmations() {
-        let mut entry = TableEntry { size: 10, index: 1, missed: true, ..Default::default() };
-        entry.answers[0] = "१०".into(); entry.correct[0] = true;
+        let mut entry = TableEntry {
+            size: 10,
+            index: 1,
+            missed: true,
+            ..Default::default()
+        };
+        entry.answers[0] = "१०".into();
+        entry.correct[0] = true;
         entry.answers[1] = "2".into();
-        let round_trip: TableEntry = serde_json::from_str(&serde_json::to_string(&entry).unwrap()).unwrap();
+        let round_trip: TableEntry =
+            serde_json::from_str(&serde_json::to_string(&entry).unwrap()).unwrap();
         assert!(round_trip.clone().restored(10) == entry);
-        entry.correct[1] = true; entry.index = usize::MAX;
+        entry.correct[1] = true;
+        entry.index = usize::MAX;
         let repaired = entry.clone().restored(10);
-        assert_eq!(repaired.index, 1); assert!(!repaired.correct[1]);
+        assert_eq!(repaired.index, 1);
+        assert!(!repaired.correct[1]);
         assert!(repaired.missed);
         let other_table = entry.restored(3);
         assert_eq!(other_table.index, 0);
@@ -565,22 +547,33 @@ mod table_entry_tests {
 }
 
 #[component]
-fn TableAnswers(size: u8, language: Language, #[props(default)] written: bool,
-    on_done: EventHandler<bool>) -> Element {
+fn TableAnswers(
+    size: u8,
+    language: Language,
+    #[props(default)] written: bool,
+    on_done: EventHandler<bool>,
+) -> Element {
     let memory = try_use_context::<ActivityMemory>();
     let strict = requires_correct();
-    let saved = memory.map(|m| m.0.peek().table_entry.clone()).unwrap_or_default();
+    let saved = memory
+        .map(|m| m.0.peek().table_entry.clone())
+        .unwrap_or_default();
     let mut entry = use_signal(|| saved.restored(size));
     use_effect(move || {
         let value = entry();
         if let Some(mut memory) = memory {
             let mut draft = memory.0.peek().clone();
             if strict {
-                if value.wrong { draft.correction_required = true; }
-                else if value.correct[value.index] { draft.correction_required = false; }
+                if value.wrong {
+                    draft.correction_required = true;
+                } else if value.correct[value.index] {
+                    draft.correction_required = false;
+                }
             }
             draft.table_entry = value;
-            if *memory.0.peek() != draft { memory.0.set(draft); }
+            if *memory.0.peek() != draft {
+                memory.0.set(draft);
+            }
         }
     });
     let state = entry();
@@ -593,9 +586,16 @@ fn TableAnswers(size: u8, language: Language, #[props(default)] written: bool,
         Language::English => format!("Fact {} of 10", index + 1),
     };
     let mut edit = move |value: String| {
-        let value: String = value.chars().filter(|ch| ch.is_ascii_digit() || ('०'..='९').contains(ch)).take(3).collect();
+        let value: String = value
+            .chars()
+            .filter(|ch| ch.is_ascii_digit() || ('०'..='९').contains(ch))
+            .take(3)
+            .collect();
         let mut next = entry.write();
-        if !next.correct[index] { next.answers[index] = value; next.wrong = false; }
+        if !next.correct[index] {
+            next.answers[index] = value;
+            next.wrong = false;
+        }
     };
     rsx! {
         section { class: "table-answer-entry", aria_label: language.text("पहाड़े का जवाब", "Times table answer"),
@@ -733,26 +733,41 @@ pub fn Activity(
     on_input: EventHandler<Input>,
 ) -> Element {
     let memory = try_use_context::<ActivityMemory>();
-    let mut evidence = use_signal(|| memory.and_then(|m|m.0.peek().assessment.clone()).unwrap_or_default());
+    let mut evidence = use_signal(|| {
+        memory
+            .and_then(|m| m.0.peek().assessment.clone())
+            .unwrap_or_default()
+    });
     use_context_provider(|| AssessmentMemory(evidence));
     use_effect(move || {
         let context = evidence();
         if let Some(mut memory) = memory {
-            if memory.0.peek().assessment.as_ref()!=Some(&context) {
-                let mut next = memory.0.peek().clone(); next.assessment = Some(context); memory.0.set(next);
+            if memory.0.peek().assessment.as_ref() != Some(&context) {
+                let mut next = memory.0.peek().clone();
+                next.assessment = Some(context);
+                memory.0.set(next);
             }
         }
     });
     let on_input = crate::exercise_lock::input_handler(on_input);
     let on_input = EventHandler::new(move |input: Input| {
-        if matches!(input, Input::Helper(_)) { evidence.write().helper_used = true; }
-        if input.is_draft() { on_input.call(input); }
-        else { on_input.call(Input::Assessed(Box::new(input),evidence.peek().clone())); }
+        if matches!(input, Input::Helper(_)) {
+            evidence.write().helper_used = true;
+        }
+        if input.is_draft() {
+            on_input.call(input);
+        } else {
+            on_input.call(Input::Assessed(Box::new(input), evidence.peek().clone()));
+        }
     });
     let on_done = move |missed| on_input.call(Input::Answer(missed));
     let on_ink = move |ink| on_input.call(Input::Draft(ink));
     let on_written = move |ink| on_input.call(Input::Submit(ink));
-    let picture_groups = if recall { None } else { crate::pictures::groups(&kind) };
+    let picture_groups = if recall {
+        None
+    } else {
+        crate::pictures::groups(&kind)
+    };
     let content = match kind {
         Kind::Table { size, writing } => rsx! {
             TableActivity { size, writing, initial, scale, language, on_input }
@@ -843,56 +858,74 @@ pub fn Activity(
         },
     };
     rsx! { div { class: if handwriting { "handwriting-content" } else { "" },
-        if let Some(id) = picture { crate::pictures::Image { id, language } }
-        if let Some((groups,size)) = picture_groups {
-            div { class: "picture-groups", aria_label: language.text("बराबर समूह", "Equal groups"),
-                for group in 0..groups { div { key: "{group}",
-                    for index in 0..size { crate::pictures::Image { key: "{index}", id: "ball".to_string(), language, compact: true } }
-                } }
+    if let Some(id) = picture { crate::pictures::Image { id, language } }
+    if let Some((groups,size)) = picture_groups {
+        div { class: "picture-groups", aria_label: language.text("बराबर समूह", "Equal groups"),
+            for group in 0..groups { div { key: "{group}",
+                for index in 0..size { crate::pictures::Image { key: "{index}", id: "ball".to_string(), language, compact: true } }
+            } }
+        }
+    }
+    details { class: "assessment-help",
+        summary { {language.text("मदद दर्ज करें (वैकल्पिक)", "Record adult help (optional)")} }
+        label { {language.text("मदद का स्तर", "Adult assistance")}
+            select { disabled: crate::exercise_lock::locked(), aria_label: "Adult assistance", value: format!("{:?}", evidence.read().assistance),
+                onchange: move |event| {
+                    use crate::assessment::Assistance::*;
+                    evidence.write().assistance = match event.value().as_str() {
+                        "Independent"=>Independent, "VisualPrompt"=>VisualPrompt,
+                        "VerbalPrompt"=>VerbalPrompt, "Guided"=>Guided, _=>Unreported };
+                },
+                option { value: "Unreported", "Unreported · दर्ज नहीं" }
+                option { value: "Independent", "Independent · स्वयं" }
+                option { value: "VisualPrompt", "Visual prompt · दिखाकर" }
+                option { value: "VerbalPrompt", "Verbal prompt · बोलकर" }
+                option { value: "Guided", "Guided · साथ में" }
             }
         }
-        details { class: "assessment-help",
-            summary { {language.text("मदद दर्ज करें (वैकल्पिक)", "Record adult help (optional)")} }
-            label { {language.text("मदद का स्तर", "Adult assistance")}
-                select { disabled: crate::exercise_lock::locked(), aria_label: "Adult assistance", value: format!("{:?}", evidence.read().assistance),
-                    onchange: move |event| {
-                        use crate::assessment::Assistance::*;
-                        evidence.write().assistance = match event.value().as_str() {
-                            "Independent"=>Independent, "VisualPrompt"=>VisualPrompt,
-                            "VerbalPrompt"=>VerbalPrompt, "Guided"=>Guided, _=>Unreported };
-                    },
-                    option { value: "Unreported", "Unreported · दर्ज नहीं" }
-                    option { value: "Independent", "Independent · स्वयं" }
-                    option { value: "VisualPrompt", "Visual prompt · दिखाकर" }
-                    option { value: "VerbalPrompt", "Verbal prompt · बोलकर" }
-                    option { value: "Guided", "Guided · साथ में" }
-                }
-            }
-        }
-        crate::exercise_lock::LockControl { language }
-        {content}
-        if let Some(exercise_key) = rough_key {
-            crate::rough_sheet::ExerciseRoughWork { exercise_key, language, scale }
-        }
-        } }
+    }
+    crate::exercise_lock::LockControl { language }
+    {content}
+    if let Some(exercise_key) = rough_key {
+        crate::rough_sheet::ExerciseRoughWork { exercise_key, language, scale }
+    }
+    } }
 }
-
 
 #[component]
 pub fn RememberedActivity(
-    data: Signal<crate::state::State>, commit: Callback<crate::state::State>, memory_key: String,
-    kind: Kind, #[props(default)] picture: Option<String>, #[props(default)] math: bool, initial: Ink, scale: PaperScale,
-    #[props(default)] recall: bool, #[props(default)] helper_draft: HelperDraft,
-    #[props(default)] language: Language, #[props(default)] ruled_paper: Paper,
-    #[props(default)] handwriting: bool, #[props(default)] revision_source: Option<(Ink,usize)>,
+    data: Signal<crate::state::State>,
+    commit: Callback<crate::state::State>,
+    memory_key: String,
+    kind: Kind,
+    #[props(default)] picture: Option<String>,
+    #[props(default)] math: bool,
+    initial: Ink,
+    scale: PaperScale,
+    #[props(default)] recall: bool,
+    #[props(default)] helper_draft: HelperDraft,
+    #[props(default)] language: Language,
+    #[props(default)] ruled_paper: Paper,
+    #[props(default)] handwriting: bool,
+    #[props(default)] revision_source: Option<(Ink, usize)>,
     on_input: EventHandler<Input>,
 ) -> Element {
     let rough_key = math.then(|| memory_key.clone());
-    let memory = use_signal(||data.peek().activity_drafts.get(&memory_key).cloned().unwrap_or_default());
-    use_context_provider(||ActivityMemory(memory));
+    let memory = use_signal(|| {
+        data.peek()
+            .activity_drafts
+            .get(&memory_key)
+            .cloned()
+            .unwrap_or_default()
+    });
+    use_context_provider(|| ActivityMemory(memory));
     use_effect(move || {
-        let draft=memory(); let mut next=data.peek().clone();
-        if next.activity_drafts.get(&memory_key)!=Some(&draft) { next.activity_drafts.insert(memory_key.clone(),draft); commit.call(next); }
+        let draft = memory();
+        let mut next = data.peek().clone();
+        if next.activity_drafts.get(&memory_key) != Some(&draft) {
+            next.activity_drafts.insert(memory_key.clone(), draft);
+            commit.call(next);
+        }
     });
     rsx! { Activity { kind,picture,rough_key,initial,scale,recall,helper_draft,language,ruled_paper,handwriting,revision_source,on_input } }
 }

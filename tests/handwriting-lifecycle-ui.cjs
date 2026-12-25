@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const {chromium} = require(path.join(path.dirname(process.execPath), '../node_modules/playwright'));
+const {chromium} = require('playwright');
 const scripts=['trace.js','ink.js'].map(name=>fs.readFileSync(path.join(__dirname,'../src',name),'utf8')).join('\n');
 (async()=>{
  const browser=await chromium.launch({channel:'msedge',headless:true});

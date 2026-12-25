@@ -1,189 +1,15 @@
 use crate::{
-    content::{self, Kind, Paper},
+    content::Paper,
     language::Language,
-    state::{self, Ink},
+    state::Ink,
     writing::{InkPad, PaperScale},
 };
 use dioxus::prelude::*;
-use std::{collections::BTreeSet, path::PathBuf};
+#[cfg(test)]
+use std::collections::BTreeSet;
+use std::path::PathBuf;
 
-#[derive(Clone, Copy, PartialEq)]
-enum Set {
-    HindiLetters,
-    Barakhadi(usize),
-    Capitals,
-    SmallLetters,
-    Words,
-    Sentences,
-    Numbers,
-    Addition,
-    Table(u8),
-}
-
-impl Set {
-    fn title(self, language: Language) -> String {
-        match self {
-            Self::HindiLetters => language.text("एक अक्षर", "Single Hindi letter").into(),
-            Self::Barakhadi(_) => language.text("एक बारहखड़ी", "Single barahkhadi").into(),
-            Self::Capitals => language.text("बड़े अक्षर A–Z", "Capital letters A–Z").into(),
-            Self::SmallLetters => language.text("छोटे अक्षर a–z", "Small letters a–z").into(),
-            Self::Words => language.text("रोज़ के शब्द", "Common words").into(),
-            Self::Sentences => language.text("छोटे वाक्य", "Short sentences").into(),
-            Self::Numbers => language.text("संख्याएँ", "Numbers").into(),
-            Self::Addition => language.text("जोड़", "Addition").into(),
-            Self::Table(table) => match language {
-                Language::Hindi => format!("{table} का पहाड़ा"),
-                Language::English => format!("{table} times table"),
-            },
-        }
-    }
-}
-
-struct Model {
-    id: String,
-    text: String,
-}
-
-fn hindi_consonants() -> Vec<String> {
-    content::BUNDLED.iter().filter(|s|s.id=="hi").flat_map(|s|&s.topics)
-        .filter(|t|t.grade==1 && t.group.id=="barakhadi").map(|t|t.title.clone()).collect()
-}
-
-fn hindi_letters() -> Vec<String> {
-    let mut letters: Vec<String> = content::BUNDLED.iter().filter(|s|s.id=="hi").flat_map(|s|&s.topics)
-        .filter(|t|t.grade==1 && t.id.starts_with("vowels-"))
-        .flat_map(|t|&t.exercises).filter_map(|e|match &e.kind {Kind::Trace{model,..}=>Some(model.clone()),_=>None}).collect();
-    letters.extend(hindi_consonants());
-    letters
-}
-
-fn models(subject: &str, grade: u8, set: Set) -> Vec<Model> {
-    match set {
-        Set::HindiLetters => hindi_letters().into_iter().map(|text| Model{id:format!("letter-{text}"),text}).collect(),
-        Set::Capitals | Set::SmallLetters => {
-            let letters = if set==Set::Capitals {b'A'..=b'Z'} else {b'a'..=b'z'};
-            letters.map(|ch|Model{id:format!("letter-{}",ch as char),text:(ch as char).to_string()}).collect()
-        }
-        Set::Barakhadi(index) => hindi_consonants().get(index).map(|letter| {
-            ["","ा","ि","ी","ु","ू","े","ै","ो","ौ","ं","ः"].iter().enumerate()
-                .map(|(form,matra)|Model{id:format!("barakhadi-{letter}-{form}"),text:format!("{letter}{matra}")}).collect()
-        }).unwrap_or_default(),
-        Set::Words => {
-            let mut seen = BTreeSet::new();
-            content::BUNDLED
-                .iter()
-                .filter(|item| item.id == subject)
-                .flat_map(|item| &item.topics)
-                .filter(|topic| topic.grade == grade && topic.group.id == "everyday-words")
-                .flat_map(|topic| {
-                    topic.exercises.iter().filter_map(|exercise| {
-                        if let Kind::Trace { model, .. } = &exercise.kind {
-                            Some(Model {
-                                id: format!("{}-{}", topic.id, exercise.id),
-                                text: model.clone(),
-                            })
-                        } else {
-                            None
-                        }
-                    })
-                })
-                .filter(|model| seen.insert(model.text.clone()))
-                .collect()
-        }
-        Set::Sentences => {
-            let sentences: &[&str] = match (subject, grade) {
-                ("hi", 1) => &[
-                    "यह मेरा घर है।",
-                    "माँ रोटी बनाती हैं।",
-                    "यह लाल सेब है।",
-                    "मैं पानी पीता हूँ।",
-                    "मेरे पास किताब है।",
-                    "मैं स्कूल जाता हूँ।",
-                ],
-                ("hi", _) => &[
-                    "मैं अपने दोस्त के साथ खेलती हूँ।",
-                    "नीमा ने एक कहानी पढ़ी।",
-                    "हमने पेड़ को पानी दिया।",
-                    "मेरा बस्ता मेज़ के पास है।",
-                    "पहले पढ़ो, फिर लिखो।",
-                    "आज आकाश में बादल हैं।",
-                ],
-                ("en", 1) => &[
-                    "This is my bag.",
-                    "I drink water.",
-                    "I see a red ball.",
-                    "We play at home.",
-                    "This is my book.",
-                    "I like apples.",
-                ],
-                _ => &[
-                    "My book is on the table.",
-                    "I play with my friend.",
-                    "Please give me a pencil.",
-                    "We water the plants.",
-                    "First read, then write.",
-                    "The sky is full of clouds.",
-                ],
-            };
-            sentences
-                .iter()
-                .enumerate()
-                .map(|(index, text)| Model {
-                    id: format!("sentence-{index:02}"),
-                    text: (*text).into(),
-                })
-                .collect()
-        }
-        Set::Numbers => (0..=if grade == 1 { 20 } else { 100 })
-            .map(|value| Model {
-                id: format!("number-{value}"),
-                text: value.to_string(),
-            })
-            .collect(),
-        Set::Addition => {
-            let pairs: &[(u16, u16)] = if grade == 1 {
-                &[
-                    (1, 2),
-                    (2, 3),
-                    (3, 4),
-                    (4, 4),
-                    (5, 4),
-                    (6, 4),
-                    (8, 4),
-                    (5, 9),
-                    (9, 7),
-                    (10, 10),
-                ]
-            } else {
-                &[
-                    (12, 5),
-                    (17, 8),
-                    (23, 14),
-                    (28, 7),
-                    (36, 18),
-                    (47, 16),
-                    (59, 12),
-                    (65, 24),
-                    (48, 37),
-                    (56, 44),
-                ]
-            };
-            pairs
-                .iter()
-                .map(|&(left, right)| Model {
-                    id: format!("add-{left}-{right}"),
-                    text: format!("{left}+{right}={}", left + right),
-                })
-                .collect()
-        }
-        Set::Table(table) => (1u8..=10)
-            .map(|right| Model {
-                id: format!("table-{table}-{right}"),
-                text: format!("{table}×{right}={}", u16::from(table) * u16::from(right)),
-            })
-            .collect(),
-    }
-}
+use saksham_core::tracing::*;
 
 #[component]
 pub fn TracingPractice(
@@ -194,7 +20,13 @@ pub fn TracingPractice(
     scale: PaperScale,
     #[props(default)] sentences_only: bool,
 ) -> Element {
-    let mut set = use_signal(|| if sentences_only { Some(Set::Sentences) } else { None::<Set> });
+    let mut set = use_signal(|| {
+        if sentences_only {
+            Some(Set::Sentences)
+        } else {
+            None::<Set>
+        }
+    });
     let mut position = use_signal(|| 0usize);
     let math = subject == "math";
     let paper = if math {
@@ -204,8 +36,13 @@ pub fn TracingPractice(
     };
     let groups: &[Set] = if math {
         &[Set::Numbers, Set::Addition]
-    } else if subject=="hi" {
-        &[Set::HindiLetters, Set::Barakhadi(0), Set::Words, Set::Sentences]
+    } else if subject == "hi" {
+        &[
+            Set::HindiLetters,
+            Set::Barakhadi(0),
+            Set::Words,
+            Set::Sentences,
+        ]
     } else {
         &[Set::Capitals, Set::SmallLetters, Set::Words, Set::Sentences]
     };
@@ -303,9 +140,17 @@ pub fn TracingPractice(
 }
 
 #[component]
-fn TableTraceSheet(size: u8, grade: u8, scale: PaperScale, language: Language, directory: PathBuf) -> Element {
+fn TableTraceSheet(
+    size: u8,
+    grade: u8,
+    scale: PaperScale,
+    language: Language,
+    directory: PathBuf,
+) -> Element {
     let path = directory.join(format!("trace-math-{grade}-table-{size}-sheet.json"));
-    let (mut draft, initial) = crate::persistence::use_loaded(|| load_table_sheet(&directory, &path, grade, size).map_err(|error| error.to_string()));
+    let (mut draft, initial) = crate::persistence::use_loaded(|| {
+        load_table_sheet(&directory, &path, grade, size).map_err(|error| error.to_string())
+    });
     let failed = use_signal(|| false);
     let save_ink = crate::persistence::use_saver(path.clone(), failed);
     let save = use_callback(move |ink: Ink| {
@@ -329,25 +174,46 @@ fn TableTraceSheet(size: u8, grade: u8, scale: PaperScale, language: Language, d
     }
 }
 
-fn load_table_sheet(directory: &std::path::Path, path: &std::path::Path, grade: u8, size: u8) -> std::io::Result<Ink> {
+fn load_table_sheet(
+    directory: &std::path::Path,
+    path: &std::path::Path,
+    grade: u8,
+    size: u8,
+) -> std::io::Result<Ink> {
     crate::persistence::flush()?;
-    let old_sheet: Option<Ink> = if path.exists() { Some(state::load_local(path)?) } else { None };
+    let old_sheet: Option<Ink> = if path.exists() {
+        Some(crate::infrastructure::storage::load_local(path)?)
+    } else {
+        None
+    };
     if let Some(sheet) = &old_sheet {
-        if sheet.len() == 100 { return Ok(sheet.clone()); }
+        if sheet.len() == 100 {
+            return Ok(sheet.clone());
+        }
         if sheet.len() != 20 * format!("{size}×10={}", size * 10).chars().count() {
             return Err(std::io::Error::other("Unexpected table sheet size"));
         }
     }
     let mut ink = vec![Vec::new(); 100];
     for groups in 1..=10 {
-        let tokens = [size.to_string(), "×".into(), groups.to_string(), "=".into(), (size * groups).to_string()];
+        let tokens = [
+            size.to_string(),
+            "×".into(),
+            groups.to_string(),
+            "=".into(),
+            (size * groups).to_string(),
+        ];
         let (previous, old_width) = if let Some(sheet) = &old_sheet {
             let width = sheet.len() / 20;
             let start = (usize::from(groups) - 1) * 2 * width;
             (sheet[start..start + 2 * width].to_vec(), width)
         } else {
-            (state::load_local::<Ink>(&directory.join(format!("trace-math-{grade}-table-{size}-{groups}.json")))?,
-             tokens.iter().map(|token| token.chars().count()).sum())
+            (
+                crate::infrastructure::storage::load_local::<Ink>(
+                    &directory.join(format!("trace-math-{grade}-table-{size}-{groups}.json")),
+                )?,
+                tokens.iter().map(|token| token.chars().count()).sum(),
+            )
         };
         for side in 0..2 {
             let mut column = 0;
@@ -356,9 +222,12 @@ fn load_table_sheet(directory: &std::path::Path, path: &std::path::Path, grade: 
                 let target = &mut ink[((usize::from(groups) - 1) * 2 + side) * 5 + token_index];
                 for digit in 0..digits {
                     if let Some(cell) = previous.get(side * old_width + column + digit) {
-                        target.extend(cell.iter().map(|stroke| stroke.iter().map(|point|
-                            [(digit as f32 + point[0]) / digits as f32, point[1]]
-                        ).collect()));
+                        target.extend(cell.iter().map(|stroke| {
+                            stroke
+                                .iter()
+                                .map(|point| [(digit as f32 + point[0]) / digits as f32, point[1]])
+                                .collect()
+                        }));
                     }
                 }
                 column += digits;
@@ -377,7 +246,9 @@ fn TraceModel(
     language: Language,
     path: PathBuf,
 ) -> Element {
-    let (mut draft, initial) = crate::persistence::use_loaded(|| state::load_local::<Ink>(&path).map_err(|error| error.to_string()));
+    let (mut draft, initial) = crate::persistence::use_loaded(|| {
+        crate::infrastructure::storage::load_local::<Ink>(&path).map_err(|error| error.to_string())
+    });
     let failed = use_signal(|| false);
     let save_ink = crate::persistence::use_saver(path.clone(), failed);
     let save = use_callback(move |ink: Ink| {
@@ -412,15 +283,22 @@ mod tests {
         let mut old: Ink = vec![Vec::new(); 10];
         old[0] = stroke.clone();
         old[9] = stroke.clone();
-        state::save_local(&directory.path().join("trace-math-2-table-3-1.json"), &old).unwrap();
+        crate::infrastructure::storage::save_local(
+            &directory.path().join("trace-math-2-table-3-1.json"),
+            &old,
+        )
+        .unwrap();
         let path = directory.path().join("trace-math-2-table-3-sheet.json");
         let sheet = load_table_sheet(directory.path(), &path, 2, 3).unwrap();
         assert_eq!(sheet.len(), 100);
         assert_eq!(sheet[0], stroke);
         assert_eq!(sheet[9], stroke);
         assert_eq!(sheet.iter().filter(|cell| !cell.is_empty()).count(), 2);
-        state::save_local(&path, &sheet).unwrap();
-        assert_eq!(load_table_sheet(directory.path(), &path, 2, 3).unwrap(), sheet);
+        crate::infrastructure::storage::save_local(&path, &sheet).unwrap();
+        assert_eq!(
+            load_table_sheet(directory.path(), &path, 2, 3).unwrap(),
+            sheet
+        );
     }
 
     #[test]
@@ -431,7 +309,7 @@ mod tests {
         for index in [162, 163, 168, 169, 170] {
             old[index] = vec![vec![[0.2, 0.3], [0.6, 0.7]]];
         }
-        state::save_local(&path, &old).unwrap();
+        crate::infrastructure::storage::save_local(&path, &old).unwrap();
         let sheet = load_table_sheet(directory.path(), &path, 2, 10).unwrap();
         assert_eq!(sheet.len(), 100);
         assert_eq!(sheet[90].len(), 2);
@@ -444,21 +322,24 @@ mod tests {
 
     #[test]
     fn single_form_catalogs_have_stable_distinct_ids() {
-        for grade in [1,2] {
-            let letters=models("hi",grade,Set::HindiLetters);
-            assert!(letters.iter().any(|m|m.text=="ऋ"));
-            assert!(letters.iter().any(|m|m.text=="ज्ञ"));
-            assert_eq!(letters.iter().map(|m|&m.id).collect::<BTreeSet<_>>().len(),letters.len());
-            assert_eq!(models("en",grade,Set::Capitals).len(),26);
-            assert_eq!(models("en",grade,Set::SmallLetters).len(),26);
+        for grade in [1, 2] {
+            let letters = models("hi", grade, Set::HindiLetters);
+            assert!(letters.iter().any(|m| m.text == "ऋ"));
+            assert!(letters.iter().any(|m| m.text == "ज्ञ"));
+            assert_eq!(
+                letters.iter().map(|m| &m.id).collect::<BTreeSet<_>>().len(),
+                letters.len()
+            );
+            assert_eq!(models("en", grade, Set::Capitals).len(), 26);
+            assert_eq!(models("en", grade, Set::SmallLetters).len(), 26);
             for i in 0..hindi_consonants().len() {
-                let forms=models("hi",grade,Set::Barakhadi(i));
-                assert_eq!(forms.len(),12);
-                assert_eq!(forms[7].text,format!("{}ै",hindi_consonants()[i]));
-                assert_eq!(forms[9].text,format!("{}ौ",hindi_consonants()[i]));
+                let forms = models("hi", grade, Set::Barakhadi(i));
+                assert_eq!(forms.len(), 12);
+                assert_eq!(forms[7].text, format!("{}ै", hindi_consonants()[i]));
+                assert_eq!(forms[9].text, format!("{}ौ", hindi_consonants()[i]));
             }
         }
-        assert!(models("hi",1,Set::Barakhadi(usize::MAX)).is_empty());
+        assert!(models("hi", 1, Set::Barakhadi(usize::MAX)).is_empty());
     }
 
     #[test]

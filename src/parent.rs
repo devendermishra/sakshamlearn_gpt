@@ -1,17 +1,17 @@
 use crate::{
     authoring::Authoring,
     content::CustomCatalog,
+    focus::{Controls, FocusButton},
     keypad::{Keys, NumericField},
     language::Language,
-    focus::{Controls, FocusButton},
-    state::{self, Pin, State},
+    state::{Pin, State},
     writing::{InkPad, PaperScale, CALIBRATION_MM},
 };
 use dioxus::prelude::*;
 #[component]
 pub fn Parent(
     data: Signal<State>,
-    durable: Callback<State,Result<(),String>>,
+    durable: Callback<State, Result<(), String>>,
     save_pin: Callback<Pin, Result<(), String>>,
     focus_controls: Controls,
     publish: Callback<CustomCatalog, Result<(), String>>,
@@ -35,7 +35,9 @@ pub fn Parent(
     // Borrow ink; only build lightweight rows after parent authorization.
     let mut samples = std::collections::BTreeMap::new();
     if authorized() {
-        for (id, sample) in &snapshot.samples { samples.insert(id.clone(), sample); }
+        for (id, sample) in &snapshot.samples {
+            samples.insert(id.clone(), sample);
+        }
         for (exercise, history) in &snapshot.history {
             for (index, sample) in history.iter().enumerate() {
                 samples.insert(format!("{exercise}/attempt/{index:08}"), sample);
@@ -44,7 +46,9 @@ pub fn Parent(
     }
     let pages = samples.len().div_ceil(30).max(1);
     let current_page = history_page().min(pages - 1);
-    let review_count = data.read().due_review_count(state::day());
+    let review_count = data
+        .read()
+        .due_review_count(crate::infrastructure::clock::day());
     rsx! {
         section { lang: "en", class: "parent",
             h1 { "Parent settings" }
@@ -199,23 +203,45 @@ fn Calibration(
     }
 }
 
-
 #[component]
-fn MasteryDashboard(data: Signal<State>, durable: Callback<State,Result<(),String>>) -> Element {
+fn MasteryDashboard(data: Signal<State>, durable: Callback<State, Result<(), String>>) -> Element {
     let mut error = use_signal(String::new);
     let snapshot = data.read();
     let mut selected_subject = use_signal(|| "en".to_string());
     let mut selected_grade = use_signal(|| 2u8);
-    let mut evidence_page = use_signal(||0usize);
+    let mut evidence_page = use_signal(|| 0usize);
     let catalog = crate::assessment::catalog();
     let mut competencies = std::collections::BTreeMap::new();
-    for m in &catalog { if m.subject==selected_subject() && m.grade==selected_grade() { competencies.entry(m.competency.clone()).or_insert(m); } }
-    let mut competencies:Vec<_>=competencies.into_iter().collect();
-    competencies.sort_by_key(|(id,_)|(!snapshot.evidence.attempts.values().any(|a|a.competency_id==*id),id.clone()));
-    let overdue=snapshot.evidence.reviews.values().filter(|c|c.due<=state::day()).count();
-    let pages=competencies.len().div_ceil(40).max(1);
-    let current_page=evidence_page().min(pages-1);
-    let recommendation = crate::planner::build(&snapshot,selected_grade(),state::day());
+    for m in &catalog {
+        if m.subject == selected_subject() && m.grade == selected_grade() {
+            competencies.entry(m.competency.clone()).or_insert(m);
+        }
+    }
+    let mut competencies: Vec<_> = competencies.into_iter().collect();
+    competencies.sort_by_key(|(id, _)| {
+        (
+            !snapshot
+                .evidence
+                .attempts
+                .values()
+                .any(|a| a.competency_id == *id),
+            id.clone(),
+        )
+    });
+    let overdue = snapshot
+        .evidence
+        .reviews
+        .values()
+        .filter(|c| c.due <= crate::infrastructure::clock::day())
+        .count();
+    let pages = competencies.len().div_ceil(40).max(1);
+    let current_page = evidence_page().min(pages - 1);
+    let recommendation = saksham_core::application::planning::build(
+        &snapshot,
+        selected_grade(),
+        &crate::infrastructure::clock::SystemClock,
+        &mut crate::infrastructure::clock::LocalIds,
+    );
     rsx! { section { class: "mastery-dashboard",
         h2 { "Learning evidence" }
         p { "These are rule-based estimates. Independence is observed within the app; adult help may be unreported. Completion alone is not mastery." }
@@ -257,7 +283,7 @@ fn MasteryDashboard(data: Signal<State>, durable: Callback<State,Result<(),Strin
             {
                 let summary=crate::mastery::estimate(&snapshot.evidence,&id);
                 let check=snapshot.evidence.reviews.get(&id);
-                let due=check.map(|c| if c.due<=state::day() { "Overdue check".to_string() } else { format!("Review in {} days",c.due-state::day()) }).unwrap_or_else(||"No review evidence".into());
+                let due=check.map(|c| if c.due<=crate::infrastructure::clock::day() { "Overdue check".to_string() } else { format!("Review in {} days",c.due-crate::infrastructure::clock::day()) }).unwrap_or_else(||"No review evidence".into());
                 let mut history:Vec<_>=snapshot.evidence.attempts.values().filter(|a|a.competency_id==id&&a.review).collect();
                 history.sort_by_key(|a|(a.day,a.timestamp,&a.submission_id));
                 rsx! { details { summary { "{mapping.label} · {summary.level.label()}" }

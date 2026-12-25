@@ -1,7 +1,7 @@
 const fs = require('node:fs/promises');
 const assert = require('node:assert/strict');
 const path = require('node:path');
-const {chromium} = require(path.join(process.env.USERPROFILE, '.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright'));
+const {chromium} = require('playwright');
 (async () => {
     const root = path.resolve(__dirname, '..');
     const script = await fs.readFile(path.join(root, 'src/trace_guide.js'), 'utf8');

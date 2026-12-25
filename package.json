@@ -1,0 +1,13 @@
+{
+  "name": "saksham-verification",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {"node": "24.x"},
+  "scripts": {
+    "test": "node --test tests/trace.cjs tests/pencil.cjs tests/day-clock.cjs tests/trace-guide.cjs tests/english-spacing.cjs tests/architecture.cjs",
+    "check": "node tools/check-js.cjs && node tools/check-architecture.cjs && node tools/check-docs.cjs",
+    "test:ui": "node tools/test-ui.cjs"
+  },
+  "devDependencies": {"playwright": "1.62.1"}
+}

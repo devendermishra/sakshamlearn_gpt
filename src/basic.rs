@@ -1,32 +1,8 @@
-use crate::{
-    language::Language,
-    state::{self, Stroke},
-};
+use crate::{language::Language, state::Stroke};
 use dioxus::prelude::*;
-use serde::{Deserialize, Serialize};
-use std::{
-    collections::{BTreeMap, BTreeSet},
-    path::PathBuf,
-    sync::LazyLock,
-};
+use std::path::PathBuf;
 
-#[derive(Deserialize)]
-pub(crate) struct Sheet {
-    pub(crate) page: usize,
-    pub(crate) row: usize,
-    pub(crate) file: String,
-}
-pub(crate) static SHEETS: LazyLock<Vec<Sheet>> =
-    LazyLock::new(|| serde_json::from_str(include_str!("../assets/practice/pencil.json")).unwrap());
-#[derive(Clone, Default, Serialize, Deserialize)]
-#[serde(default)]
-struct Progress {
-    position: usize,
-    paused: bool,
-    strokes: BTreeMap<usize, Vec<Stroke>>,
-    completed: BTreeSet<usize>,
-}
-
+pub use saksham_core::basic::{Progress, SHEETS};
 pub(crate) fn artwork(file: &str) -> String {
     crate::pictures::practice(file)
 }
@@ -48,7 +24,9 @@ pub(crate) fn pattern_crop(page: usize) -> Option<[f64; 4]> {
 #[component]
 pub fn Basic(directory: PathBuf, language: Language) -> Element {
     let path = directory.join("basic-pencil.json");
-    let (mut progress, loaded) = crate::persistence::use_loaded(|| state::load_local::<Progress>(&path).map_err(|e| e.to_string()));
+    let (mut progress, loaded) = crate::persistence::use_loaded(|| {
+        crate::infrastructure::storage::load_local::<Progress>(&path).map_err(|e| e.to_string())
+    });
     let failed = use_signal(|| false);
     let mut page_list = use_signal(|| false);
     let save_progress = crate::persistence::use_saver(path.clone(), failed);
@@ -71,7 +49,7 @@ pub fn Basic(directory: PathBuf, language: Language) -> Element {
                 }
                 nav { class: "actions",
                     button { disabled: crate::exercise_lock::locked(), onclick: crate::exercise_lock::guard(move |_| page_list.toggle()), {language.text("सभी पन्ने", "All pages")} }
-                    button { onclick: move |_| { let mut n=progress(); n.paused=!n.paused; persist.call(n); }, {language.text("आराम / जारी रखें", "Break / Continue")} }
+                    button { onclick: move |_| { let mut n=progress(); n.paused = !n.paused; persist.call(n); }, {language.text("आराम / जारी रखें", "Break / Continue")} }
                 }
                 if page_list() {
                     div { class: "practice-page-grid",
@@ -187,13 +165,15 @@ mod tests {
     fn saves_strokes_completion_and_pause() {
         let dir = tempfile::tempdir().unwrap();
         let path = dir.path().join("basic.json");
-        let mut p = Progress::default();
-        p.position = 4;
-        p.paused = true;
+        let mut p = Progress {
+            position: 4,
+            paused: true,
+            ..Progress::default()
+        };
         p.completed.insert(2);
         p.strokes.insert(4, vec![vec![[0.2, 0.3], [0.5, 0.6]]]);
-        state::save_local(&path, &p).unwrap();
-        let r: Progress = state::load_local(&path).unwrap();
+        crate::infrastructure::storage::save_local(&path, &p).unwrap();
+        let r: Progress = crate::infrastructure::storage::load_local(&path).unwrap();
         assert!(r.paused);
         assert_eq!(r.position, 4);
         assert_eq!(r.strokes[&4], p.strokes[&4]);

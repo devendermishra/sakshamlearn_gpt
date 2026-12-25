@@ -1,7 +1,7 @@
 use crate::{
     content::Paper,
     language::Language,
-    state::{self, Ink},
+    state::Ink,
     writing::{InkPad, PaperScale},
 };
 use dioxus::prelude::*;
@@ -14,7 +14,9 @@ pub fn RoughSheet(path: PathBuf, paper: Paper, language: Language, scale: PaperS
         Paper::English => 12,
         _ => 24,
     };
-    let (mut draft, saved) = crate::persistence::use_loaded(|| state::load_local::<Ink>(&path).map_err(|error| error.to_string()));
+    let (mut draft, saved) = crate::persistence::use_loaded(|| {
+        crate::infrastructure::storage::load_local::<Ink>(&path).map_err(|error| error.to_string())
+    });
     let failed = use_signal(|| false);
     let save_ink = crate::persistence::use_saver(path.clone(), failed);
     let save = use_callback(move |ink: Ink| {
@@ -44,13 +46,15 @@ pub fn RoughSheet(path: PathBuf, paper: Paper, language: Language, scale: PaperS
     }
 }
 
-
 #[derive(Clone)]
 pub struct WorkDirectory(pub PathBuf);
 
 pub fn rough_path(directory: &std::path::Path, exercise_key: &str) -> PathBuf {
     use sha2::{Digest, Sha256};
-    directory.join(format!("rough-exercise-{:x}.json", Sha256::digest(exercise_key.as_bytes())))
+    directory.join(format!(
+        "rough-exercise-{:x}.json",
+        Sha256::digest(exercise_key.as_bytes())
+    ))
 }
 
 #[component]
@@ -58,33 +62,32 @@ pub fn ExerciseRoughWork(exercise_key: String, language: Language, scale: PaperS
     let directory = try_consume_context::<WorkDirectory>();
     if let Some(directory) = directory {
         rsx! { EmbeddedRoughWork { directory: directory.0, exercise_key, language, scale } }
-    } else { rsx! {} }
+    } else {
+        rsx! {}
+    }
 }
 
 // Old exercise rough work used ten separate canvases per row. A sheet with
 // one cell is already continuous and must never be converted a second time.
-fn continuous_rough_ink(initial: Ink) -> Ink {
-    if initial.len() <= 1 { return initial; }
-    let mut sheet = Vec::new();
-    for (index, cell) in initial.into_iter().enumerate() {
-        for mut stroke in cell {
-            for point in &mut stroke {
-                point[0] = ((index % 10) as f32 + point[0]) / 10.0;
-                point[1] = ((index / 10) as f32 + point[1]) / 6.0;
-            }
-            sheet.push(stroke);
-        }
-    }
-    vec![sheet]
-}
+use saksham_core::rough_work::continuous_rough_ink;
 
 #[component]
-pub fn EmbeddedRoughWork(directory: PathBuf, exercise_key: String, language: Language, scale: PaperScale) -> Element {
+pub fn EmbeddedRoughWork(
+    directory: PathBuf,
+    exercise_key: String,
+    language: Language,
+    scale: PaperScale,
+) -> Element {
     let path = rough_path(&directory, &exercise_key);
-    let (mut draft, loaded) = crate::persistence::use_loaded(|| state::load_local::<Ink>(&path).map_err(|e|e.to_string()));
+    let (mut draft, loaded) = crate::persistence::use_loaded(|| {
+        crate::infrastructure::storage::load_local::<Ink>(&path).map_err(|e| e.to_string())
+    });
     let failed = use_signal(|| false);
     let saver = crate::persistence::use_saver(path, failed);
-    let save = use_callback(move |ink: Ink| { saver.call(ink.clone()); draft.set(ink); });
+    let save = use_callback(move |ink: Ink| {
+        saver.call(ink.clone());
+        draft.set(ink);
+    });
     let mut opened = use_signal(|| false);
     rsx! {
         details { class: "embedded-rough", open: opened(),
@@ -121,18 +124,27 @@ mod exercise_tests {
         assert_eq!(sheet[0][2][0], [1.0, 1.0]);
         assert_eq!(continuous_rough_ink(sheet.clone()), sheet);
         assert!(continuous_rough_ink(Vec::new()).is_empty());
-        assert_eq!(continuous_rough_ink(vec![Vec::new(); 60]), vec![Vec::<Vec<[f32; 2]>>::new()]);
+        assert_eq!(
+            continuous_rough_ink(vec![Vec::new(); 60]),
+            vec![Vec::<Vec<[f32; 2]>>::new()]
+        );
     }
 
     #[test]
     fn scratch_paper_is_stable_separate_and_round_trips() {
-        let dir=tempfile::tempdir().unwrap();
-        let first=rough_path(dir.path(),"daily-math-lesson-1");
-        assert_eq!(first,rough_path(dir.path(),"daily-math-lesson-1"));
-        assert_ne!(first,rough_path(dir.path(),"daily-math-lesson-2"));
-        assert_eq!(rough_path(dir.path(),"../unsafe/क").parent(),Some(dir.path()));
-        let ink: Ink=vec![vec![vec![[0.1,0.2],[0.4,0.5]]]];
-        state::save_local(&first,&ink).unwrap();
-        assert_eq!(state::load_local::<Ink>(&first).unwrap(),ink);
+        let dir = tempfile::tempdir().unwrap();
+        let first = rough_path(dir.path(), "daily-math-lesson-1");
+        assert_eq!(first, rough_path(dir.path(), "daily-math-lesson-1"));
+        assert_ne!(first, rough_path(dir.path(), "daily-math-lesson-2"));
+        assert_eq!(
+            rough_path(dir.path(), "../unsafe/क").parent(),
+            Some(dir.path())
+        );
+        let ink: Ink = vec![vec![vec![[0.1, 0.2], [0.4, 0.5]]]];
+        crate::infrastructure::storage::save_local(&first, &ink).unwrap();
+        assert_eq!(
+            crate::infrastructure::storage::load_local::<Ink>(&first).unwrap(),
+            ink
+        );
     }
 }

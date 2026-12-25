@@ -1,5 +1,10 @@
 # Saksham
 
+## Development and coding agents
+
+Start with the [project knowledge index](docs/README.md), [development setup](docs/development.md), and [test matrix](docs/testing.md). Coding agents use [AGENTS.md](AGENTS.md); Claude Code and Cursor entry points refer to the same maintained guidance. The app uses one independent Rust core crate and automated dependency checks.
+
+
 ## Reading, paragraph handwriting, and observations
 
 English and Hindi each offer **Reading only** with 18 Class 2 cards and six
@@ -48,7 +53,7 @@ including Android 11/12's null-decor getter, deferred content, attachment, API
 24–35 branches, controller fallback, keyboard/resume, and destroy cleanup.
 These checks do not replace a real Android launch test.
 
-Saksham is an offline learning app for an Android tablet in landscape. Choose Class 1 or Class 2 in the learner menu. Mathematics covers forward and backward counting, before/after/between, ascending and descending order, addition and subtraction, equal groups, tables 1–10, and division by repeated subtraction. Use the language button in Mathematics to switch between Hindi and English. Both languages share the same progress, reviews, and handwriting. Open Solve in writing in either Mathematics class to work out problems in calibrated 11 mm squares and compare the handwritten work with a solution. Hindi includes reading, listening and conversation, and writing. Class 1 includes the full workbook barakhadi and separate ऋ-matra practice. Listening and dictation include scripts for an adult to read aloud. Each topic has immediate recall and follow-up reviews. Submitted writing samples are dated in the parent area. Open Manage activities after entering the parent PIN to create subjects, draft or copy activities, preview them, and publish them on the device. The source PDFs remain in `books` and `practice_books`. See `src/content.rs` for subject, topic, exercise, and refresher definitions.
+Saksham is an offline learning app for an Android tablet in landscape. Choose Class 1 or Class 2 in the learner menu. Mathematics covers forward and backward counting, before/after/between, ascending and descending order, addition and subtraction, equal groups, tables 1–10, and division by repeated subtraction. Use the language button in Mathematics to switch between Hindi and English. Both languages share the same progress, reviews, and handwriting. Open Solve in writing in either Mathematics class to work out problems in calibrated 11 mm squares and compare the handwritten work with a solution. Hindi includes reading, listening and conversation, and writing. Class 1 includes the full workbook barakhadi and separate ऋ-matra practice. Listening and dictation include scripts for an adult to read aloud. Each topic has immediate recall and follow-up reviews. Submitted writing samples are dated in the parent area. Open Manage activities after entering the parent PIN to create subjects, draft or copy activities, preview them, and publish them on the device. The source PDFs remain in `books` and `practice_books`. See `crates/saksham-core/src/domain/content.rs` for subject, topic, exercise, and refresher definitions.
 
 ## Answer choices and controls
 
@@ -100,7 +105,7 @@ Open **Everyday words** in English or **रोज़ के शब्द** in Hi
 
 ## Build and install
 
-Build from this `saksham-stage` checkout, which includes both Colors & backgrounds and the dotted tracing update. Colors & backgrounds in the header offers Forest, Sky, Marigold, and Plum palettes plus Storybook, Playground, Animal friends, and Plain backgrounds. Choices are saved with learner progress. Run `node tests/appearance-ui.cjs` after a desktop build to check theme switching and restart persistence.
+Build from this repository root, which includes both Colors & backgrounds and the dotted tracing update. Colors & backgrounds in the header offers Forest, Sky, Marigold, and Plum palettes plus Storybook, Playground, Animal friends, and Plain backgrounds. Choices are saved with learner progress. Run `node tests/appearance-ui.cjs` after a desktop build to check theme switching and restart persistence.
 
 Install Rust, the Dioxus 0.7.10 CLI, and Android Studio with a JDK, Android SDK, build tools, platform tools, and a side-by-side NDK. Configure `ANDROID_HOME` and `ANDROID_NDK_HOME` for the installed versions, then run:
 
@@ -128,7 +133,7 @@ node tests/offline-ui.cjs
 node tests/handwriting-lifecycle-ui.cjs
 ```
 
-The browser checks require Edge and the bundled Playwright package. The offline test explicitly grants desktop Chromium's localhost permission to its synthetic app origin, then verifies the shipped CSP permits local UI traffic and blocks external requests before they reach the network.
+The browser checks require Edge and the repository-pinned Playwright package (`pnpm install --frozen-lockfile`). The offline test explicitly grants desktop Chromium's localhost permission to its synthetic app origin, then verifies the shipped CSP permits local UI traffic and blocks external requests before they reach the network.
 
 On the tablet, install as an update and verify progress remains intact. Complete reading, writing, Basic, ABA, worksheets, and Focus Mode checks in airplane mode and with connectivity enabled. Background during a pen stroke, resume, then restart and confirm the saved stroke. Test India-midnight rollover and returning after multiple days. Compare the old and new APK with the same brightness, content, and device conditions: ten minutes idle in foreground, ten minutes backgrounded/screen-off, and five minutes drawing. Collect per-UID network counters, CPU time, wake locks, and a system trace with Android Studio/ADB. Require no external app connections, no periodic app polling/drawing in the background, and no app-held wake locks. Device measurements are required before claiming a battery reduction; localhost counters alone do not establish Internet data usage.
 

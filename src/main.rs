@@ -1,33 +1,36 @@
 #[cfg(test)]
 mod adaptive_tests;
-mod assessment;
-mod mastery;
-mod planner;
+mod infrastructure;
+mod presentation;
+use saksham_core::assessment;
+use saksham_core::mastery;
+#[cfg(test)]
+use saksham_core::planner;
 mod exercise_lock;
-mod choices;
+use saksham_core::choices;
 mod aba;
-mod daily_exercises;
-mod appearance;
-mod basic;
-mod pictures;
 mod activity;
+mod appearance;
 mod authoring;
-mod content;
-mod curriculum;
+mod basic;
+mod daily_exercises;
+mod pictures;
+use saksham_core::content;
+use saksham_core::curriculum;
 mod focus;
-mod language;
+use saksham_core::language;
 mod keypad;
 mod math_help;
 mod parent;
-mod platform;
-mod progress;
-mod persistence;
-mod state;
-mod writing;
-mod worksheets;
+use infrastructure::platform;
+use presentation::persistence;
+use saksham_core::progress;
+use saksham_core::state;
+mod literacy;
 mod rough_sheet;
 mod tracing_practice;
-mod literacy;
+mod worksheets;
+mod writing;
 
 use content::{CustomCatalog, Kind, PracticeSkill, Topic};
 use dioxus::prelude::*;
@@ -79,7 +82,7 @@ enum Page {
 fn App() -> Element {
     let storage = use_hook(|| {
         platform::state_path()
-            .and_then(|path| Ok((state::load(&path)?, path)))
+            .and_then(|path| Ok((crate::infrastructure::storage::load(&path)?, path)))
             .map_err(|error| error.to_string())
     });
     let Ok((initial, path)) = storage else {
@@ -98,7 +101,9 @@ impl PartialEq for StateInput {
 
 #[component]
 fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
-    use_effect(|| { let _ = document::eval(include_str!("button_icons.js")); });
+    use_effect(|| {
+        let _ = document::eval(include_str!("button_icons.js"));
+    });
     let mut data = use_signal(|| initial.0);
     let exercise_locked = use_signal(|| false);
     use_context_provider(|| exercise_lock::Controls(exercise_locked));
@@ -116,21 +121,33 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         let mut next = data.peek().clone();
         if next.pin.is_none() {
             next.pin = Some(pin);
-            state::save(&pin_path, &next).map_err(|error| error.to_string())?;
+            crate::infrastructure::storage::save(&pin_path, &next)
+                .map_err(|error| error.to_string())?;
             data.set(next);
         }
         Ok(())
     });
     let durable_path = path.clone();
     let durable = use_callback(move |next: State| {
-        state::save(&durable_path,&next).map_err(|error| error.to_string())?;
-        data.set(next); save_error.set(false); Ok(())
+        let next = saksham_core::application::state::commit(
+            next,
+            &mut crate::infrastructure::storage::LocalStateStore(&durable_path),
+        )?;
+        data.set(next);
+        save_error.set(false);
+        Ok(())
     });
+    let durable_path = path.clone();
     let evidence_save = use_callback(move |attempts: Vec<assessment::Attempt>| {
-        let mut next = data.peek().clone(); let mut changed = false;
-        let mut attempts = attempts; attempts.sort_by_key(|a|(a.day,a.timestamp,a.submission_id.clone()));
-        for mut a in attempts { a.source = "daily-plan".into(); changed |= next.evidence.record(a); }
-        if changed { durable.call(next)?; }
+        let result = saksham_core::application::state::record_daily(
+            &data.peek(),
+            attempts,
+            &mut crate::infrastructure::storage::LocalStateStore(&durable_path),
+        );
+        if let Some(next) = result? {
+            data.set(next);
+            save_error.set(false);
+        }
         Ok(())
     });
     let local_folder = path.with_file_name("learner-work");
@@ -146,14 +163,15 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         let mut next = data.peek().clone();
         next.scale = Some(scale.horizontal);
         next.vertical_scale = Some(scale.vertical);
-        state::save(&calibration_path, &next).map_err(|error| error.to_string())?;
+        crate::infrastructure::storage::save(&calibration_path, &next)
+            .map_err(|error| error.to_string())?;
         data.set(next);
         save_error.set(false);
         Ok(())
     });
     let publish = use_callback(move |catalog: CustomCatalog| {
-        let result =
-            state::save_catalog(&path, &data.peek(), catalog).map_err(|error| error.to_string());
+        let result = crate::infrastructure::storage::save_catalog(&path, &data.peek(), catalog)
+            .map_err(|error| error.to_string());
         match result {
             Ok(next) => {
                 data.set(next);
@@ -241,7 +259,12 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
     for topic in topics.iter().filter(|topic| topic.grade == grade()) {
         let (id, title) = curriculum::chapter(&subject.id, topic);
         if !groups.iter().any(|(existing, _, _, _)| *existing == id) {
-            groups.push((id, title, topic.group.guidance.as_str(), topic.group.separate_page));
+            groups.push((
+                id,
+                title,
+                topic.group.guidance.as_str(),
+                topic.group.separate_page,
+            ));
         }
     }
     let mut due: Vec<_> = topics
@@ -251,18 +274,25 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                 snapshot
                     .reviews
                     .get(&format!("{}/{}", subject.id, topic.progress_id()))?;
-            (topic.grade == grade() && review.due <= state::day()).then_some((review.due, *topic))
+            (topic.grade == grade() && review.due <= crate::infrastructure::clock::day())
+                .then_some((review.due, *topic))
         })
         .collect();
     due.sort_by_key(|(day, _)| *day);
     due.truncate(2);
     let group = groups.iter().find(|(id, _, _, _)| *id == group_id());
     let daily_key = format!("{}/{}", subject.id, grade());
-    let today = state::india_date();
+    let today = crate::infrastructure::clock::india_date();
     let today_label = today.to_string();
-    let daily = snapshot.daily_recall.get(&daily_key).filter(|round| round.date == today_label);
+    let daily = snapshot
+        .daily_recall
+        .get(&daily_key)
+        .filter(|round| round.date == today_label);
     let has_completed_topic = topics.iter().any(|topic| {
-        topic.grade == grade() && snapshot.finished.contains(&format!("{}/{}", subject.id, topic.progress_id()))
+        topic.grade == grade()
+            && snapshot
+                .finished
+                .contains(&format!("{}/{}", subject.id, topic.progress_id()))
     });
     let daily_label = language.text("रोज़ की दोहराई", "Daily recall");
     let active_step = active().and_then(|(id, review)| {
@@ -280,7 +310,9 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         math_selected && active().is_some_and(|(id, _)| id.starts_with("new-practice-"));
 
     let body = match page() {
-        Page::Today => rsx! { planner::Today { data, commit, durable, grade: grade() } },
+        Page::Today => {
+            rsx! { presentation::adaptive::Today { data, commit, durable, grade: grade() } }
+        }
         Page::DailyExercises => rsx! {
             daily_exercises::DailyExercises {
                 directory: local_folder.clone(), math_language: snapshot.math_language, evidence_save,
@@ -386,8 +418,8 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                     let selected_grade = grade();
                     rsx! { button { disabled: crate::exercise_lock::locked(), class: "primary", onclick: crate::exercise_lock::guard(move |_| {
                         let mut next = data.peek().clone();
-                        let date = state::india_date();
-                        if has_completed_topic && !next.daily_recall.get(&daily_key).is_some_and(|round| round.date == date.to_string()) {
+                        let date = crate::infrastructure::clock::india_date();
+                        if has_completed_topic && next.daily_recall.get(&daily_key).is_none_or(|round| round.date != date.to_string()) {
                             let subject = next.catalog.subjects().find(|subject| subject.id == id);
                             if let Some(subject) = subject {
                                 let mut topics = next.catalog.topics(subject).filter(|topic| topic.grade == selected_grade).collect::<Vec<_>>();
@@ -490,13 +522,29 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
         },
         Page::Trace => {
             if let Some(((id, index), topic)) = jump().and_then(|target| {
-                topics.iter().find(|topic| topic.progress_id() == target.0).map(|topic| (target, (*topic).clone()))
+                topics
+                    .iter()
+                    .find(|topic| topic.progress_id() == target.0)
+                    .map(|topic| (target, (*topic).clone()))
             }) {
                 let subject = subject.id.clone();
-                let step = Step { subject: &subject, topic: &topic, review: false, index };
+                let step = Step {
+                    subject: &subject,
+                    topic: &topic,
+                    review: false,
+                    index,
+                };
                 let title = topic.title.clone();
                 let ink = step.ink(&snapshot);
-                let picture = topic.exercises.get(index).and_then(|e| e.picture.clone()).or_else(|| step.exercise().and_then(pictures::for_kind).map(str::to_string));
+                let picture = topic
+                    .exercises
+                    .get(index)
+                    .and_then(|e| e.picture.clone())
+                    .or_else(|| {
+                        step.exercise()
+                            .and_then(pictures::for_kind)
+                            .map(str::to_string)
+                    });
                 let kind = step.exercise().cloned();
                 let scale = PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale);
                 rsx! {
@@ -507,7 +555,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                                 if !input.is_draft() && *exercise_locked.peek() { return; }
                                 let mut next = data.peek().clone();
                                 let step = Step { subject: &subject, topic: &topic, review: false, index };
-                                if let Some(done) = step.trace_only(&mut next, input, &state::sample_date()) {
+                                if let Some(done) = step.trace_only(&mut next, input, &crate::infrastructure::clock::sample_date(), crate::infrastructure::clock::day(), crate::infrastructure::clock::timestamp()) {
                                     if done { next.activity_drafts.remove(&format!("jump-{subject}-{id}-{index}")); }
                                     commit.call(next);
                                     if done { page.set(Page::Group); }
@@ -549,7 +597,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                                             next.activity_drafts.remove(&format!("daily-{daily_key}-{date}-{position}"));
                                             if let Some((subject,id,index)) = &provenance {
                                                 if let Some(topic) = content::BUNDLED.iter().find(|s|&s.id==subject).and_then(|s|s.topics.iter().find(|t|t.progress_id()==*id)) {
-                                                    if let Some(a) = assessment::attempt(subject,topic,*index,true,&input,context.unwrap_or_default(),"daily-recall",true,state::day()) { next.evidence.record(a); }
+                                                    if let Some(a) = assessment::attempt(crate::assessment::AttemptTarget { subject, topic, index: *index, recall: true }, &input, context.unwrap_or_default(), "daily-recall", true, crate::assessment::AttemptTime { day: crate::infrastructure::clock::day(), timestamp: crate::infrastructure::clock::timestamp() }) { next.evidence.record(a); }
                                                 }
                                             }
                                             commit.call(next);
@@ -608,7 +656,15 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                         .clone(),
                     )
                 });
-                let picture = if recall { None } else { topic.exercises.get(index).and_then(|e| e.picture.clone()).or_else(|| pictures::for_kind(&kind).map(str::to_string)) };
+                let picture = if recall {
+                    None
+                } else {
+                    topic
+                        .exercises
+                        .get(index)
+                        .and_then(|e| e.picture.clone())
+                        .or_else(|| pictures::for_kind(&kind).map(str::to_string))
+                };
                 let ink = step.ink(&snapshot);
                 let revision_source = step
                     .revision_source(&snapshot)
@@ -629,7 +685,7 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                             let mut next = data.peek().clone();
                             let step = Step { subject: &subject, topic: &topic, review, index };
                             let submitted = !input.is_draft();
-                            if let Some(outcome) = step.apply(&mut next, input, state::day(), &state::sample_date()) {
+                            if let Some(outcome) = step.apply(&mut next, input, crate::infrastructure::clock::day(), &crate::infrastructure::clock::sample_date(), crate::infrastructure::clock::timestamp()) {
                                 if submitted { next.activity_drafts.remove(&format!("session-{subject}-{}-{review}-{index}",topic.progress_id())); }
                                 commit.call(next);
                                 match outcome {
@@ -683,11 +739,17 @@ fn LearningApp(path: PathBuf, initial: StateInput) -> Element {
                 scale: PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale),
                 on_writing: move |level| { grade.set(level); group_id.set("writing".into()); page.set(Page::Group); } }
         },
-        Page::Parent(_) => rsx! { parent::Parent { data, publish, save_calibration, save_pin, focus_controls, durable } },
+        Page::Parent(_) => {
+            rsx! { parent::Parent { data, publish, save_calibration, save_pin, focus_controls, durable } }
+        }
     };
     let pin = snapshot.pin.clone();
     let appearance = snapshot.appearance;
-    let accent = if page() == Page::Subjects { "" } else { selected.as_str() };
+    let accent = if page() == Page::Subjects {
+        ""
+    } else {
+        selected.as_str()
+    };
     drop(snapshot);
 
     rsx! {

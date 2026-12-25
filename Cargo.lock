@@ -3704,12 +3704,24 @@ dependencies = [
  "jni 0.21.1",
  "ndk-context",
  "rand 0.8.7",
+ "saksham-core",
  "serde",
  "serde_json",
  "sha2",
  "tempfile",
  "time",
  "tokio",
+]
+
+[[package]]
+name = "saksham-core"
+version = "0.1.0"
+dependencies = [
+ "rand 0.8.7",
+ "serde",
+ "serde_json",
+ "sha2",
+ "time",
 ]
 
 [[package]]

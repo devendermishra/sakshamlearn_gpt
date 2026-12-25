@@ -2,8 +2,8 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const net = require('node:net');
-const {spawn} = require('node:child_process');
-const {chromium} = require(path.join(path.dirname(process.execPath), '../node_modules/playwright'));
+const {spawnPreview: spawn} = require('./support/desktop.cjs');
+const {chromium} = require('playwright');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'target/literacy-observations-review');
 const button = (page, name) => page.getByRole('button', {name, exact:true});
@@ -19,7 +19,7 @@ async function run(profile, check) {
  let browser;
  let log=''; const append=d=>{log=(log+d).slice(-200000);}; child.stdout.on('data',append);child.stderr.on('data',append);
  child.once('exit',(code,signal)=>{ log+=`\nExit: ${code}, signal: ${signal}\n`; });
- const closed=new Promise(r=>child.once('exit',r));
+ const closed=child.completion;
  try {
   for(let i=0;i<160;i++) {
    if(child.exitCode!==null) throw Error('Preview exited early');

@@ -2,8 +2,8 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const net = require("node:net");
-const { spawn } = require("node:child_process");
-const { chromium } = require(path.join(process.env.USERPROFILE, ".cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright"));
+const {spawnPreview: spawn} = require('./tests/support/desktop.cjs');
+const { chromium } = require('playwright');
 const preview = path.join(__dirname, "target", "debug", "saksham.exe");
 
 async function port() {
@@ -28,7 +28,7 @@ async function run(profile, exercise) {
         windowsHide: true,
         stdio: "ignore",
     });
-    const closed = new Promise(resolve => child.once("exit", resolve));
+    const closed = child.completion;
     let browser;
     try {
         for (let index = 0; index < 80; index++) {

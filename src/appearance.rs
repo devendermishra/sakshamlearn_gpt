@@ -1,122 +1,30 @@
 use crate::language::Language;
 use base64::{engine::general_purpose::STANDARD, Engine as _};
 use dioxus::prelude::*;
-use serde::{Deserialize, Serialize};
+pub use saksham_core::appearance::*;
 use std::sync::LazyLock;
-
-#[derive(Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(default)]
-pub struct Appearance {
-    pub palette: Palette,
-    pub background: Background,
-}
-
-pub enum AppearanceChange {
-    Palette(Palette),
-    Background(Background),
-}
-
-impl Appearance {
-    pub fn apply(&mut self, change: AppearanceChange) {
-        match change {
-            AppearanceChange::Palette(palette) => self.palette = palette,
-            AppearanceChange::Background(background) => self.background = background,
+fn background_art(background: Background) -> Option<(&'static str, &'static [u8])> {
+    match background {
+        Background::Storybook => Some((
+            "webp",
+            include_bytes!("../assets/reading-under-mango-tree.webp"),
+        )),
+        Background::Playground => {
+            Some(("jpeg", include_bytes!("content/english/pictures/play.jpg")))
         }
+        Background::Animals => Some((
+            "jpeg",
+            include_bytes!("content/english/pictures/animals.jpg"),
+        )),
+        Background::Plain => None,
     }
 }
-
-#[derive(Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Palette {
-    Sky,
-    Marigold,
-    Plum,
-    #[default]
-    #[serde(other)]
-    Forest,
-}
-
-impl Palette {
-    const ALL: [Self; 4] = [Self::Forest, Self::Sky, Self::Marigold, Self::Plum];
-
-    pub fn id(self) -> &'static str {
-        match self {
-            Self::Forest => "forest",
-            Self::Sky => "sky",
-            Self::Marigold => "marigold",
-            Self::Plum => "plum",
-        }
-    }
-
-    fn label(self, language: Language) -> &'static str {
-        match self {
-            Self::Forest => language.text("जंगल", "Forest"),
-            Self::Sky => language.text("आसमानी", "Sky"),
-            Self::Marigold => language.text("गेंदा", "Marigold"),
-            Self::Plum => language.text("जामुनी", "Plum"),
-        }
-    }
-}
-
-#[derive(Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
-#[serde(rename_all = "snake_case")]
-pub enum Background {
-    Playground,
-    Animals,
-    Plain,
-    #[default]
-    #[serde(other)]
-    Storybook,
-}
-
-impl Background {
-    const ALL: [Self; 4] = [
-        Self::Storybook,
-        Self::Playground,
-        Self::Animals,
-        Self::Plain,
-    ];
-
-    pub fn id(self) -> &'static str {
-        match self {
-            Self::Storybook => "storybook",
-            Self::Playground => "playground",
-            Self::Animals => "animals",
-            Self::Plain => "plain",
-        }
-    }
-
-    fn label(self, language: Language) -> &'static str {
-        match self {
-            Self::Storybook => language.text("कहानी की किताब", "Storybook"),
-            Self::Playground => language.text("खेल का मैदान", "Playground"),
-            Self::Animals => language.text("जानवरों की दुनिया", "Animal friends"),
-            Self::Plain => language.text("सादा", "Plain"),
-        }
-    }
-
-    fn art(self) -> Option<(&'static str, &'static [u8])> {
-        match self {
-            Self::Storybook => Some((
-                "webp",
-                include_bytes!("../assets/reading-under-mango-tree.webp"),
-            )),
-            Self::Playground => Some(("jpeg", include_bytes!("content/english/pictures/play.jpg"))),
-            Self::Animals => Some((
-                "jpeg",
-                include_bytes!("content/english/pictures/animals.jpg"),
-            )),
-            Self::Plain => None,
-        }
-    }
-}
-
 pub fn background_styles() -> &'static str {
     static STYLES: LazyLock<String> = LazyLock::new(|| {
         Background::ALL
             .iter()
             .filter_map(|background| {
-                let (mime, bytes) = background.art()?;
+                let (mime, bytes) = background_art(*background)?;
                 Some(format!(
                     "[data-cover='{}'] {{ --cover-art: url(data:image/{mime};base64,{}); }}\n",
                     background.id(),
