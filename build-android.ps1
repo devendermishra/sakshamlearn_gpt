@@ -1,7 +1,7 @@
+[CmdletBinding()]
 param(
     [string]$Output = '',
     [switch]$UseExistingBuild,
-    [switch]$VerificationBuild,
     [switch]$DebugBuild,
     [switch]$Offline,
     [string]$SigningKey = (Join-Path $env:USERPROFILE '.android/debug.keystore'),
@@ -12,13 +12,10 @@ $ErrorActionPreference = "Stop"
 $previousSigningKey = $env:SAKSHAM_SIGNING_KEY
 Push-Location $PSScriptRoot
 try {
-    $applicationId = if ($VerificationBuild) { 'org.saksham.learn.verify' } else { 'org.saksham.learn' }
-    $artifactName = if ($VerificationBuild) { 'Saksham-Verify-Android.apk' } else { 'Saksham-Android.apk' }
+    $applicationId = 'org.saksham.learn'
+    $artifactName = 'Saksham-Android.apk'
     if (!$Output) { $Output = Join-Path $PSScriptRoot "target/$artifactName" }
     $Output = [IO.Path]::GetFullPath($Output)
-    if ($VerificationBuild -and $Output -eq [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'target/Saksham-Android.apk'))) {
-        throw 'Verification output must not overwrite the normal distribution APK.'
-    }
     if (!$PreviousApk) { $PreviousApk = Join-Path $PSScriptRoot "target/$artifactName" }
     if (!(Test-Path -LiteralPath $SigningKey)) {
         throw "Existing installation signing key is missing: $SigningKey. Restore it before building an update."
@@ -64,7 +61,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot "android/MainActivity.kt") -Destination $activity -Force
     & (Join-Path $PSScriptRoot 'android/patch-generated.ps1') -Main $main
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/network_security_config.xml') -Destination (Join-Path $main 'res/xml/network_security_config.xml') -Force
-    $identity = & (Join-Path $PSScriptRoot 'android/configure-identity.ps1') -Main $main -GradlePath (Join-Path $project 'app/build.gradle.kts') -VerificationBuild:$VerificationBuild
+    $identity = & (Join-Path $PSScriptRoot 'android/configure-identity.ps1') -Main $main -GradlePath (Join-Path $project 'app/build.gradle.kts')
     $manifest = Join-Path $main "AndroidManifest.xml"
     [xml]$xml = Get-Content -LiteralPath $manifest -Raw
     [void]$xml.manifest.application.SetAttribute("icon", "http://schemas.android.com/apk/res/android", "@mipmap/saksham_launcher")

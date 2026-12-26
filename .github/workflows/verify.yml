@@ -58,6 +58,3 @@ jobs:
           & "$env:JAVA_HOME/bin/keytool.exe" -genkeypair -keystore target/ci-validation.keystore -alias androiddebugkey -storepass android -keypass android -dname 'CN=Android CI' -keyalg RSA -keysize 2048 -validity 365
           if ($LASTEXITCODE -ne 0) { throw 'CI validation key generation failed.' }
           ./tools/verify-android.ps1 -Mode All -SigningKey target/ci-validation.keystore
-      - name: Build side-by-side verification APK
-        shell: pwsh
-        run: ./build-android.ps1 -UseExistingBuild -VerificationBuild -SigningKey target/ci-validation.keystore

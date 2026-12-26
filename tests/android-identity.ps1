@@ -46,22 +46,23 @@ $normal = & $configure -Main $main -GradlePath $gradlePath
 Require ($normal.ApplicationId -eq 'org.saksham.learn') 'Normal application ID changed.'
 Require ($normal.DisplayName -eq 'Saksham') 'Normal display name changed.'
 Require ((Labels) -eq '@string/app_name|@string/app_name') 'Normal labels changed.'
-$verify = & $configure -Main $main -GradlePath $gradlePath -VerificationBuild
-Require ($verify.ApplicationId -eq 'org.saksham.learn.verify') 'Verification application ID missing.'
-Require ((Labels) -eq 'Saksham Verify|Saksham Verify') 'Verification launcher/application labels disagree.'
 $patched = Get-Content -LiteralPath $gradlePath -Raw
-Require ([regex]::Matches($patched, 'applicationIdSuffix = "\.verify"').Count -eq 2) 'Both build types must use the verification suffix.'
+Require ([regex]::Matches($patched, 'applicationIdSuffix = null').Count -eq 2) 'Both build types must clear inherited suffixes.'
 Require ($patched.Contains('namespace="org.saksham.learn"')) 'BuildConfig/JNI namespace changed.'
 Require ([regex]::Matches($patched, '        getByName\("release"\) \{').Count -eq 1) 'Identity configuration changed the unique release-signing anchor.'
 Require ($patched.Contains('applicationId = "org.saksham.learn"')) 'Base application ID changed.'
 $once = Snapshot
-$null = & $configure -Main $main -GradlePath $gradlePath -VerificationBuild
+$null = & $configure -Main $main -GradlePath $gradlePath
 Require ((Snapshot) -eq $once) 'Identity configuration is not idempotent.'
+# Older generated projects may still contain the retired managed suffix and labels.
+$legacyGradle = $patched.Replace('applicationIdSuffix = null', 'applicationIdSuffix = ".verify"')
+$legacyManifest = $baselineManifest.Replace('@string/app_name', 'Saksham Verify')
+Fixture -GradleSource $legacyGradle -ManifestSource $legacyManifest
 $null = & $configure -Main $main -GradlePath $gradlePath
 $restored = Get-Content -LiteralPath $gradlePath -Raw
-Require (!$restored.Contains('".verify"')) 'Verification suffix leaked into normal packaging.'
-Require ([regex]::Matches($restored, 'applicationIdSuffix = null').Count -eq 2) 'Normal build must reset both suffixes.'
-Require ((Labels) -eq '@string/app_name|@string/app_name') 'Verification labels leaked into normal packaging.'
+Require (!$restored.Contains('".verify"')) 'Retired suffix leaked into mainline packaging.'
+Require ([regex]::Matches($restored, 'applicationIdSuffix = null').Count -eq 2) 'Mainline build must reset both suffixes.'
+Require ((Labels) -eq '@string/app_name|@string/app_name') 'Retired labels leaked into mainline packaging.'
 # Drift must fail before either generated file is changed.
 $invalidGradle = @(
     $baseline.Replace('namespace="org.saksham.learn"', 'namespace="unexpected.app"'),
@@ -74,7 +75,7 @@ foreach ($invalid in $invalidGradle) {
     Fixture -GradleSource $invalid
     $before = Snapshot
     $rejected = $false
-    try { $null = & $configure -Main $main -GradlePath $gradlePath -VerificationBuild } catch { $rejected = $true }
+    try { $null = & $configure -Main $main -GradlePath $gradlePath } catch { $rejected = $true }
     Require $rejected 'Unreviewed Gradle identity drift was accepted.'
     Require ((Snapshot) -eq $before) 'Failed identity validation modified generated files.'
 }
@@ -85,13 +86,25 @@ foreach ($invalid in @(
     Fixture -ManifestSource $invalid
     $before = Snapshot
     $rejected = $false
-    try { $null = & $configure -Main $main -GradlePath $gradlePath -VerificationBuild } catch { $rejected = $true }
+    try { $null = & $configure -Main $main -GradlePath $gradlePath } catch { $rejected = $true }
     Require $rejected 'Unexpected manifest identity was accepted.'
     Require ((Snapshot) -eq $before) 'Failed manifest validation modified generated files.'
 }
+# Resource drift must also fail before changing either generated file.
+Fixture
+Set-Content -LiteralPath (Join-Path $resources 'strings.xml') -Value '<resources><string name="app_name">Unexpected</string></resources>'
+$before = Snapshot
 $rejected = $false
-try {
-    & (Join-Path $root 'build-android.ps1') -VerificationBuild -Output (Join-Path $root 'target/Saksham-Android.apk')
-} catch { $rejected = $_.ToString().Contains('must not overwrite the normal distribution APK') }
-Require $rejected 'Verification output accepted the normal distribution destination.'
-Write-Output 'Android identity checks passed: separate package/labels, stable namespace, repeatability, normal reset, template drift, shared-user rejection, and protected output.'
+try { $null = & $configure -Main $main -GradlePath $gradlePath } catch { $rejected = $true }
+Require $rejected 'Unexpected app label resource was accepted.'
+Require ((Snapshot) -eq $before) 'Resource validation failure modified generated identity.'
+# Removed switches must fail parameter binding before any build or filesystem work.
+foreach ($script in @($configure, (Join-Path $root 'build-android.ps1'), (Join-Path $root 'tools/verify-android.ps1'))) {
+    $arguments = if ($script -eq $configure) { @{ Main = $main; GradlePath = $gradlePath } } else { @{} }
+    $before = Snapshot
+    $rejected = $false
+    try { & $script @arguments -VerificationBuild } catch { $rejected = $_.FullyQualifiedErrorId -like 'NamedParameterNotFound*' }
+    Require $rejected ('Retired build switch was accepted: ' + $script)
+    Require ((Snapshot) -eq $before) 'Rejected build switch modified generated identity.'
+}
+Write-Output 'Android identity checks passed: one mainline package/labels, stable namespace, repeatability, stale generated identity reset, template/resource drift, shared-user rejection, and retired-switch rejection.'

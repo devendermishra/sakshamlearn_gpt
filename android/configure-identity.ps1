@@ -1,7 +1,7 @@
+[CmdletBinding()]
 param(
     [Parameter(Mandatory)][string]$Main,
-    [Parameter(Mandatory)][string]$GradlePath,
-    [switch]$VerificationBuild
+    [Parameter(Mandatory)][string]$GradlePath
 )
 $ErrorActionPreference = 'Stop'
 $androidNamespace = 'http://schemas.android.com/apk/res/android'
@@ -28,12 +28,11 @@ $anchor = '    kotlinOptions {'
 if ([regex]::Matches($gradle, [regex]::Escape($anchor)).Count -ne 1) {
     throw 'Gradle Kotlin options template changed; cannot place build identity.'
 }
-$suffix = if ($VerificationBuild) { '".verify"' } else { 'null' }
 $block = @"
 $begin
     buildTypes {
-        named("debug") { applicationIdSuffix = $suffix }
-        named("release") { applicationIdSuffix = $suffix }
+        named("debug") { applicationIdSuffix = null }
+        named("release") { applicationIdSuffix = null }
     }
 $end
 
@@ -48,17 +47,17 @@ if (!$application -or $activities.Count -ne 1 -or $xml.manifest.HasAttribute('sh
 }
 [xml]$strings = Get-Content -LiteralPath (Join-Path $Main 'res/values/strings.xml') -Raw
 $names = @($strings.resources.string | Where-Object { $_.GetAttribute('name') -eq 'app_name' })
-if ($names.Count -ne 1 -or [string]::IsNullOrWhiteSpace($names[0].InnerText)) {
-    throw 'Expected exactly one nonempty app_name resource.'
+if ($names.Count -ne 1 -or $names[0].InnerText -ne 'Saksham') {
+    throw 'Expected exactly one mainline Saksham app_name resource.'
 }
-$displayName = if ($VerificationBuild) { 'Saksham Verify' } else { $names[0].InnerText }
-$label = if ($VerificationBuild) { $displayName } else { '@string/app_name' }
+$displayName = 'Saksham'
+$label = '@string/app_name'
 [void]$application.SetAttribute('label', $androidNamespace, $label)
 [void]$activities[0].SetAttribute('label', $androidNamespace, $label)
 # Validate both inputs before writing either generated file.
 Set-Content -LiteralPath $GradlePath -Value $gradle -NoNewline
 $xml.Save($manifest)
 [pscustomobject]@{
-    ApplicationId = if ($VerificationBuild) { 'org.saksham.learn.verify' } else { 'org.saksham.learn' }
+    ApplicationId = 'org.saksham.learn'
     DisplayName = $displayName
 }

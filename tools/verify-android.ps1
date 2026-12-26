@@ -1,6 +1,6 @@
+[CmdletBinding()]
 param(
     [ValidateSet('Patch', 'Lifecycle', 'Build', 'All')][string]$Mode = 'All',
-    [switch]$VerificationBuild,
     [string]$JavaHome = $env:JAVA_HOME,
     [string]$AndroidHome = $env:ANDROID_HOME,
     [string]$NdkHome = $env:ANDROID_NDK_HOME,
@@ -20,7 +20,7 @@ try {
         & ./tests/patch-android.ps1
         & ./tests/android-identity.ps1
     }
-    if ($Mode -in @('Build', 'All')) { & ./build-android.ps1 -SigningKey $SigningKey -VerificationBuild:$VerificationBuild }
+    if ($Mode -in @('Build', 'All')) { & ./build-android.ps1 -SigningKey $SigningKey }
     if ($Mode -in @('Lifecycle', 'All')) { & ./tests/android-startup.ps1 }
 } finally {
     Pop-Location

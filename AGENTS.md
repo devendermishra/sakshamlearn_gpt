@@ -6,7 +6,7 @@ Saksham is an offline Rust/Dioxus learning app for Android tablets, with a Windo
 
 - Keep domain models and learning rules in `crates/saksham-core/src/domain`. Application operations belong in the core's `application` directory. Dioxus, filesystem writers, wall clocks, JNI, and device integration belong in the app.
 - The app composes core operations with adapters. Domain code must not depend on application operations; infrastructure must not depend on presentation.
-- Preserve saved JSON fields/defaults, content revisions and IDs, submission IDs, handwriting coordinates, India learning dates, the normal Android application identity, and update-signing compatibility. Use the documented verification variant for side-by-side testing. Read [data compatibility](docs/data-compatibility.md) before changing these paths.
+- Preserve saved JSON fields/defaults, content revisions and IDs, submission IDs, handwriting coordinates, India learning dates, the normal Android application identity, and update-signing compatibility. Android builds produce only the mainline Saksham app. Read [data compatibility](docs/data-compatibility.md) before changing these paths.
 - Keep the daily two-file save protocol: canonical evidence becomes durable first, then queue the separate work snapshot and publish optimistic progress. Preserve the distinct failure/retry paths.
 - Use small interfaces for capabilities that need substitution. Prefer ordinary Rust functions, structs, enums, and modules for learning rules.
 
