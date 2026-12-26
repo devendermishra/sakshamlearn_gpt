@@ -38,6 +38,25 @@ $end
 
 "@
 $gradle = $gradle.Replace($anchor, $block + $anchor)
+$release = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'release.json') -Raw | ConvertFrom-Json
+$versionCode = 0
+if ($release.versionName -notmatch '^\d+\.\d+\.\d+$' -or
+    ![int]::TryParse([string]$release.versionCode, [ref]$versionCode) -or $versionCode -lt 1 -or $versionCode -gt 2100000000) {
+    throw 'Expected a semantic release version and a positive Android version code.'
+}
+$cargo = Get-Content -LiteralPath (Join-Path (Split-Path $PSScriptRoot) 'Cargo.toml') -Raw
+$packageVersion = [regex]::Match($cargo, '(?ms)^\[package\][^\[]*?^version\s*=\s*"([^"\r\n]+)"')
+if (!$packageVersion.Success -or $packageVersion.Groups[1].Value -ne $release.versionName) {
+    throw 'Android release version must match the Cargo package version.'
+}
+$versionCodePattern = '(?m)^([ \t]*versionCode[ \t]*=[ \t]*)[0-9]+[ \t]*$'
+$versionNamePattern = '(?m)^([ \t]*versionName[ \t]*=[ \t]*)"[^"\r\n]*"[ \t]*$'
+if ([regex]::Matches($gradle, $versionCodePattern).Count -ne 1 -or
+    [regex]::Matches($gradle, $versionNamePattern).Count -ne 1) {
+    throw 'Gradle version template changed; expected one literal version code and name.'
+}
+$gradle = [regex]::Replace($gradle, $versionCodePattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $match.Groups[1].Value + $versionCode })
+$gradle = [regex]::Replace($gradle, $versionNamePattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($match) $match.Groups[1].Value + '"' + $release.versionName + '"' })
 $manifest = Join-Path $Main 'AndroidManifest.xml'
 [xml]$xml = Get-Content -LiteralPath $manifest -Raw
 $application = $xml.manifest.application
@@ -60,4 +79,6 @@ $xml.Save($manifest)
 [pscustomobject]@{
     ApplicationId = 'org.saksham.learn'
     DisplayName = $displayName
+    VersionName = $release.versionName
+    VersionCode = $versionCode
 }

@@ -142,6 +142,10 @@ try {
     $badging = & $aapt dump badging $apk
     if ($LASTEXITCODE -ne 0 -or (!$DebugBuild -and ($badging -match 'application-debuggable'))) { throw 'Final APK is invalid or debuggable.' }
     if ((PackageId $apk) -ne $applicationId) { throw 'Final APK application ID does not match the requested distribution.' }
+    $package = [regex]::Match(($badging -join [Environment]::NewLine), "(?m)^package: name='[^']+' versionCode='([^']+)' versionName='([^']+)'")
+    if (!$package.Success -or $package.Groups[1].Value -ne [string]$identity.VersionCode -or $package.Groups[2].Value -ne $identity.VersionName) {
+        throw 'Final APK version does not match android/release.json; stale packaging was rejected.'
+    }
     $labels = @($badging | Where-Object { $_ -match "^application-label(?:-[^:]+)?:'" })
     $launchers = @($badging | Where-Object { $_ -match "^launchable-activity:" })
     if (!$labels.Count -or @($labels | Where-Object { $_ -notmatch ("^application-label(?:-[^:]+)?:'" + [regex]::Escape($identity.DisplayName) + "'$") }).Count -or

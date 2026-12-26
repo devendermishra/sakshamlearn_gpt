@@ -24,6 +24,10 @@ The former separate verification application has been retired. The old verificat
 
 The existing signing certificate and package identity remain required for updates. Previously installed separate verification profiles remain separate; the mainline app does not import or delete them. No installation or data migration is performed by the build. See the [mainline transition record](tasks/mainline-android.md) for scope and validation.
 
+## Release versions
+
+The current mainline release is **0.1.1**, Android build **2**. Keep the root Cargo package version and `android/release.json` version name aligned, and increase the Android version code for a new release. The identity adapter sets both values in the generated Gradle project. Final APK inspection checks the embedded version against this configuration and rejects stale packaging.
+
 ## Offline and lifecycle contracts
 
 Retain loopback-only Dioxus IPC, request/navigation/CSP guards, bundled resources, and no external app connections. Preserve fullscreen attachment/fallback logic, keyboard handling, pause/resume flushing, and listener cleanup. Run patch and Kotlin startup regression checks after changes.

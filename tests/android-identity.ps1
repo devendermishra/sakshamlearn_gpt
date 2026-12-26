@@ -10,7 +10,11 @@ $configure = Join-Path $root 'android/configure-identity.ps1'
 $baseline = @'
 android {
     namespace="org.saksham.learn"
-    defaultConfig { applicationId = "org.saksham.learn" }
+    defaultConfig {
+        applicationId = "org.saksham.learn"
+        versionCode = 1
+        versionName = "0.1.0"
+    }
     buildTypes {
         getByName("debug") { isDebuggable = true }
         getByName("release") { isDebuggable = false }
@@ -46,7 +50,12 @@ $normal = & $configure -Main $main -GradlePath $gradlePath
 Require ($normal.ApplicationId -eq 'org.saksham.learn') 'Normal application ID changed.'
 Require ($normal.DisplayName -eq 'Saksham') 'Normal display name changed.'
 Require ((Labels) -eq '@string/app_name|@string/app_name') 'Normal labels changed.'
+$release = Get-Content -LiteralPath (Join-Path $root 'android/release.json') -Raw | ConvertFrom-Json
+Require ($normal.VersionName -eq $release.versionName) 'Release version name differs from the configured release.'
+Require ($normal.VersionCode -eq $release.versionCode) 'Release version code differs from the configured release.'
 $patched = Get-Content -LiteralPath $gradlePath -Raw
+Require ($patched.Contains(('versionCode = ' + $release.versionCode))) 'Generated version code was not updated.'
+Require ($patched.Contains(('versionName = "' + $release.versionName + '"'))) 'Generated version name was not updated.'
 Require ([regex]::Matches($patched, 'applicationIdSuffix = null').Count -eq 2) 'Both build types must clear inherited suffixes.'
 Require ($patched.Contains('namespace="org.saksham.learn"')) 'BuildConfig/JNI namespace changed.'
 Require ([regex]::Matches($patched, '        getByName\("release"\) \{').Count -eq 1) 'Identity configuration changed the unique release-signing anchor.'
@@ -68,6 +77,9 @@ $invalidGradle = @(
     $baseline.Replace('namespace="org.saksham.learn"', 'namespace="unexpected.app"'),
     $baseline.Replace('applicationId = "org.saksham.learn"', 'applicationId = "unexpected.app"'),
     $baseline.Replace('    kotlinOptions {', '    changedOptions {'),
+    $baseline.Replace('versionCode = 1', 'versionCode = calculateVersion()'),
+    $baseline.Replace('versionName = "0.1.0"', 'otherVersionName = "0.1.0"'),
+    ($baseline + [Environment]::NewLine + 'versionCode = 3'),
     ($baseline + "`napplicationIdSuffix = `".other`""),
     ($baseline + "`n    // Saksham build identity begin`n")
 )
@@ -107,4 +119,4 @@ foreach ($script in @($configure, (Join-Path $root 'build-android.ps1'), (Join-P
     Require $rejected ('Retired build switch was accepted: ' + $script)
     Require ((Snapshot) -eq $before) 'Rejected build switch modified generated identity.'
 }
-Write-Output 'Android identity checks passed: one mainline package/labels, stable namespace, repeatability, stale generated identity reset, template/resource drift, shared-user rejection, and retired-switch rejection.'
+Write-Output 'Android identity checks passed: one mainline package/labels, configured version metadata, stable namespace, repeatability, stale generated identity reset, template/resource drift, shared-user rejection, and retired-switch rejection.'
