@@ -1,16 +1,25 @@
 param(
-    [string]$Output = (Join-Path $PSScriptRoot "target/Saksham-Android.apk"),
+    [string]$Output = '',
     [switch]$UseExistingBuild,
+    [switch]$VerificationBuild,
     [switch]$DebugBuild,
     [switch]$Offline,
     [string]$SigningKey = (Join-Path $env:USERPROFILE '.android/debug.keystore'),
-    [string]$PreviousApk = (Join-Path $PSScriptRoot 'target/Saksham-Android.apk')
+    [string]$PreviousApk = ''
 )
 
 $ErrorActionPreference = "Stop"
 $previousSigningKey = $env:SAKSHAM_SIGNING_KEY
 Push-Location $PSScriptRoot
 try {
+    $applicationId = if ($VerificationBuild) { 'org.saksham.learn.verify' } else { 'org.saksham.learn' }
+    $artifactName = if ($VerificationBuild) { 'Saksham-Verify-Android.apk' } else { 'Saksham-Android.apk' }
+    if (!$Output) { $Output = Join-Path $PSScriptRoot "target/$artifactName" }
+    $Output = [IO.Path]::GetFullPath($Output)
+    if ($VerificationBuild -and $Output -eq [IO.Path]::GetFullPath((Join-Path $PSScriptRoot 'target/Saksham-Android.apk'))) {
+        throw 'Verification output must not overwrite the normal distribution APK.'
+    }
+    if (!$PreviousApk) { $PreviousApk = Join-Path $PSScriptRoot "target/$artifactName" }
     if (!(Test-Path -LiteralPath $SigningKey)) {
         throw "Existing installation signing key is missing: $SigningKey. Restore it before building an update."
     }
@@ -26,7 +35,18 @@ try {
         if ($digest.Count -ne 1) { throw "Cannot determine signing certificate: $Apk" }
         return $digest[0]
     }
-    $previousCertificate = if (Test-Path -LiteralPath $PreviousApk) { Certificate $PreviousApk } else { $null }
+    function PackageId([string]$Apk) {
+        $info = & $aapt dump badging $Apk
+        if ($LASTEXITCODE -ne 0) { throw "Cannot inspect APK identity: $Apk" }
+        $name = [regex]::Match(($info -join "`n"), "(?m)^package: name='([^']+)'")
+        if (!$name.Success) { throw "APK package identity is missing: $Apk" }
+        return $name.Groups[1].Value
+    }
+    $previousCertificate = $null
+    if (Test-Path -LiteralPath $PreviousApk) {
+        if ((PackageId $PreviousApk) -ne $applicationId) { throw 'Previous APK belongs to a different application ID.' }
+        $previousCertificate = Certificate $PreviousApk
+    }
     $profile = if ($DebugBuild) { "debug" } else { "release" }
     $variant = if ($DebugBuild) { "Debug" } else { "Release" }
     if (!$UseExistingBuild) {
@@ -44,6 +64,7 @@ try {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot "android/MainActivity.kt") -Destination $activity -Force
     & (Join-Path $PSScriptRoot 'android/patch-generated.ps1') -Main $main
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'android/network_security_config.xml') -Destination (Join-Path $main 'res/xml/network_security_config.xml') -Force
+    $identity = & (Join-Path $PSScriptRoot 'android/configure-identity.ps1') -Main $main -GradlePath (Join-Path $project 'app/build.gradle.kts') -VerificationBuild:$VerificationBuild
     $manifest = Join-Path $main "AndroidManifest.xml"
     [xml]$xml = Get-Content -LiteralPath $manifest -Raw
     [void]$xml.manifest.application.SetAttribute("icon", "http://schemas.android.com/apk/res/android", "@mipmap/saksham_launcher")
@@ -123,18 +144,27 @@ try {
     if ($previousCertificate -and $certificate -ne $previousCertificate) { throw 'Signing certificate differs from the previous APK; update would fail.' }
     $badging = & $aapt dump badging $apk
     if ($LASTEXITCODE -ne 0 -or (!$DebugBuild -and ($badging -match 'application-debuggable'))) { throw 'Final APK is invalid or debuggable.' }
+    if ((PackageId $apk) -ne $applicationId) { throw 'Final APK application ID does not match the requested distribution.' }
+    $labels = @($badging | Where-Object { $_ -match "^application-label(?:-[^:]+)?:'" })
+    $launchers = @($badging | Where-Object { $_ -match "^launchable-activity:" })
+    if (!$labels.Count -or @($labels | Where-Object { $_ -notmatch ("^application-label(?:-[^:]+)?:'" + [regex]::Escape($identity.DisplayName) + "'$") }).Count -or
+        $launchers.Count -ne 1 -or $launchers[0] -notmatch ("name='dev\.dioxus\.main\.MainActivity'\s+label='" + [regex]::Escape($identity.DisplayName) + "'")) {
+        throw 'Final APK application or launcher label does not match the requested distribution.'
+    }
     $manifestDump = & $aapt dump xmltree $apk AndroidManifest.xml
-    if ($LASTEXITCODE -ne 0 -or ($manifestDump -match 'E: (service|receiver|provider)\b') -or
+    if ($LASTEXITCODE -ne 0 -or ($manifestDump -match 'E: (service|receiver|provider)\b') -or ($manifestDump -match 'android:sharedUserId') -or
         ($manifestDump -match 'android.permission.(WAKE_LOCK|RECEIVE_BOOT_COMPLETED|FOREGROUND_SERVICE|SCHEDULE_EXACT_ALARM)')) {
         throw 'Unexpected background components or permissions in final APK.'
     }
     $permissions = & $aapt dump permissions $apk
     if ($LASTEXITCODE -ne 0 -or !($permissions -match "uses-permission: name='android.permission.INTERNET'")) { throw 'Required localhost permission is missing.' }
-    $unexpected = $permissions | Where-Object { $_ -match '^uses-permission:' -and $_ -notmatch "name='(android.permission.INTERNET|org.saksham.learn.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION)'" }
+    $allowedPermissions = @('android.permission.INTERNET', "$applicationId.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION")
+    $unexpected = $permissions | Where-Object { $_ -match "^uses-permission: name='([^']+)'" -and $Matches[1] -notin $allowedPermissions }
     if ($unexpected) { throw "Unexpected APK permissions: $unexpected" }
     $outputDirectory = Split-Path -Parent $Output
     if ($outputDirectory) { [void][System.IO.Directory]::CreateDirectory($outputDirectory) }
     Copy-Item -LiteralPath $apk -Destination $Output
+    Write-Output "Application: $($identity.DisplayName) [$applicationId]"
     Write-Output "Signed APK: $Output"
 } finally {
     $env:SAKSHAM_SIGNING_KEY = $previousSigningKey

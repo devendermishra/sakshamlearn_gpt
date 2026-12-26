@@ -35,6 +35,7 @@ Select checks by contract: progress/evidence changes require Rust migration/repl
 
 ```powershell
 ./tests/patch-android.ps1
+./tests/android-identity.ps1
 ./build-android.ps1
 ./tests/android-startup.ps1
 ```

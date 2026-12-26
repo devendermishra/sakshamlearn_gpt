@@ -11,6 +11,7 @@ Use these references for implementation and review. Keep this index and the affe
 - [Architecture decision](adr/0001-independent-core.md): why the core is a separate crate.
 - [Parsed architecture checks](adr/0002-parsed-boundary-checks.md): dependency-policy enforcement and limits.
 - [Architecture hardening](tasks/architecture-hardening.md): continued rule extraction, boundary enforcement, and validation.
+- [Side-by-side Android verification](tasks/side-by-side-android.md): separate installation identity and APK validation.
 - [Task template](tasks/TEMPLATE.md): scoped work, decisions, and verification evidence.
 - [Modernization validation](modernization-validation.md): starting baseline and results for this migration.
 
