@@ -20,7 +20,10 @@ const {chromium} = require('playwright');
   const variants=consonants.flatMap(c=>['ा','ि','ी','ु','ू','ृ','े','ै','ो','ौ','ं','ः'].map(m=>c+m));
   const models=[...'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz',...hindi,...variants];
   const layoutOnly=process.argv.includes('--layout-only');
+  const renderStarted=Date.now();
+  console.log(`Rendering ${layoutOnly?0:models.length} alphabet/matra models.`);
   for(const [index,model] of (layoutOnly?[]:models).entries()) {
+   if(index%50===0)console.log(`Model ${index+1}/${models.length} (${model}); elapsed ${Math.round((Date.now()-renderStarted)/1000)}s.`);
    const id='review-'+index, englishPaper=/[a-z]/i.test(model);
    await page.evaluate(({id,model,englishPaper})=>{
     const el=document.createElement('section');el.id=id;el.className='ink sample '+(englishPaper?'ink-english':'ink-hindi');
@@ -58,6 +61,7 @@ const {chromium} = require('playwright');
     assert.ok(stats.y1>=140,model+' reaches the writing line');
    }
   }
+  console.log(`Model coverage completed in ${Math.round((Date.now()-renderStarted)/1000)}s; checking layout and undo.`);
   if(!layoutOnly)await page.screenshot({path:path.join(out,'alphabet-and-matras.png'),fullPage:true});
 
   // The production CSS and renderer must preserve old ink in physical units at

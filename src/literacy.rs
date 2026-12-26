@@ -1,10 +1,7 @@
+use saksham_core::handwriting::PaperScale;
 use saksham_core::literacy_content as content;
 
-use crate::{
-    language::Language,
-    state::Ink,
-    writing::{InkPad, PaperScale},
-};
+use crate::{language::Language, state::Ink, writing::InkPad};
 use content::{Card, PARAGRAPHS, READING};
 use dioxus::prelude::*;
 #[cfg(test)]

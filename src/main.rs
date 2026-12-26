@@ -36,9 +36,9 @@ use content::{CustomCatalog, Kind, PracticeSkill, Topic};
 use dioxus::prelude::*;
 use language::Language;
 use progress::{Outcome, Step};
+use saksham_core::handwriting::PaperScale;
 use state::{Session, State};
 use std::path::PathBuf;
-use writing::PaperScale;
 
 fn handwriting_font() -> &'static str {
     static FONT: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {

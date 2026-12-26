@@ -114,7 +114,8 @@ fn AdaptiveActivity(
                     .map_or(1, |w| w.lines),
             )
         });
-    let scale = crate::writing::PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale);
+    let scale =
+        saksham_core::handwriting::PaperScale::from_saved(snapshot.scale, snapshot.vertical_scale);
     rsx! { crate::activity::Activity { rough_key: (task.subject=="math").then(||format!("adaptive-{key}")), kind, initial, helper_draft, scale, language, recall: task.recall,
         handwriting: task.subject=="en", ruled_paper: content::Paper::for_subject(&task.subject), revision_source,
         on_input: move |input: crate::progress::Input| {

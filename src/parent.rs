@@ -5,9 +5,10 @@ use crate::{
     keypad::{Keys, NumericField},
     language::Language,
     state::{Pin, State},
-    writing::{InkPad, PaperScale, CALIBRATION_MM},
+    writing::InkPad,
 };
 use dioxus::prelude::*;
+use saksham_core::handwriting::{PaperScale, CALIBRATION_MM};
 #[component]
 pub fn Parent(
     data: Signal<State>,

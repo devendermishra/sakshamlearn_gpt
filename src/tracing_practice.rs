@@ -1,10 +1,6 @@
-use crate::{
-    content::Paper,
-    language::Language,
-    state::Ink,
-    writing::{InkPad, PaperScale},
-};
+use crate::{content::Paper, language::Language, state::Ink, writing::InkPad};
 use dioxus::prelude::*;
+use saksham_core::handwriting::PaperScale;
 #[cfg(test)]
 use std::collections::BTreeSet;
 use std::path::PathBuf;

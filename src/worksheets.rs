@@ -2,9 +2,10 @@ use crate::{
     content::Paper,
     keypad::{Keys, NumericField},
     language::Language,
-    writing::{InkPad, PaperScale},
+    writing::InkPad,
 };
 use dioxus::prelude::*;
+use saksham_core::handwriting::PaperScale;
 use std::path::PathBuf;
 
 pub use saksham_core::worksheets::{

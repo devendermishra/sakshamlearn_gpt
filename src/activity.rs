@@ -5,6 +5,7 @@ use crate::{
     state::{HelperDraft, Ink},
     writing::InkPad,
 };
+use saksham_core::handwriting::PaperScale;
 
 use crate::presentation::illustration::PictureIllustration;
 pub use saksham_core::activity::{table_choices, ActivityDraft, TableEntry};
@@ -200,7 +201,7 @@ fn SolveActivity(
         }
     }
 }
-use crate::{language::Language, writing::PaperScale};
+use crate::language::Language;
 use dioxus::prelude::*;
 #[component]
 fn Choice(
@@ -608,7 +609,7 @@ fn TableAnswers(
             form { onsubmit: move |event| {
                 event.prevent_default();
                 if strict || confirmed || entry.peek().answers[index].is_empty() { return; }
-                let valid = crate::math_help::parse_numbers(&entry.peek().answers[index]) == Some(vec![size * (index as u8 + 1)]);
+                let valid = saksham_core::math_help::parse_numbers(&entry.peek().answers[index]) == Some(vec![size * (index as u8 + 1)]);
                 let mut next = entry.write();
                 next.correct[index] = valid;
                 next.wrong = !valid;

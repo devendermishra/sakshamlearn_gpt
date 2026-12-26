@@ -49,3 +49,8 @@ pub mod state;
 pub mod tracing;
 #[path = "domain/worksheets.rs"]
 pub mod worksheets;
+
+#[path = "domain/authoring.rs"]
+pub mod authoring;
+#[path = "domain/handwriting.rs"]
+pub mod handwriting;

@@ -9,6 +9,8 @@ Use these references for implementation and review. Keep this index and the affe
 - [Handwriting bridge](handwriting-bridge.md): Rust/JavaScript ownership, coordinates, and lifecycle.
 - [Android packaging and acceptance](android.md): generated templates, signing, and device checks.
 - [Architecture decision](adr/0001-independent-core.md): why the core is a separate crate.
+- [Parsed architecture checks](adr/0002-parsed-boundary-checks.md): dependency-policy enforcement and limits.
+- [Architecture hardening](tasks/architecture-hardening.md): continued rule extraction, boundary enforcement, and validation.
 - [Task template](tasks/TEMPLATE.md): scoped work, decisions, and verification evidence.
 - [Modernization validation](modernization-validation.md): starting baseline and results for this migration.
 

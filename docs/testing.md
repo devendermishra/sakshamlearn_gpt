@@ -15,7 +15,7 @@ pnpm test
 pnpm check
 ```
 
-`pnpm test` runs deterministic JavaScript behavior tests and architecture guard tests. `pnpm check` checks Node script syntax, repository boundaries, agent imports, and documentation links. The core test target runs without a WebView or Android SDK; the root package's default feature builds the desktop app.
+`pnpm test` runs deterministic JavaScript behavior tests and Cargo dependency-policy tests. Core/workspace Rust tests include parsed architecture checks. Run `cargo test --locked -p saksham-core --test architecture` to focus on Rust boundaries. `pnpm check` checks Node script syntax, repository boundaries, agent imports, and documentation links. `node tools/check-architecture.cjs` runs metadata policy plus parsed Rust boundary checks; the shared verifier uses `--metadata-only` after its Rust gate to avoid rerunning the same architecture tests. The core test target runs without a WebView or Android SDK; the root package's default feature builds the desktop app.
 
 ## Windows UI
 
@@ -27,7 +27,7 @@ node tools/test-ui.cjs daily-exercises-ui.cjs adaptive-learning-ui.cjs
 node tools/test-ui.cjs handwriting-lifecycle-ui.cjs offline-ui.cjs
 ```
 
-The runner executes every `tests/*-ui.cjs` check serially by default, with a per-script timeout. Scripts retain isolated profiles and save diagnostics under `target`. The three older root-level UI scripts remain directly runnable for targeted reviews.
+The runner executes every `tests/*-ui.cjs` check serially by default, with a per-script timeout (15 minutes for exhaustive alphabet/matra rendering, four minutes for other scripts). The renderer reports model progress and elapsed time. Scripts retain isolated profiles and save diagnostics under `target`. The three older root-level UI scripts remain directly runnable for targeted reviews.
 
 Select checks by contract: progress/evidence changes require Rust migration/replay/failure tests plus daily/adaptive UI; drawing changes require canvas unit tests plus handwriting/tracing/layout checks; controls and parent features require their corresponding UI checks. Run the full UI suite at an architecture migration gate.
 

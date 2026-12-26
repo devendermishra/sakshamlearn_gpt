@@ -1,5 +1,7 @@
 # Modernization validation
 
+This record covers the original modernization committed as `cc0c385`. Continued rule extraction and boundary enforcement have a separate [architecture-hardening validation record](tasks/architecture-hardening.md).
+
 ## Starting baseline
 
 - Repository: `D:\Garage\sakshamlearn_gpt`.
@@ -35,7 +37,7 @@ The successful generated Gradle/Wry build still reports upstream deprecation war
 ## Explicitly pending
 
 - The user chose to leave physical tablet acceptance pending. ADB detected no connected devices. Moto pad 70 pro and Samsung S9 tablet have not been installed or physically tested; exact model, Android/WebView, and installed-app versions await preflight. Use the checklist in [Android acceptance](android.md).
-- GitHub Actions has not run remotely. Changes remain local and uncommitted.
+- GitHub Actions has not run remotely.
 - Agent instruction files and local imports/links were checked against their documented loading mechanisms. Root and scoped guidance were read in this Codex session. Fresh Codex/Cursor agent-loading sessions were not launched, and Claude Code was not available on PATH.
 
 No device learner files or signing keys were modified or added to version control. The APK is ready for the deferred device acceptance step.

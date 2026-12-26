@@ -7,9 +7,9 @@ use crate::{
     progress::{Input, Step},
     state::Ink,
     worksheets,
-    writing::PaperScale,
 };
 use dioxus::prelude::*;
+use saksham_core::handwriting::PaperScale;
 use std::path::{Path, PathBuf};
 
 #[cfg(test)]

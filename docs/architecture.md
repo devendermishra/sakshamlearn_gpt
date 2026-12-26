@@ -10,7 +10,7 @@ App composition root wires presentation, operations, and adapters
 
 ## Core domain
 
-`crates/saksham-core/src/domain` owns content and language types, activity drafts, appearance settings, learner state, progress, assessment, mastery, planning, daily exercise manifests/transitions, worksheet and Basic data, literacy models, observation records, ABA practice rules, tracing models, and rough-work conversion. Curriculum Rust/JSON sources live under `domain/content`. Shared assets remain in the repository's `assets` directory.
+`crates/saksham-core/src/domain` owns content and language types, activity drafts, appearance settings, learner state, progress, assessment, mastery, planning, daily exercise manifests/transitions, worksheet and Basic data, literacy models, observation records, ABA practice rules, tracing models, handwriting geometry/calibration and legacy ink conversion, arithmetic helper rules, authoring defaults, and rough-work conversion. Curriculum Rust/JSON sources live under `domain/content`. Shared assets remain in the repository's `assets` directory.
 
 Domain rules receive their learning day, sample date, and attempt timestamp from callers. They do not read the wall clock, perform file I/O, or import the app, Dioxus, or JNI. Local ID defaults and the existing PIN implementation retain their previous algorithms and serialized representations.
 
@@ -18,7 +18,7 @@ Domain rules receive their learning day, sample date, and attempt timestamp from
 
 `application/daily.rs` coordinates canonical evidence and queued daily-work snapshots. `application/state.rs` coordinates durable state/catalog publication and evidence deduplication. `application/planning.rs` builds recommendations through clock and identity ports. `application/ports.rs` defines host capabilities.
 
-The core has no dependency on the root app. Cargo enforces that direction, while `tools/check-architecture.cjs` checks forbidden imports and the core dependency allowlist. These source checks supplement the compiler; they do not prove every design property.
+The core has no dependency on the root app. Cargo enforces that direction, while the core integration test `tests/architecture.rs` parses Rust source boundaries and `tools/check-architecture.cjs` validates Cargo dependency metadata. Parsed checks cover aliases, grouped/relative paths, macro arguments, and source-module escapes without flagging harmless comments/strings. They supplement the compiler and do not perform type inference or arbitrary macro expansion. See [decision 0002](adr/0002-parsed-boundary-checks.md).
 
 ## App adapters and composition
 
